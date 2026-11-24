@@ -23,7 +23,86 @@ let mapLoadVersion = 0;
 
 
 // ==================================================
-// 2. TAO DOI TUONG CHON FILE
+// 2. QUAN LY CONG CU VA HUONG DAN
+// ==================================================
+
+function setStatus(message) {
+
+    document.getElementById("toolStatus")
+        .textContent = message;
+}
+
+function setMode(newMode) {
+
+    mode = newMode;
+    selectedStation = null;
+
+    const tools = [
+        "addStation",
+        "addEdge",
+        "renameStation"
+    ];
+
+    for (const tool of tools) {
+
+        document.getElementById(tool)
+            .classList.toggle("active", tool === mode);
+    }
+
+    switch (mode) {
+
+        case "addStation":
+
+            canvas.style.cursor = "crosshair";
+
+            setStatus(
+                "Nhấp vào bản đồ để tạo ga mới."
+            );
+
+            break;
+
+        case "addEdge":
+
+            canvas.style.cursor = "pointer";
+
+            setStatus(
+                "Chọn ga thứ nhất để tạo tuyến đường."
+            );
+
+            break;
+
+        case "renameStation":
+
+            canvas.style.cursor = "pointer";
+
+            setStatus(
+                "Nhấp vào ga mà bạn muốn đổi tên."
+            );
+
+            break;
+
+        default:
+
+            canvas.style.cursor = "default";
+
+            setStatus(
+                "Chọn công cụ để bắt đầu."
+            );
+
+            break;
+    }
+
+    drawGraph();
+}
+
+function resetMode() {
+
+    setMode("none");
+}
+
+
+// ==================================================
+// 3. TAO DOI TUONG CHON FILE
 // ==================================================
 
 function createFileInput(accept) {
@@ -49,7 +128,7 @@ const jsonInput = createFileInput(
 
 
 // ==================================================
-// 3. HAM DOC FILE VA ANH
+// 4. DOC FILE ANH
 // ==================================================
 
 function readImageFile(file) {
@@ -90,7 +169,7 @@ function loadImage(source) {
 
 
 // ==================================================
-// 4. XU LY NUT TAI BAN DO
+// 5. TAI BAN DO
 // ==================================================
 
 document.getElementById("loadMap")
@@ -123,8 +202,10 @@ mapInput.addEventListener("change", async function () {
         const source = await readImageFile(file);
         const image = await loadImage(source);
 
-        if (currentLoad !== mapLoadVersion ||
-            currentVersion !== graphVersion) {
+        if (
+            currentLoad !== mapLoadVersion ||
+            currentVersion !== graphVersion
+        ) {
             return;
         }
 
@@ -142,12 +223,14 @@ mapInput.addEventListener("change", async function () {
         stations = [];
         edges = [];
 
-        resetMode();
         calculateMapBounds();
         resetMST();
+        resetMode();
 
         drawGraph();
         updateStatistics();
+
+        setStatus("Đã tải bản đồ thành công.");
 
     } catch (error) {
 
@@ -159,7 +242,7 @@ mapInput.addEventListener("change", async function () {
 
 
 // ==================================================
-// 5. TINH KICH THUOC BAN DO
+// 6. TINH KICH THUOC BAN DO
 // ==================================================
 
 function calculateMapBounds() {
@@ -179,17 +262,14 @@ function calculateMapBounds() {
     const height = mapImage.height * scale;
 
     mapBounds = {
+
         x: (canvas.width - width) / 2,
         y: (canvas.height - height) / 2,
+
         width: width,
         height: height
     };
 }
-
-
-// ==================================================
-// 6. VE ANH BAN DO
-// ==================================================
 
 function drawMap() {
 
@@ -198,9 +278,12 @@ function drawMap() {
     }
 
     ctx.drawImage(
+
         mapImage,
+
         mapBounds.x,
         mapBounds.y,
+
         mapBounds.width,
         mapBounds.height
     );
@@ -208,42 +291,30 @@ function drawMap() {
 
 
 // ==================================================
-// 7. QUAN LY CHE DO THAO TAC
+// 7. XU LY CAC NUT CONG CU
 // ==================================================
-
-function resetMode() {
-
-    mode = "none";
-    selectedStation = null;
-
-    canvas.style.cursor = "default";
-}
 
 document.getElementById("addStation")
     .addEventListener("click", function () {
 
-        mode = "addStation";
-        selectedStation = null;
-
-        canvas.style.cursor = "crosshair";
-
-        drawGraph();
+        setMode("addStation");
     });
 
 document.getElementById("addEdge")
     .addEventListener("click", function () {
 
-        mode = "addEdge";
-        selectedStation = null;
+        setMode("addEdge");
+    });
 
-        canvas.style.cursor = "pointer";
+document.getElementById("renameStation")
+    .addEventListener("click", function () {
 
-        drawGraph();
+        setMode("renameStation");
     });
 
 
 // ==================================================
-// 8. XU LY NHAP CHUOT TREN CANVAS
+// 8. XU LY NHAP CHUOT
 // ==================================================
 
 canvas.addEventListener("click", function (event) {
@@ -256,13 +327,22 @@ canvas.addEventListener("click", function (event) {
     const y = (event.clientY - rect.top - canvas.clientTop)
         * canvas.height / canvas.clientHeight;
 
-    if (mode === "addStation") {
+    switch (mode) {
 
-        addNewStation(x, y);
+        case "addStation":
 
-    } else if (mode === "addEdge") {
+            addNewStation(x, y);
+            break;
 
-        connectStation(x, y);
+        case "addEdge":
+
+            connectStation(x, y);
+            break;
+
+        case "renameStation":
+
+            renameStation(x, y);
+            break;
     }
 });
 
@@ -276,16 +356,20 @@ function isInsideMap(x, y) {
     if (mapBounds === null) {
 
         return (
+
             x >= 0 &&
             y >= 0 &&
+
             x <= canvas.width &&
             y <= canvas.height
         );
     }
 
     return (
+
         x >= mapBounds.x &&
         y >= mapBounds.y &&
+
         x <= mapBounds.x + mapBounds.width &&
         y <= mapBounds.y + mapBounds.height
     );
@@ -293,12 +377,37 @@ function isInsideMap(x, y) {
 
 
 // ==================================================
-// 10. THEM GA MOI
+// 10. KIEM TRA TEN GA
+// ==================================================
+
+function normalizeStationName(name, id) {
+
+    if (typeof name !== "string") {
+        return "Ga " + id;
+    }
+
+    const value = name.trim();
+
+    if (value === "") {
+        return "Ga " + id;
+    }
+
+    return value.slice(0, 60);
+}
+
+
+// ==================================================
+// 11. THEM GA MOI
 // ==================================================
 
 function addNewStation(x, y) {
 
     if (!isInsideMap(x, y)) {
+
+        setStatus(
+            "Vui lòng đặt ga bên trong bản đồ."
+        );
+
         return;
     }
 
@@ -310,25 +419,55 @@ function addNewStation(x, y) {
         );
 
         if (distance < 36) {
+
+            setStatus(
+                "Vị trí này quá gần một ga đã tồn tại."
+            );
+
             return;
         }
     }
 
-    stations.push({
-        id: stations.length,
+    const id = stations.length;
+
+    const input = prompt(
+        "Nhập tên ga đường sắt:",
+        "Ga " + id
+    );
+
+    if (input === null) {
+        return;
+    }
+
+    const name = normalizeStationName(input, id);
+
+    const station = {
+
+        id: id,
+
+        name: name,
+
         x: x,
+
         y: y
-    });
+    };
+
+    stations.push(station);
 
     resetMST();
 
     drawGraph();
     updateStatistics();
+
+    setStatus(
+        "Đã thêm ga " + name +
+        ". Nhấp vào bản đồ để thêm ga tiếp theo."
+    );
 }
 
 
 // ==================================================
-// 11. TIM GA TAI VI TRI CHUOT
+// 12. TIM GA TAI VI TRI CHUOT
 // ==================================================
 
 function findStation(x, y) {
@@ -336,11 +475,14 @@ function findStation(x, y) {
     for (const station of stations) {
 
         const distance = Math.hypot(
+
             station.x - x,
+
             station.y - y
         );
 
         if (distance <= 18) {
+
             return station;
         }
     }
@@ -350,12 +492,64 @@ function findStation(x, y) {
 
 
 // ==================================================
-// 12. KIEM TRA HAI CANH GIONG NHAU
+// 13. DOI TEN GA
+// ==================================================
+
+function renameStation(x, y) {
+
+    const station = findStation(x, y);
+
+    if (station === null) {
+
+        setStatus("Vui lòng nhấp vào một ga.");
+
+        return;
+    }
+
+    const input = prompt(
+
+        "Nhập tên mới cho ga:",
+
+        station.name
+    );
+
+    if (input === null) {
+        return;
+    }
+
+    const oldName = station.name;
+
+    station.name = normalizeStationName(
+        input,
+        station.id
+    );
+
+    // Thay doi ten khong lam thay doi MST
+    graphVersion++;
+
+    drawGraph();
+
+    setStatus(
+
+        "Đã đổi tên " +
+
+        oldName +
+
+        " thành " +
+
+        station.name + "."
+    );
+}
+
+
+// ==================================================
+// 14. KIEM TRA HAI CANH GIONG NHAU
 // ==================================================
 
 function sameEdge(edge1, edge2) {
 
     return (
+
         (edge1.u === edge2.u &&
          edge1.v === edge2.v) ||
 
@@ -366,7 +560,7 @@ function sameEdge(edge1, edge2) {
 
 
 // ==================================================
-// 13. NOI HAI GA
+// 15. NOI HAI GA
 // ==================================================
 
 function connectStation(x, y) {
@@ -377,36 +571,58 @@ function connectStation(x, y) {
         return;
     }
 
+    // Chon ga thu nhat
     if (selectedStation === null) {
 
         selectedStation = station;
 
+        setStatus(
+
+            "Đã chọn " +
+
+            station.name +
+
+            ". Hãy chọn ga thứ hai."
+        );
+
         drawGraph();
+
         return;
     }
 
+    // Khong noi ga voi chinh no
     if (selectedStation.id === station.id) {
 
         alert("Không thể nối một ga với chính nó.");
+
         return;
     }
 
     const newEdge = {
+
         u: selectedStation.id,
+
         v: station.id
     };
 
+    // Kiem tra canh trung lap
     if (edges.some(edge => sameEdge(edge, newEdge))) {
 
         alert("Tuyến đường này đã tồn tại.");
+
         return;
     }
 
     const input = prompt(
-        "Nhập chiều dài tuyến đường từ ga " +
-        selectedStation.id +
-        " đến ga " +
-        station.id +
+
+        "Nhập chiều dài tuyến đường từ " +
+
+        selectedStation.name +
+
+        " đến " +
+
+        station.name +
+
         " (km):"
     );
 
@@ -414,25 +630,35 @@ function connectStation(x, y) {
 
         selectedStation = null;
 
+        setStatus("Chọn ga thứ nhất.");
+
         drawGraph();
+
         return;
     }
 
     const weight = Number(input);
 
     if (
+
         !Number.isSafeInteger(weight) ||
+
         weight <= 0 ||
+
         weight > 2147483647
     ) {
 
         alert("Chiều dài phải là số nguyên dương hợp lệ.");
+
         return;
     }
 
     edges.push({
+
         u: selectedStation.id,
+
         v: station.id,
+
         weight: weight
     });
 
@@ -442,11 +668,20 @@ function connectStation(x, y) {
 
     drawGraph();
     updateStatistics();
+
+    setStatus(
+
+        "Đã tạo tuyến đường " +
+
+        weight +
+
+        " km. Chọn ga để tạo tuyến tiếp theo."
+    );
 }
 
 
 // ==================================================
-// 14. VE GA
+// 16. VE GA
 // ==================================================
 
 function drawStation(station) {
@@ -454,15 +689,22 @@ function drawStation(station) {
     ctx.beginPath();
 
     ctx.arc(
+
         station.x,
+
         station.y,
+
         18,
+
         0,
+
         Math.PI * 2
     );
 
     if (
+
         selectedStation !== null &&
+
         selectedStation.id === station.id
     ) {
 
@@ -479,43 +721,94 @@ function drawStation(station) {
     ctx.lineWidth = 3;
     ctx.stroke();
 
-    // Ve ID
+    // Ve ID ga
     ctx.fillStyle = "#ffffff";
     ctx.font = "bold 16px Arial";
     ctx.textAlign = "center";
     ctx.textBaseline = "middle";
 
     ctx.fillText(
+
         station.id,
+
         station.x,
+
         station.y
-    );
-
-    // Ve ten ga
-    const label = "Ga " + station.id;
-
-    ctx.font = "bold 14px Arial";
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 4;
-
-    ctx.strokeText(
-        label,
-        station.x,
-        station.y + 32
-    );
-
-    ctx.fillStyle = "#334155";
-
-    ctx.fillText(
-        label,
-        station.x,
-        station.y + 32
     );
 }
 
 
 // ==================================================
-// 15. KIEM TRA CANH THUOC MST
+// 17. VE TEN GA
+// ==================================================
+
+function drawStationLabel(station) {
+
+    const label = station.name;
+
+    ctx.font = "bold 14px Arial";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+
+    const textWidth = Math.min(
+        ctx.measureText(label).width,
+        canvas.width - 16
+    );
+
+    const boxWidth = textWidth + 12;
+    const boxHeight = 24;
+
+    // Gioi han nhan trong Canvas
+    const labelX = Math.max(
+
+        boxWidth / 2,
+
+        Math.min(
+            canvas.width - boxWidth / 2,
+            station.x
+        )
+    );
+
+    let labelY = station.y + 34;
+
+    // Neu gan mep duoi thi ve ten o phia tren
+    if (labelY + boxHeight / 2 > canvas.height) {
+
+        labelY = station.y - 34;
+    }
+
+    // Nen trang
+    ctx.fillStyle = "#fffffff2";
+
+    ctx.fillRect(
+
+        labelX - boxWidth / 2,
+
+        labelY - boxHeight / 2,
+
+        boxWidth,
+
+        boxHeight
+    );
+
+    // Ten ga
+    ctx.fillStyle = "#102747";
+
+    ctx.fillText(
+
+        label,
+
+        labelX,
+
+        labelY,
+
+        textWidth
+    );
+}
+
+
+// ==================================================
+// 18. KIEM TRA CANH THUOC MST
 // ==================================================
 
 function isMSTEdge(edge) {
@@ -523,13 +816,14 @@ function isMSTEdge(edge) {
     return mstEdges.some(function (mstEdge) {
 
         return sameEdge(edge, mstEdge) &&
+
             edge.weight === mstEdge.weight;
     });
 }
 
 
 // ==================================================
-// 16. VE TUYEN DUONG
+// 19. VE TUYEN DUONG
 // ==================================================
 
 function drawEdge(edge) {
@@ -564,11 +858,41 @@ function drawEdge(edge) {
     }
 
     ctx.stroke();
-    ctx.setLineDash([]);
 
-    // Tinh trung diem
+    ctx.setLineDash([]);
+}
+
+
+// ==================================================
+// 20. VE TRONG SO TUYEN DUONG
+// ==================================================
+
+function drawEdgeLabel(edge) {
+
+    const stationU = stations[edge.u];
+    const stationV = stations[edge.v];
+
+    const selected = isMSTEdge(edge);
+
+    const dx = stationV.x - stationU.x;
+    const dy = stationV.y - stationU.y;
+
+    const length = Math.hypot(dx, dy);
+
     const midX = (stationU.x + stationV.x) / 2;
     const midY = (stationU.y + stationV.y) / 2;
+
+    // Dich nhan vuong goc voi tuyen duong
+    const offset = 17;
+
+    let labelX = midX;
+    let labelY = midY;
+
+    if (length > 0) {
+
+        labelX += (-dy / length) * offset;
+        labelY += (dx / length) * offset;
+    }
 
     const label = edge.weight + " km";
 
@@ -578,58 +902,111 @@ function drawEdge(edge) {
 
     const textWidth = ctx.measureText(label).width;
 
-    ctx.fillStyle =
-        mstCalculated && selected
-            ? "#dcfce7"
-            : "#ffffff";
+    const boxWidth = textWidth + 12;
 
-    ctx.fillRect(
-        midX - textWidth / 2 - 5,
-        midY - 22,
-        textWidth + 10,
-        20
+    labelX = Math.max(
+
+        boxWidth / 2,
+
+        Math.min(
+            canvas.width - boxWidth / 2,
+            labelX
+        )
+    );
+
+    labelY = Math.max(
+
+        11,
+
+        Math.min(canvas.height - 11, labelY)
     );
 
     ctx.fillStyle =
+
         mstCalculated && selected
+
+            ? "#dcfce7"
+
+            : "#ffffff";
+
+    ctx.fillRect(
+
+        labelX - boxWidth / 2,
+
+        labelY - 11,
+
+        boxWidth,
+
+        22
+    );
+
+    ctx.fillStyle =
+
+        mstCalculated && selected
+
             ? "#15803d"
+
             : "#334155";
 
     ctx.fillText(
+
         label,
-        midX,
-        midY - 12
+
+        labelX,
+
+        labelY
     );
 }
 
 
 // ==================================================
-// 17. VE LAI TOAN BO DO THI
+// 21. VE LAI TOAN BO DO THI
 // ==================================================
 
 function drawGraph() {
 
     ctx.clearRect(
+
         0,
+
         0,
+
         canvas.width,
+
         canvas.height
     );
 
+    // Lop 1: Ban do
     drawMap();
 
+    // Lop 2: Tuyen duong
     for (const edge of edges) {
+
         drawEdge(edge);
     }
 
+    // Lop 3: Trong so
+    for (const edge of edges) {
+
+        drawEdgeLabel(edge);
+    }
+
+    // Lop 4: Ga
     for (const station of stations) {
+
         drawStation(station);
+    }
+
+    // Lop 5: Ten ga
+    for (const station of stations) {
+
+        drawStationLabel(station);
     }
 }
 
 
 // ==================================================
-// 18. CAP NHAT THONG KE
+// 22. CAP NHAT THONG KE
 // ==================================================
 
 function updateStatistics() {
@@ -643,12 +1020,13 @@ function updateStatistics() {
 
 
 // ==================================================
-// 19. DAT LAI KET QUA MST
+// 23. DAT LAI KET QUA MST
 // ==================================================
 
 function resetMST() {
 
     mstEdges = [];
+
     mstCalculated = false;
 
     graphVersion++;
@@ -659,7 +1037,7 @@ function resetMST() {
 
 
 // ==================================================
-// 20. TIM CAY KHUNG NHO NHAT
+// 24. TIM CAY KHUNG NHO NHAT
 // ==================================================
 
 document.getElementById("runMST")
@@ -674,40 +1052,51 @@ async function runMST() {
     if (stations.length === 0) {
 
         alert("Vui lòng thêm ga trước.");
+
         return;
     }
 
     if (edges.length < stations.length - 1) {
 
         alert("Không đủ tuyến đường để tạo cây khung.");
+
         return;
     }
 
     const totalInputWeight = edges.reduce(
+
         (sum, edge) => sum + edge.weight,
+
         0
     );
 
     if (totalInputWeight > 2147483647) {
 
         alert("Tổng chiều dài vượt giới hạn xử lý.");
+
         return;
     }
 
     const data = {
+
         n: stations.length,
+
         edges: edges
     };
 
     const currentVersion = graphVersion;
 
     const runButton = document.getElementById("runMST");
+
     const originalText = runButton.textContent;
 
     isCalculating = true;
 
     runButton.disabled = true;
+
     runButton.textContent = "Đang tính toán...";
+
+    setStatus("Đang chạy thuật toán Kruskal...");
 
     try {
 
@@ -716,6 +1105,7 @@ async function runMST() {
             method: "POST",
 
             headers: {
+
                 "Content-Type": "application/json"
             },
 
@@ -725,12 +1115,14 @@ async function runMST() {
         const result = await response.json();
 
         if (currentVersion !== graphVersion) {
+
             return;
         }
 
         if (!response.ok) {
 
             throw new Error(
+
                 result.error || "Lỗi xử lý từ Server."
             );
         }
@@ -738,10 +1130,15 @@ async function runMST() {
         if (!result.isConnected) {
 
             resetMST();
+
             drawGraph();
 
+            setStatus("Đồ thị không liên thông.");
+
             alert(
+
                 "Đồ thị không liên thông. " +
+
                 "Không tồn tại cây khung nhỏ nhất."
             );
 
@@ -749,6 +1146,7 @@ async function runMST() {
         }
 
         mstEdges = result.selectedEdges;
+
         mstCalculated = true;
 
         resetMode();
@@ -758,6 +1156,19 @@ async function runMST() {
 
         drawGraph();
 
+        setStatus(
+
+            "Đã tìm thấy MST gồm " +
+
+            mstEdges.length +
+
+            " tuyến đường, tổng chiều dài " +
+
+            result.totalWeight +
+
+            " km."
+        );
+
         console.log("Ket qua MST:", result);
 
     } catch (error) {
@@ -765,12 +1176,17 @@ async function runMST() {
         if (currentVersion === graphVersion) {
 
             resetMST();
+
             drawGraph();
 
             console.error(error);
 
+            setStatus("Không thể tính MST.");
+
             alert(
+
                 "Không thể tính MST: " +
+
                 error.message
             );
         }
@@ -780,21 +1196,24 @@ async function runMST() {
         isCalculating = false;
 
         runButton.disabled = false;
+
         runButton.textContent = originalText;
     }
 }
 
 
 // ==================================================
-// 21. XOA DU LIEU
+// 25. XOA TOAN BO DU LIEU
 // ==================================================
 
 document.getElementById("clearMap")
     .addEventListener("click", function () {
 
         if (!confirm(
+
             "Bạn có muốn xóa toàn bộ ga và tuyến đường không?"
         )) {
+
             return;
         }
 
@@ -803,16 +1222,18 @@ document.getElementById("clearMap")
         stations = [];
         edges = [];
 
-        resetMode();
         resetMST();
+        resetMode();
 
         drawGraph();
         updateStatistics();
+
+        setStatus("Đã xóa toàn bộ dữ liệu đồ thị.");
     });
 
 
 // ==================================================
-// 22. EXPORT JSON
+// 26. EXPORT JSON
 // ==================================================
 
 document.getElementById("exportData")
@@ -831,7 +1252,9 @@ function exportJSON() {
         canvasHeight: canvas.height,
 
         mapImage: mapImage !== null
+
             ? mapImage.src
+
             : null,
 
         stations: stations,
@@ -839,40 +1262,48 @@ function exportJSON() {
         edges: edges
     };
 
-    // Chuyen Object thanh chuoi JSON
     const jsonText = JSON.stringify(
+
         projectData,
+
         null,
+
         4
     );
 
-    // Tao file JSON
     const blob = new Blob(
+
         [jsonText],
+
         { type: "application/json" }
     );
 
     const url = URL.createObjectURL(blob);
 
-    // Tao lien ket tai file
     const link = document.createElement("a");
 
     link.href = url;
+
     link.download = "railway-map.json";
 
     document.body.appendChild(link);
 
     link.click();
+
     link.remove();
 
     setTimeout(function () {
+
         URL.revokeObjectURL(url);
+
     }, 1000);
+
+    setStatus("Đã yêu cầu tải xuống file JSON.");
 }
 
 
 // ==================================================
-// 23. KIEM TRA DU LIEU JSON
+// 27. KIEM TRA DU LIEU JSON
 // ==================================================
 
 function validateProject(data) {
@@ -882,14 +1313,20 @@ function validateProject(data) {
         throw new Error("File JSON không hợp lệ.");
     }
 
-    if (data.version !== 1 ||
-        data.projectName !== "Railway-MST") {
+    if (
+
+        data.version !== 1 ||
+
+        data.projectName !== "Railway-MST"
+    ) {
 
         throw new Error("Định dạng đồ án không được hỗ trợ.");
     }
 
     if (
+
         data.canvasWidth !== canvas.width ||
+
         data.canvasHeight !== canvas.height
     ) {
 
@@ -897,7 +1334,9 @@ function validateProject(data) {
     }
 
     if (
+
         !Array.isArray(data.stations) ||
+
         !Array.isArray(data.edges)
     ) {
 
@@ -908,7 +1347,9 @@ function validateProject(data) {
     if (data.mapImage !== null) {
 
         if (
+
             typeof data.mapImage !== "string" ||
+
             !/^data:image\/(png|jpeg|webp);base64,/i
                 .test(data.mapImage)
         ) {
@@ -917,19 +1358,27 @@ function validateProject(data) {
         }
     }
 
-    // Kiem tra cac ga
+    // Kiem tra danh sach ga
     for (let i = 0; i < data.stations.length; i++) {
 
         const station = data.stations[i];
 
         if (
+
             !station ||
+
             station.id !== i ||
+
             !Number.isFinite(station.x) ||
+
             !Number.isFinite(station.y) ||
+
             station.x < 0 ||
+
             station.y < 0 ||
+
             station.x > canvas.width ||
+
             station.y > canvas.height
         ) {
 
@@ -937,7 +1386,7 @@ function validateProject(data) {
         }
     }
 
-    // Kiem tra cac tuyen duong
+    // Kiem tra danh sach canh
     const edgeKeys = new Set();
 
     let totalWeight = 0;
@@ -945,16 +1394,27 @@ function validateProject(data) {
     for (const edge of data.edges) {
 
         if (
+
             !edge ||
+
             !Number.isInteger(edge.u) ||
+
             !Number.isInteger(edge.v) ||
+
             !Number.isSafeInteger(edge.weight) ||
+
             edge.u < 0 ||
+
             edge.v < 0 ||
+
             edge.u >= data.stations.length ||
+
             edge.v >= data.stations.length ||
+
             edge.u === edge.v ||
+
             edge.weight <= 0 ||
+
             edge.weight > 2147483647
         ) {
 
@@ -962,7 +1422,9 @@ function validateProject(data) {
         }
 
         const key =
+
             Math.min(edge.u, edge.v) + "-" +
+
             Math.max(edge.u, edge.v);
 
         if (edgeKeys.has(key)) {
@@ -983,13 +1445,14 @@ function validateProject(data) {
 
 
 // ==================================================
-// 24. IMPORT JSON
+// 28. IMPORT JSON
 // ==================================================
 
 document.getElementById("importData")
     .addEventListener("click", function () {
 
         jsonInput.value = "";
+
         jsonInput.click();
     });
 
@@ -1002,102 +1465,158 @@ jsonInput.addEventListener("change", async function () {
     }
 
     const currentLoad = ++mapLoadVersion;
+
     const currentVersion = graphVersion;
 
     try {
 
-        // Doc noi dung file
         const jsonText = await file.text();
 
-        // Chuyen JSON thanh Object
         const data = JSON.parse(jsonText);
 
-        // Kiem tra du lieu
         validateProject(data);
 
-        // Khoi phuc anh ban do
         let importedImage = null;
 
         if (data.mapImage !== null) {
 
             importedImage = await loadImage(
+
                 data.mapImage
             );
         }
 
-        if (currentLoad !== mapLoadVersion ||
-            currentVersion !== graphVersion) {
+        if (
+
+            currentLoad !== mapLoadVersion ||
+
+            currentVersion !== graphVersion
+        ) {
+
             return;
         }
 
-        // Kiem tra toa do ga tren anh
+        // Kiem tra toa do ga tren ban do
         if (importedImage !== null) {
 
             const scale = Math.min(
+
                 canvas.width / importedImage.width,
+
                 canvas.height / importedImage.height
             );
 
             const width = importedImage.width * scale;
+
             const height = importedImage.height * scale;
 
             const x = (canvas.width - width) / 2;
+
             const y = (canvas.height - height) / 2;
 
             for (const station of data.stations) {
 
                 if (
+
                     station.x < x - 0.001 ||
+
                     station.y < y - 0.001 ||
+
                     station.x > x + width + 0.001 ||
+
                     station.y > y + height + 0.001
                 ) {
 
                     throw new Error(
+
                         "Có ga nằm ngoài vùng bản đồ."
                     );
                 }
             }
         }
 
-        // Xac nhan thay the du lieu hien tai
+        // Xac nhan thay the du lieu
         if (
+
             stations.length > 0 ||
+
             edges.length > 0 ||
+
             mapImage !== null
         ) {
 
             if (!confirm(
+
                 "Bạn có muốn thay thế dữ liệu hiện tại không?"
             )) {
+
                 return;
             }
         }
 
-        // Khoi phuc du lieu do thi
-        stations = data.stations;
-        edges = data.edges;
+        // Khoi phuc ga va ten ga
+        stations = data.stations.map(function (station) {
+
+            return {
+
+                id: station.id,
+
+                name: normalizeStationName(
+
+                    station.name,
+
+                    station.id
+                ),
+
+                x: station.x,
+
+                y: station.y
+            };
+        });
+
+        edges = data.edges.map(function (edge) {
+
+            return {
+
+                u: edge.u,
+
+                v: edge.v,
+
+                weight: edge.weight
+            };
+        });
+
         mapImage = importedImage;
+
+        calculateMapBounds();
+
+        resetMST();
 
         resetMode();
 
-        calculateMapBounds();
-        resetMST();
-
         drawGraph();
+
         updateStatistics();
+
+        setStatus("Import dữ liệu thành công!");
 
         alert("Import dữ liệu thành công!");
 
     } catch (error) {
 
-        if (currentLoad === mapLoadVersion &&
-            currentVersion === graphVersion) {
+        if (
+
+            currentLoad === mapLoadVersion &&
+
+            currentVersion === graphVersion
+        ) {
 
             console.error(error);
 
             alert(
+
                 "Không thể Import JSON: " +
+
                 error.message
             );
         }
@@ -1106,8 +1625,24 @@ jsonInput.addEventListener("change", async function () {
 
 
 // ==================================================
-// 25. KHOI TAO GIAO DIEN
+// 29. HUY CONG CU BANG PHIM ESC
 // ==================================================
 
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+
+        resetMode();
+    }
+});
+
+
+// ==================================================
+// 30. KHOI TAO GIAO DIEN
+// ==================================================
+
+resetMode();
+
 drawGraph();
+
 updateStatistics();

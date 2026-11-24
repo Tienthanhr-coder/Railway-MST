@@ -1,81 +1,211 @@
 
+/* ========================================
+   1. GLOBAL
+======================================== */
+
 * {
     box-sizing: border-box;
+}
+
+:root {
+    --navy: #102747;
+    --blue: #2563eb;
+    --green: #16a34a;
+    --background: #f1f5f9;
+    --border: #e2e8f0;
+    --text: #1e293b;
+    --muted: #64748b;
 }
 
 body {
     margin: 0;
     font-family: Arial, sans-serif;
-    background: #f1f5f9;
-    color: #1e293b;
+    background: var(--background);
+    color: var(--text);
 }
 
-/* Tieu de */
+
+/* ========================================
+   2. HEADER
+======================================== */
+
 .header {
-    background: #102747;
+    background: var(--navy);
     color: white;
-    padding: 20px 30px;
+    padding: 22px 30px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.brand-icon {
+    font-size: 34px;
+    background: #ffffff18;
+    padding: 12px;
+    border-radius: 12px;
 }
 
 .header h1 {
-    margin: 0 0 8px;
+    margin: 0 0 7px;
+    font-size: 28px;
+    letter-spacing: 2px;
 }
 
 .header p {
     margin: 0;
     color: #cbd5e1;
+    font-size: 14px;
 }
 
-/* Bo cuc chinh */
+.algorithm-label {
+    border: 1px solid #ffffff40;
+    border-radius: 8px;
+    padding: 10px 15px;
+    font-size: 13px;
+}
+
+
+/* ========================================
+   3. WORKSPACE
+======================================== */
+
 .workspace {
     display: flex;
+    align-items: flex-start;
     gap: 20px;
     padding: 20px;
 }
 
-/* Thanh cong cu */
+
+/* ========================================
+   4. SIDEBAR
+======================================== */
+
 .sidebar {
-    width: 250px;
+    width: 260px;
     flex-shrink: 0;
+
     background: white;
     padding: 20px;
-    border-radius: 10px;
+    border-radius: 12px;
+
+    box-shadow: 0 2px 8px #00000008;
 }
 
-.sidebar h2 {
-    font-size: 18px;
-    margin-top: 0;
+.tool-group {
+    margin-bottom: 22px;
+    padding-bottom: 15px;
+    border-bottom: 1px solid var(--border);
 }
 
-/* Nut bam */
+.tool-group h2 {
+    font-size: 12px;
+    letter-spacing: 1px;
+    color: var(--muted);
+    margin: 0 0 14px;
+}
+
+
+/* ========================================
+   5. BUTTONS
+======================================== */
+
 button {
     display: block;
     width: 100%;
-    padding: 12px;
-    margin-bottom: 10px;
-    border: 1px solid #cbd5e1;
-    border-radius: 6px;
+
+    padding: 13px 10px;
+    margin-bottom: 9px;
+
     background: white;
-    color: #1e293b;
+    color: var(--text);
+
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+
     cursor: pointer;
     font-size: 14px;
+    font-weight: 500;
+
+    transition: 0.2s;
 }
 
 button:hover {
-    background: #e0ecff;
+    background: #eff6ff;
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+button.active {
+    background: #dbeafe;
+    border-color: var(--blue);
+    color: #1d4ed8;
+    font-weight: bold;
 }
 
 button.primary {
-    background: #2563eb;
+    background: var(--blue);
     color: white;
-    border: none;
+    border-color: var(--blue);
+    font-weight: bold;
 }
 
 button.primary:hover {
     background: #1d4ed8;
 }
 
-/* Khu vuc noi dung */
+button.danger {
+    color: #dc2626;
+    border-color: #fecaca;
+}
+
+button.danger:hover {
+    background: #fef2f2;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   6. HELP PANEL
+======================================== */
+
+.help-panel {
+    background: #eff6ff;
+    border: 1px solid #dbeafe;
+    border-radius: 8px;
+    padding: 14px;
+}
+
+.help-panel h3 {
+    color: #1d4ed8;
+    font-size: 14px;
+    margin: 0 0 8px;
+}
+
+.help-panel p {
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+/* ========================================
+   7. MAIN CONTENT
+======================================== */
+
 .content {
     flex: 1;
     min-width: 0;
@@ -84,64 +214,221 @@ button.primary:hover {
 .map-panel {
     background: white;
     padding: 20px;
-    border-radius: 10px;
+    border-radius: 12px;
+
+    box-shadow: 0 2px 8px #00000008;
 }
 
-.map-panel h2 {
-    font-size: 18px;
-    margin-top: 0;
+.panel-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 20px;
 }
 
-/* Canvas ve do thi */
+.panel-header h2 {
+    margin: 0 0 7px;
+    font-size: 20px;
+}
+
+.panel-header p {
+    margin: 0;
+    font-size: 13px;
+    color: var(--muted);
+}
+
+.canvas-label {
+    background: #eff6ff;
+    color: var(--blue);
+
+    padding: 8px 12px;
+    border-radius: 6px;
+
+    font-size: 11px;
+    font-weight: bold;
+    white-space: nowrap;
+}
+
+
+/* ========================================
+   8. CANVAS
+======================================== */
+
 canvas {
     display: block;
     width: 100%;
     height: auto;
+
     border: 1px solid #cbd5e1;
-    border-radius: 6px;
+    border-radius: 8px;
 
     background-color: #f8fafc;
 
     background-image:
-        linear-gradient(#e2e8f0 1px, transparent 1px),
-        linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+        linear-gradient(
+            #e2e8f0 1px,
+            transparent 1px
+        ),
+        linear-gradient(
+            90deg,
+            #e2e8f0 1px,
+            transparent 1px
+        );
 
     background-size: 25px 25px;
 }
 
-/* Thong ke */
-.statistics {
+
+/* ========================================
+   9. LEGEND
+======================================== */
+
+.legend {
     display: flex;
+    flex-wrap: wrap;
+    gap: 20px;
+
+    padding-top: 18px;
+}
+
+.legend-item {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-size: 12px;
+    color: var(--muted);
+}
+
+.legend-station {
+    width: 14px;
+    height: 14px;
+    background: var(--blue);
+    border-radius: 50%;
+}
+
+.legend-edge {
+    width: 25px;
+    height: 3px;
+    background: #64748b;
+}
+
+.legend-mst {
+    width: 25px;
+    height: 4px;
+    background: var(--green);
+}
+
+.legend-rejected {
+    width: 25px;
+    border-top: 2px dashed #94a3b8;
+}
+
+
+/* ========================================
+   10. STATISTICS
+======================================== */
+
+.statistics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+
     gap: 15px;
     margin-top: 20px;
 }
 
 .stat-card {
-    flex: 1;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
     background: white;
-    padding: 20px;
+    padding: 22px;
+
+    border-radius: 12px;
+    box-shadow: 0 2px 8px #00000008;
+}
+
+.stat-icon {
+    font-size: 24px;
+    background: #eff6ff;
+    padding: 12px;
     border-radius: 10px;
 }
 
 .stat-card p {
-    color: #64748b;
-    margin: 0;
+    color: var(--muted);
+    font-size: 13px;
+    margin: 0 0 8px;
 }
 
 .stat-card h2 {
-    color: #2563eb;
-    margin: 10px 0 0;
+    margin: 0;
+    color: var(--navy);
+    font-size: 27px;
 }
 
-/* Chan trang */
+
+/* ========================================
+   11. FOOTER
+======================================== */
+
 footer {
     text-align: center;
-    padding: 15px;
-    color: #64748b;
+    padding: 20px;
+    color: var(--muted);
+    font-size: 13px;
 }
 
-hr {
-    border: none;
-    border-top: 1px solid #e2e8f0;
-    margin: 20px 0;
+footer p {
+    margin: 5px;
+}
+
+
+/* ========================================
+   12. RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .sidebar {
+        width: 220px;
+    }
+
+    .stat-card {
+        padding: 15px;
+        gap: 10px;
+    }
+
+    .stat-card h2 {
+        font-size: 22px;
+    }
+}
+
+@media (max-width: 800px) {
+
+    .workspace {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+    }
+
+    .content {
+        width: 100%;
+    }
+
+    .statistics {
+        grid-template-columns: 1fr;
+    }
+
+    .algorithm-label {
+        display: none;
+    }
+
+    .header h1 {
+        font-size: 22px;
+    }
 }

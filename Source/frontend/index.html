@@ -13,63 +13,222 @@
 
 <body>
 
+    <!-- HEADER -->
+
     <header class="header">
-        <h1>RAILWAY MST</h1>
-        <p>Ứng dụng cây khung nhỏ nhất trong hệ thống đường sắt</p>
+
+        <div class="brand">
+
+            <div class="brand-icon">🚆</div>
+
+            <div>
+                <h1>RAILWAY MST</h1>
+
+                <p>Railway Network Optimization System</p>
+            </div>
+
+        </div>
+
+        <div class="algorithm-label">
+            Kruskal Algorithm
+        </div>
+
     </header>
+
+
+    <!-- WORKSPACE -->
 
     <main class="workspace">
 
+        <!-- SIDEBAR -->
+
         <aside class="sidebar">
 
-            <h2>Công cụ</h2>
+            <div class="tool-group">
 
-            <button id="loadMap">Tải bản đồ</button>
-            <button id="addStation">Thêm ga</button>
-            <button id="addEdge">Nối hai ga</button>
-            <button id="clearMap">Xóa dữ liệu</button>
+                <h2>CÔNG CỤ BẢN ĐỒ</h2>
 
-            <button id="runMST" class="primary">
-                Tìm cây khung nhỏ nhất
-            </button>
+                <button id="loadMap">
+                    🗺️ Tải bản đồ
+                </button>
 
-            <hr>
+                <button id="addStation">
+                    📍 Thêm ga
+                </button>
 
-            <h2>Quản lý dữ liệu</h2>
+                <button id="addEdge">
+                    🔗 Nối hai ga
+                </button>
 
-            <button id="importData">Import JSON</button>
-            <button id="exportData">Export JSON</button>
+                <button id="renameStation">
+                    ✏️ Đổi tên ga
+                </button>
+
+            </div>
+
+
+            <div class="tool-group">
+
+                <h2>THUẬT TOÁN</h2>
+
+                <button id="runMST" class="primary">
+                    Tìm cây khung nhỏ nhất
+                </button>
+
+            </div>
+
+
+            <div class="tool-group">
+
+                <h2>QUẢN LÝ DỮ LIỆU</h2>
+
+                <button id="importData">
+                    📂 Import JSON
+                </button>
+
+                <button id="exportData">
+                    💾 Export JSON
+                </button>
+
+                <button id="clearMap" class="danger">
+                    🗑️ Xóa dữ liệu
+                </button>
+
+            </div>
+
+
+            <div class="help-panel">
+
+                <h3>Hướng dẫn thao tác</h3>
+
+                <p id="toolStatus">
+                    Chọn công cụ để bắt đầu.
+                </p>
+
+            </div>
 
         </aside>
+
+
+        <!-- MAIN CONTENT -->
 
         <section class="content">
 
             <div class="map-panel">
 
-                <h2>Bản đồ mạng lưới đường sắt</h2>
+                <div class="panel-header">
+
+                    <div>
+
+                        <h2>Mạng lưới đường sắt</h2>
+
+                        <p>
+                            Xây dựng và tối ưu hệ thống
+                            kết nối các ga
+                        </p>
+
+                    </div>
+
+                    <span class="canvas-label">
+                        GRAPH VIEW
+                    </span>
+
+                </div>
+
 
                 <canvas id="graphCanvas"
                         width="1000"
                         height="600">
                 </canvas>
 
+
+                <!-- LEGEND -->
+
+                <div class="legend">
+
+                    <div class="legend-item">
+
+                        <span class="legend-station"></span>
+
+                        Ga đường sắt
+
+                    </div>
+
+                    <div class="legend-item">
+
+                        <span class="legend-edge"></span>
+
+                        Tuyến ban đầu
+
+                    </div>
+
+                    <div class="legend-item">
+
+                        <span class="legend-mst"></span>
+
+                        Tuyến thuộc MST
+
+                    </div>
+
+                    <div class="legend-item">
+
+                        <span class="legend-rejected"></span>
+
+                        Tuyến bị loại
+
+                    </div>
+
+                </div>
+
             </div>
+
+
+            <!-- STATISTICS -->
 
             <div class="statistics">
 
                 <div class="stat-card">
-                    <p>Số lượng ga</p>
-                    <h2 id="stationCount">0</h2>
+
+                    <div class="stat-icon">📍</div>
+
+                    <div>
+
+                        <p>Số lượng ga</p>
+
+                        <h2 id="stationCount">0</h2>
+
+                    </div>
+
                 </div>
 
-                <div class="stat-card">
-                    <p>Số tuyến đường</p>
-                    <h2 id="edgeCount">0</h2>
-                </div>
 
                 <div class="stat-card">
-                    <p>Tổng chiều dài MST</p>
-                    <h2 id="totalWeight">0 km</h2>
+
+                    <div class="stat-icon">🔗</div>
+
+                    <div>
+
+                        <p>Số tuyến đường</p>
+
+                        <h2 id="edgeCount">0</h2>
+
+                    </div>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">📏</div>
+
+                    <div>
+
+                        <p>Tổng chiều dài MST</p>
+
+                        <h2 id="totalWeight">0 km</h2>
+
+                    </div>
+
                 </div>
 
             </div>
@@ -78,8 +237,20 @@
 
     </main>
 
+
+    <!-- FOOTER -->
+
     <footer>
-        Đồ án cuối kỳ - Lý thuyết đồ thị
+
+        <p>
+            Railway-MST | Đồ án cuối kỳ
+            - Lý thuyết đồ thị
+        </p>
+
+        <p>
+            Minimum Spanning Tree - Kruskal Algorithm
+        </p>
+
     </footer>
 
     <script src="script.js"></script>
