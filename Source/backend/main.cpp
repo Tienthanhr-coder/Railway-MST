@@ -52,13 +52,35 @@ public:
 };
 
 int main() {
-    int n = 5;
+    int n, m;
 
-    vector<Edge> edges = {
-        {0, 1, 10},
-        {1, 2, 5},
-        {3, 4, 8}
-    };
+    cout << "Nhap so luong ga: ";
+    cin >> n;
+
+    cout << "Nhap so luong tuyen duong sat: ";
+    cin >> m;
+
+    if (n <= 0 || m < 0) {
+        cout << "Du lieu khong hop le.\n";
+        return 1;
+    }
+
+    vector<Edge> edges;
+
+    for (int i = 0; i < m; i++) {
+        Edge e;
+
+        cout << "Nhap tuyen duong thu " << i + 1 << ": ";
+        cin >> e.u >> e.v >> e.weight;
+
+        if (!cin || e.u < 0 || e.u >= n ||
+            e.v < 0 || e.v >= n || e.weight < 0) {
+            cout << "Tuyen duong khong hop le.\n";
+            return 1;
+        }
+
+        edges.push_back(e);
+    }
 
     // Buoc 1: Sap xep cac canh
     sort(edges.begin(), edges.end(), compareEdge);
