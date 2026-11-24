@@ -1,0 +1,88 @@
+
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Railway MST</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header class="header">
+        <h1>RAILWAY MST</h1>
+        <p>Ứng dụng cây khung nhỏ nhất trong hệ thống đường sắt</p>
+    </header>
+
+    <main class="workspace">
+
+        <aside class="sidebar">
+
+            <h2>Công cụ</h2>
+
+            <button id="loadMap">Tải bản đồ</button>
+            <button id="addStation">Thêm ga</button>
+            <button id="addEdge">Nối hai ga</button>
+            <button id="clearMap">Xóa dữ liệu</button>
+
+            <button id="runMST" class="primary">
+                Tìm cây khung nhỏ nhất
+            </button>
+
+            <hr>
+
+            <h2>Quản lý dữ liệu</h2>
+
+            <button id="importData">Import JSON</button>
+            <button id="exportData">Export JSON</button>
+
+        </aside>
+
+        <section class="content">
+
+            <div class="map-panel">
+
+                <h2>Bản đồ mạng lưới đường sắt</h2>
+
+                <canvas id="graphCanvas"
+                        width="1000"
+                        height="600">
+                </canvas>
+
+            </div>
+
+            <div class="statistics">
+
+                <div class="stat-card">
+                    <p>Số lượng ga</p>
+                    <h2 id="stationCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Số tuyến đường</p>
+                    <h2 id="edgeCount">0</h2>
+                </div>
+
+                <div class="stat-card">
+                    <p>Tổng chiều dài MST</p>
+                    <h2 id="totalWeight">0 km</h2>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <footer>
+        Đồ án cuối kỳ - Lý thuyết đồ thị
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>

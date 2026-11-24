@@ -1,0 +1,147 @@
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f1f5f9;
+    color: #1e293b;
+}
+
+/* Tieu de */
+.header {
+    background: #102747;
+    color: white;
+    padding: 20px 30px;
+}
+
+.header h1 {
+    margin: 0 0 8px;
+}
+
+.header p {
+    margin: 0;
+    color: #cbd5e1;
+}
+
+/* Bo cuc chinh */
+.workspace {
+    display: flex;
+    gap: 20px;
+    padding: 20px;
+}
+
+/* Thanh cong cu */
+.sidebar {
+    width: 250px;
+    flex-shrink: 0;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.sidebar h2 {
+    font-size: 18px;
+    margin-top: 0;
+}
+
+/* Nut bam */
+button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin-bottom: 10px;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+    background: white;
+    color: #1e293b;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+button:hover {
+    background: #e0ecff;
+}
+
+button.primary {
+    background: #2563eb;
+    color: white;
+    border: none;
+}
+
+button.primary:hover {
+    background: #1d4ed8;
+}
+
+/* Khu vuc noi dung */
+.content {
+    flex: 1;
+    min-width: 0;
+}
+
+.map-panel {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.map-panel h2 {
+    font-size: 18px;
+    margin-top: 0;
+}
+
+/* Canvas ve do thi */
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid #cbd5e1;
+    border-radius: 6px;
+
+    background-color: #f8fafc;
+
+    background-image:
+        linear-gradient(#e2e8f0 1px, transparent 1px),
+        linear-gradient(90deg, #e2e8f0 1px, transparent 1px);
+
+    background-size: 25px 25px;
+}
+
+/* Thong ke */
+.statistics {
+    display: flex;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.stat-card {
+    flex: 1;
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+}
+
+.stat-card p {
+    color: #64748b;
+    margin: 0;
+}
+
+.stat-card h2 {
+    color: #2563eb;
+    margin: 10px 0 0;
+}
+
+/* Chan trang */
+footer {
+    text-align: center;
+    padding: 15px;
+    color: #64748b;
+}
+
+hr {
+    border: none;
+    border-top: 1px solid #e2e8f0;
+    margin: 20px 0;
+}

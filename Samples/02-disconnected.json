@@ -1,0 +1,56 @@
+{
+    "version": 1,
+    "projectName": "Railway-MST",
+    "canvasWidth": 1000,
+    "canvasHeight": 600,
+    "mapImage": null,
+    "stations": [
+        {
+            "id": 0,
+            "x": 100,
+            "y": 300
+        },
+        {
+            "id": 1,
+            "x": 300,
+            "y": 100
+        },
+        {
+            "id": 2,
+            "x": 500,
+            "y": 300
+        },
+        {
+            "id": 3,
+            "x": 300,
+            "y": 500
+        },
+        {
+            "id": 4,
+            "x": 850,
+            "y": 300
+        }
+    ],
+    "edges": [
+        {
+            "u": 0,
+            "v": 1,
+            "weight": 4
+        },
+        {
+            "u": 1,
+            "v": 2,
+            "weight": 5
+        },
+        {
+            "u": 2,
+            "v": 3,
+            "weight": 6
+        },
+        {
+            "u": 3,
+            "v": 0,
+            "weight": 7
+        }
+    ]
+}
