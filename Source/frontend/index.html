@@ -12,6 +12,8 @@
 
     <link rel="stylesheet" href="style.css">
 
+    <link rel="stylesheet" href="animation.css">
+
 </head>
 
 <body>
@@ -82,6 +84,10 @@
                 Tìm cây khung nhỏ nhất
             </button>
 
+            <button id="openSimulation">
+                ▶ Mô phỏng Kruskal
+            </button>
+
 
             <h2>QUẢN LÝ DỮ LIỆU</h2>
 
@@ -113,6 +119,8 @@
 
         <section class="content">
 
+            <!-- BAN DO -->
+
             <div class="map-panel">
 
                 <h2>Mạng lưới đường sắt</h2>
@@ -136,12 +144,314 @@
 
                     <span>┄ Tuyến không thuộc MST</span>
 
+                    <span class="legend-rejected">
+                        ┄ Cạnh tạo chu trình
+                    </span>
+
+                    <span class="legend-current">
+                        ━ Cạnh đang xét
+                    </span>
+
                 </div>
 
             </div>
 
 
-            <!-- THONG KE -->
+            <!-- MO PHONG KRUSKAL -->
+
+            <section id="simulationPanel"
+                     class="simulation-panel">
+
+                <div class="simulation-heading">
+
+                    <div>
+
+                        <h2>Mô phỏng thuật toán Kruskal</h2>
+
+                        <p>
+                            Quan sát từng bước lựa chọn cạnh
+                            và hợp nhất các tập hợp DSU.
+                        </p>
+
+                    </div>
+
+                    <span id="simulationState"
+                          class="simulation-state">
+
+                        Chưa bắt đầu
+
+                    </span>
+
+                </div>
+
+
+                <!-- NUT DIEU KHIEN -->
+
+                <div class="simulation-controls">
+
+                    <button id="startSimulation"
+                            class="primary">
+
+                        ▶ Bắt đầu
+
+                    </button>
+
+                    <button id="previousStep" disabled>
+
+                        ◀ Bước trước
+
+                    </button>
+
+                    <button id="nextStep" disabled>
+
+                        Bước tiếp ▶
+
+                    </button>
+
+                    <button id="autoPlay" disabled>
+
+                        ▶ Chạy tự động
+
+                    </button>
+
+                    <button id="pauseSimulation" disabled>
+
+                        ⏸ Tạm dừng
+
+                    </button>
+
+                    <button id="resetSimulation" disabled>
+
+                        ↻ Làm lại
+
+                    </button>
+
+                </div>
+
+
+                <!-- TOC DO MO PHONG -->
+
+                <div class="speed-control">
+
+                    <div class="speed-heading">
+
+                        <label for="simulationSpeed">
+                            Tốc độ mô phỏng
+                        </label>
+
+                        <strong id="speedValue">
+                            1.0 giây/bước
+                        </strong>
+
+                    </div>
+
+                    <input type="range"
+                           id="simulationSpeed"
+                           min="200"
+                           max="2000"
+                           step="100"
+                           value="1000">
+
+                    <div class="speed-labels">
+
+                        <span>Nhanh</span>
+
+                        <span>Chậm</span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- TIEN TRINH -->
+
+                <div class="simulation-progress">
+
+                    <div class="progress-heading">
+
+                        <strong>Tiến trình thuật toán</strong>
+
+                        <span id="stepProgress">
+                            Bước 0/0
+                        </span>
+
+                    </div>
+
+                    <div class="simulation-progress-track">
+
+                        <div id="simulationProgressBar"
+                             class="simulation-progress-bar">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- THONG KE TUNG BUOC -->
+
+                <div class="simulation-stats">
+
+                    <div class="simulation-stat">
+
+                        <span>Cạnh đã chọn</span>
+
+                        <strong id="simulationSelected">
+                            0/0
+                        </strong>
+
+                    </div>
+
+                    <div class="simulation-stat">
+
+                        <span>Trọng số tích lũy</span>
+
+                        <strong id="simulationWeight">
+                            0 km
+                        </strong>
+
+                    </div>
+
+                    <div class="simulation-stat">
+
+                        <span>Số tập hợp DSU</span>
+
+                        <strong id="simulationComponents">
+                            0
+                        </strong>
+
+                    </div>
+
+                    <div class="simulation-stat">
+
+                        <span>Cạnh tạo chu trình</span>
+
+                        <strong id="simulationRejected">
+                            0
+                        </strong>
+
+                    </div>
+
+                </div>
+
+
+                <!-- GIAI THICH TUNG BUOC -->
+
+                <div id="stepExplanation"
+                     class="step-explanation"
+                     aria-live="polite">
+
+                    <h3 id="stepTitle">
+                        Chưa bắt đầu mô phỏng
+                    </h3>
+
+                    <p id="stepDescription">
+
+                        Hãy tạo hoặc Import đồ thị,
+                        sau đó nhấn nút Bắt đầu.
+
+                    </p>
+
+                    <div class="root-information">
+
+                        <span>
+                            Root U:
+
+                            <strong id="rootUValue">
+                                —
+                            </strong>
+                        </span>
+
+                        <span>
+                            Root V:
+
+                            <strong id="rootVValue">
+                                —
+                            </strong>
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <!-- CAC TAP HOP DSU -->
+
+                <div class="dsu-panel">
+
+                    <h3>Các tập hợp DSU hiện tại</h3>
+
+                    <div id="dsuGroups"
+                         class="dsu-groups">
+
+                        <p class="empty-message">
+                            Chưa có dữ liệu DSU.
+                        </p>
+
+                    </div>
+
+                </div>
+
+
+                <!-- BANG DANH SACH CANH -->
+
+                <div class="edge-table-panel">
+
+                    <h3>Danh sách cạnh đã sắp xếp</h3>
+
+                    <p>
+                        Các cạnh được xét theo thứ tự
+                        trọng số tăng dần.
+                    </p>
+
+                    <div class="edge-table-wrapper">
+
+                        <table class="edge-table">
+
+                            <thead>
+
+                                <tr>
+
+                                    <th>STT</th>
+
+                                    <th>Ga đầu</th>
+
+                                    <th>Ga cuối</th>
+
+                                    <th>Trọng số</th>
+
+                                    <th>Trạng thái</th>
+
+                                </tr>
+
+                            </thead>
+
+                            <tbody id="sortedEdgesBody">
+
+                                <tr>
+
+                                    <td colspan="5"
+                                        class="empty-message">
+
+                                        Chưa có dữ liệu.
+
+                                    </td>
+
+                                </tr>
+
+                            </tbody>
+
+                        </table>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- THONG KE MANG LUOI -->
 
             <h2 class="section-title">
                 Thống kê mạng lưới
@@ -159,7 +469,6 @@
 
                 </div>
 
-
                 <div class="stat-card">
 
                     <div class="stat-icon">🔗</div>
@@ -169,7 +478,6 @@
                     <h2 id="edgeCount">0</h2>
 
                 </div>
-
 
                 <div class="stat-card">
 
@@ -181,7 +489,6 @@
 
                 </div>
 
-
                 <div class="stat-card">
 
                     <div class="stat-icon">📏</div>
@@ -192,7 +499,6 @@
 
                 </div>
 
-
                 <div class="stat-card">
 
                     <div class="stat-icon">🌐</div>
@@ -202,7 +508,6 @@
                     <h2 id="totalWeight">0 km</h2>
 
                 </div>
-
 
                 <div class="stat-card">
 
@@ -229,7 +534,6 @@
                     Hãy chạy thuật toán Kruskal để xem kết quả.
                 </p>
 
-
                 <div class="chart">
 
                     <div class="chart-label">
@@ -249,7 +553,6 @@
                         </div>
 
                     </div>
-
 
                     <div class="chart-label">
 
@@ -289,31 +592,32 @@
 
                     </div>
 
-
                     <div class="result-details">
 
                         <h3>Kết quả tối ưu</h3>
 
                         <p>
+
                             Số tuyến được loại bỏ:
 
                             <strong id="removedEdges">
                                 —
                             </strong>
+
                         </p>
 
                         <p>
+
                             Chiều dài tiết kiệm:
 
                             <strong id="savedWeightDetail">
                                 —
                             </strong>
+
                         </p>
 
                         <p id="resultMessage">
-
                             Chưa có kết quả MST.
-
                         </p>
 
                     </div>
@@ -343,6 +647,8 @@
     <script src="script.js"></script>
 
     <script src="statistics.js"></script>
+
+    <script src="animation.js"></script>
 
 </body>
 

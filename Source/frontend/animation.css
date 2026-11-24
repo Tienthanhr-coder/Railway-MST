@@ -1,0 +1,648 @@
+/* ========================================
+   1. SIMULATION PANEL
+======================================== */
+
+.simulation-panel {
+
+    background: white;
+
+    border-radius: 12px;
+
+    padding: 20px;
+
+    margin-top: 20px;
+
+    box-shadow: 0 2px 8px #00000008;
+
+    scroll-margin-top: 20px;
+}
+
+
+/* ========================================
+   2. SIMULATION HEADING
+======================================== */
+
+.simulation-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: flex-start;
+
+    gap: 15px;
+}
+
+.simulation-heading h2 {
+
+    margin: 0;
+
+    font-size: 20px;
+
+    color: #102747;
+}
+
+.simulation-heading p {
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    line-height: 1.5;
+}
+
+.simulation-state {
+
+    padding: 7px 12px;
+
+    border-radius: 20px;
+
+    background: #f1f5f9;
+
+    color: #64748b;
+
+    font-size: 12px;
+
+    white-space: nowrap;
+}
+
+.simulation-state.running {
+
+    background: #dbeafe;
+
+    color: #1d4ed8;
+}
+
+.simulation-state.completed {
+
+    background: #dcfce7;
+
+    color: #15803d;
+}
+
+.simulation-state.failed {
+
+    background: #fee2e2;
+
+    color: #b91c1c;
+}
+
+
+/* ========================================
+   3. SIMULATION CONTROLS
+======================================== */
+
+.simulation-controls {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    margin-top: 15px;
+}
+
+.simulation-controls button {
+
+    width: auto;
+
+    flex: 1 1 120px;
+
+    margin: 0;
+
+    white-space: nowrap;
+}
+
+.simulation-controls button:disabled {
+
+    background: #f1f5f9;
+
+    color: #94a3b8;
+
+    border-color: #e2e8f0;
+}
+
+
+/* ========================================
+   4. SPEED CONTROL
+======================================== */
+
+.speed-control {
+
+    margin-top: 20px;
+
+    padding: 15px;
+
+    background: #f8fafc;
+
+    border-radius: 8px;
+}
+
+.speed-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    font-size: 13px;
+}
+
+.speed-heading strong {
+
+    color: #2563eb;
+}
+
+#simulationSpeed {
+
+    width: 100%;
+
+    margin: 15px 0 5px;
+
+    accent-color: #2563eb;
+
+    cursor: pointer;
+}
+
+.speed-labels {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    font-size: 11px;
+
+    color: #64748b;
+}
+
+
+/* ========================================
+   5. PROGRESS BAR
+======================================== */
+
+.simulation-progress {
+
+    margin-top: 25px;
+}
+
+.progress-heading {
+
+    display: flex;
+
+    justify-content: space-between;
+
+    gap: 10px;
+
+    font-size: 13px;
+
+    margin-bottom: 10px;
+}
+
+#stepProgress {
+
+    color: #2563eb;
+
+    font-weight: bold;
+}
+
+.simulation-progress-track {
+
+    height: 9px;
+
+    background: #e2e8f0;
+
+    border-radius: 10px;
+
+    overflow: hidden;
+}
+
+.simulation-progress-bar {
+
+    width: 0%;
+
+    height: 100%;
+
+    background: #2563eb;
+
+    border-radius: 10px;
+
+    transition: width 0.3s ease;
+}
+
+
+/* ========================================
+   6. SIMULATION STATISTICS
+======================================== */
+
+.simulation-stats {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 12px;
+
+    margin-top: 20px;
+}
+
+.simulation-stat {
+
+    padding: 15px;
+
+    background: #f1f5f9;
+
+    border-radius: 8px;
+
+    min-width: 0;
+}
+
+.simulation-stat span {
+
+    display: block;
+
+    color: #64748b;
+
+    font-size: 12px;
+}
+
+.simulation-stat strong {
+
+    display: block;
+
+    margin-top: 10px;
+
+    font-size: 24px;
+
+    color: #102747;
+
+    overflow-wrap: anywhere;
+}
+
+#simulationWeight {
+
+    color: #15803d;
+}
+
+#simulationRejected {
+
+    color: #dc2626;
+}
+
+
+/* ========================================
+   7. STEP EXPLANATION
+======================================== */
+
+.step-explanation {
+
+    margin-top: 20px;
+
+    padding: 16px;
+
+    border-radius: 8px;
+
+    border-left: 4px solid #2563eb;
+
+    background: #eff6ff;
+}
+
+.step-explanation h3 {
+
+    margin: 0 0 10px;
+
+    font-size: 16px;
+
+    color: #1d4ed8;
+}
+
+.step-explanation p {
+
+    margin: 0;
+
+    font-size: 14px;
+
+    line-height: 1.6;
+}
+
+.step-explanation.accepted {
+
+    background: #dcfce7;
+
+    border-left-color: #16a34a;
+}
+
+.step-explanation.accepted h3 {
+
+    color: #15803d;
+}
+
+.step-explanation.rejected {
+
+    background: #fee2e2;
+
+    border-left-color: #dc2626;
+}
+
+.step-explanation.rejected h3 {
+
+    color: #b91c1c;
+}
+
+
+/* ========================================
+   8. ROOT INFORMATION
+======================================== */
+
+.root-information {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 15px;
+
+    margin-top: 15px;
+}
+
+.root-information span {
+
+    background: white;
+
+    padding: 8px 12px;
+
+    border-radius: 6px;
+
+    font-size: 13px;
+}
+
+
+/* ========================================
+   9. DSU GROUPS
+======================================== */
+
+.dsu-panel {
+
+    margin-top: 25px;
+}
+
+.dsu-panel h3 {
+
+    margin: 0 0 15px;
+
+    font-size: 16px;
+
+    color: #102747;
+}
+
+.dsu-groups {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    gap: 10px;
+
+    padding: 15px;
+
+    background: #f8fafc;
+
+    border-radius: 8px;
+}
+
+.dsu-group {
+
+    display: flex;
+
+    flex-wrap: wrap;
+
+    align-items: center;
+
+    gap: 8px;
+
+    padding: 10px;
+
+    border: 1px solid #93c5fd;
+
+    background: #eff6ff;
+
+    border-radius: 8px;
+}
+
+.dsu-group.merged {
+
+    background: #dcfce7;
+
+    border-color: #86efac;
+}
+
+.dsu-node {
+
+    display: inline-flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    width: 34px;
+
+    height: 34px;
+
+    border-radius: 50%;
+
+    background: #2563eb;
+
+    color: white;
+
+    font-size: 13px;
+
+    font-weight: bold;
+}
+
+.dsu-group.merged .dsu-node {
+
+    background: #16a34a;
+}
+
+
+/* ========================================
+   10. EDGE TABLE
+======================================== */
+
+.edge-table-panel {
+
+    margin-top: 25px;
+}
+
+.edge-table-panel h3 {
+
+    margin: 0;
+
+    font-size: 16px;
+
+    color: #102747;
+}
+
+.edge-table-panel p {
+
+    font-size: 13px;
+
+    color: #64748b;
+}
+
+.edge-table-wrapper {
+
+    max-height: 360px;
+
+    overflow: auto;
+
+    border: 1px solid #e2e8f0;
+
+    border-radius: 8px;
+}
+
+.edge-table {
+
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+}
+
+.edge-table th,
+
+.edge-table td {
+
+    padding: 12px;
+
+    text-align: left;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.edge-table th {
+
+    position: sticky;
+
+    top: 0;
+
+    background: #102747;
+
+    color: white;
+
+    white-space: nowrap;
+
+    z-index: 1;
+}
+
+.edge-table tbody tr:hover {
+
+    background: #f8fafc;
+}
+
+.edge-table tr.edge-accepted {
+
+    background: #dcfce7;
+
+    color: #15803d;
+}
+
+.edge-table tr.edge-rejected {
+
+    background: #fee2e2;
+
+    color: #b91c1c;
+}
+
+.edge-table tr.edge-current {
+
+    background: #fef3c7;
+
+    color: #92400e;
+}
+
+.edge-table tr.edge-skipped {
+
+    background: #f1f5f9;
+
+    color: #94a3b8;
+}
+
+.empty-message {
+
+    color: #94a3b8;
+
+    text-align: center;
+
+    font-size: 13px;
+}
+
+.edge-table td.empty-message {
+
+    text-align: center;
+
+    padding: 25px;
+}
+
+
+/* ========================================
+   11. CANVAS LEGEND
+======================================== */
+
+.legend-rejected {
+
+    color: #dc2626;
+}
+
+.legend-current {
+
+    color: #d97706;
+}
+
+
+/* ========================================
+   12. RESPONSIVE
+======================================== */
+
+@media (max-width: 1100px) {
+
+    .simulation-stats {
+
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .simulation-heading {
+
+        flex-direction: column;
+    }
+
+    .simulation-controls button {
+
+        flex: 1 1 100%;
+    }
+
+    .simulation-stat strong {
+
+        font-size: 20px;
+    }
+
+    .edge-table th,
+
+    .edge-table td {
+
+        padding: 9px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .simulation-progress-bar {
+
+        transition: none;
+    }
+}
