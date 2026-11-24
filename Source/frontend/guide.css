@@ -1,0 +1,336 @@
+
+/* ========================================
+   1. GUIDE BUTTON
+======================================== */
+
+.guide-button {
+    width: auto;
+
+    margin: 0;
+
+    padding: 8px 15px;
+
+    background: #eff6ff;
+
+    color: #1d4ed8;
+
+    border: 1px solid #bfdbfe;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    font-weight: 600;
+}
+
+.guide-button:hover {
+    background: #dbeafe;
+}
+
+
+/* ========================================
+   2. GUIDE DIALOG
+======================================== */
+
+.guide-dialog {
+    width: min(760px, calc(100% - 32px));
+
+    max-height: 90vh;
+
+    padding: 0;
+
+    border: none;
+
+    border-radius: 16px;
+
+    background: white;
+
+    color: #1e293b;
+
+    box-shadow: 0 20px 60px #00000040;
+
+    overflow: auto;
+}
+
+.guide-dialog::backdrop {
+    background: rgba(15, 23, 42, 0.65);
+
+    backdrop-filter: blur(3px);
+}
+
+
+/* ========================================
+   3. GUIDE HEADER
+======================================== */
+
+.guide-header {
+    display: flex;
+
+    justify-content: space-between;
+
+    align-items: center;
+
+    gap: 15px;
+
+    padding: 22px;
+
+    background: #102747;
+
+    color: white;
+}
+
+.guide-header h2 {
+    margin: 0;
+
+    font-size: 21px;
+}
+
+.guide-header p {
+    margin: 6px 0 0;
+
+    font-size: 12px;
+
+    color: #cbd5e1;
+}
+
+.guide-close {
+    width: 36px;
+
+    height: 36px;
+
+    min-height: 36px;
+
+    margin: 0;
+
+    padding: 0;
+
+    flex-shrink: 0;
+
+    background: #ffffff15;
+
+    color: white;
+
+    border: 1px solid #ffffff30;
+
+    font-size: 22px;
+}
+
+
+/* ========================================
+   4. GUIDE CONTENT
+======================================== */
+
+.guide-content {
+    padding: 24px;
+}
+
+.guide-intro {
+    margin: 0 0 22px;
+
+    color: #64748b;
+
+    line-height: 1.7;
+
+    font-size: 14px;
+}
+
+.guide-section-title {
+    margin: 25px 0 15px;
+
+    color: #102747;
+
+    font-size: 17px;
+}
+
+.guide-step {
+    display: flex;
+
+    align-items: flex-start;
+
+    gap: 15px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid #e2e8f0;
+}
+
+.guide-step-number {
+    display: flex;
+
+    justify-content: center;
+
+    align-items: center;
+
+    width: 42px;
+
+    height: 42px;
+
+    flex-shrink: 0;
+
+    border-radius: 10px;
+
+    background: #eff6ff;
+
+    color: #2563eb;
+
+    font-size: 16px;
+
+    font-weight: bold;
+}
+
+.guide-step-content {
+    flex: 1;
+
+    min-width: 0;
+}
+
+.guide-step-content h3 {
+    margin: 0 0 6px;
+
+    font-size: 15px;
+
+    color: #102747;
+}
+
+.guide-step-content p {
+    margin: 0;
+
+    color: #64748b;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   5. GUIDE TABLE
+======================================== */
+
+.guide-table {
+    width: 100%;
+
+    border-collapse: collapse;
+
+    font-size: 13px;
+}
+
+.guide-table th,
+.guide-table td {
+    padding: 12px;
+
+    text-align: left;
+
+    border: 1px solid #e2e8f0;
+}
+
+.guide-table th {
+    background: #102747;
+
+    color: white;
+}
+
+.guide-table tbody tr:nth-child(even) {
+    background: #f8fafc;
+}
+
+.guide-color {
+    display: inline-block;
+
+    width: 22px;
+
+    height: 5px;
+
+    margin-right: 7px;
+
+    border-radius: 3px;
+
+    vertical-align: middle;
+}
+
+.guide-blue {
+    background: #2563eb;
+}
+
+.guide-green {
+    background: #16a34a;
+}
+
+.guide-red {
+    background: #dc2626;
+}
+
+.guide-orange {
+    background: #d97706;
+}
+
+.guide-gray {
+    background: #94a3b8;
+}
+
+
+/* ========================================
+   6. GUIDE NOTE
+======================================== */
+
+.guide-note {
+    margin-top: 22px;
+
+    padding: 15px;
+
+    background: #eff6ff;
+
+    border-left: 4px solid #2563eb;
+
+    border-radius: 8px;
+
+    font-size: 13px;
+
+    line-height: 1.7;
+}
+
+
+/* ========================================
+   7. GUIDE FOOTER
+======================================== */
+
+.guide-footer {
+    padding: 18px 24px;
+
+    border-top: 1px solid #e2e8f0;
+
+    background: #f8fafc;
+}
+
+.guide-footer button {
+    margin: 0;
+}
+
+
+/* ========================================
+   8. RESPONSIVE
+======================================== */
+
+@media (max-width: 600px) {
+
+    .guide-content {
+        padding: 16px;
+    }
+
+    .guide-header {
+        padding: 16px;
+    }
+
+    .guide-header h2 {
+        font-size: 18px;
+    }
+
+    .guide-table th,
+    .guide-table td {
+        padding: 8px;
+    }
+
+    .guide-step {
+        gap: 10px;
+    }
+}
