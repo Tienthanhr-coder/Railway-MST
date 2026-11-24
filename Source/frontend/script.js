@@ -1,966 +1,960 @@
-
 // ==================================================
-// 1. KHOI TAO CANVAS VA DU LIEU
+// 1. KHOI TAO DU LIEU
 // ==================================================
 
-const canvas = document.getElementById("graphCanvas");
-const ctx = canvas.getContext("2d");
+const $ = id => document.getElementById(id);
+
+const canvas = $('graphCanvas');
+const ctx = canvas.getContext('2d');
+
+const MAX = 2147483647;
 
 let stations = [];
 let edges = [];
 let mstEdges = [];
 
-let mode = "none";
-let selectedStation = null;
-
-let mstCalculated = false;
-let graphVersion = 0;
-let isCalculating = false;
-
 let mapImage = null;
 let mapBounds = null;
-let mapLoadVersion = 0;
+
+let mode = 'none';
+let selectedStation = null;
+let drag = null;
+
+let mstCalculated = false;
+let isCalculating = false;
+
+let graphVersion = 0;
+let dataVersion = 0;
+let loadVersion = 0;
 
 
 // ==================================================
-// 2. QUAN LY CONG CU VA HUONG DAN
+// 2. HUONG DAN SU DUNG CONG CU
 // ==================================================
 
-function setStatus(message) {
+const messages = {
 
-    document.getElementById("toolStatus")
-        .textContent = message;
+    none: 'Chọn công cụ để bắt đầu.',
+
+    addStation: 'Nhấp vào bản đồ để thêm ga.',
+
+    addEdge: 'Chọn ga thứ nhất.',
+
+    renameStation: 'Nhấp vào ga cần đổi tên.',
+
+    moveStation: 'Giữ chuột trái và kéo ga.',
+
+    editEdge: 'Nhấp vào tuyến hoặc trọng số cần sửa.',
+
+    deleteStation: 'Nhấp vào ga cần xóa.',
+
+    deleteEdge: 'Nhấp vào tuyến hoặc trọng số cần xóa.'
+};
+
+function status(text) {
+
+    $('toolStatus').textContent = text;
 }
 
-function setMode(newMode) {
 
-    mode = newMode;
+// ==================================================
+// 3. QUAN LY TRANG THAI CONG CU
+// ==================================================
+
+function setMode(value) {
+
+    drag = null;
+
+    mode = value;
+
     selectedStation = null;
 
-    const tools = [
-        "addStation",
-        "addEdge",
-        "renameStation"
-    ];
+    for (const key of Object.keys(messages)) {
 
-    for (const tool of tools) {
+        if (key !== 'none') {
 
-        document.getElementById(tool)
-            .classList.toggle("active", tool === mode);
+            $(key).classList.toggle(
+                'active',
+                key === mode
+            );
+        }
     }
 
-    switch (mode) {
+    canvas.style.cursor =
 
-        case "addStation":
+        mode === 'moveStation' ? 'grab' :
 
-            canvas.style.cursor = "crosshair";
+        mode === 'addStation' ? 'crosshair' :
 
-            setStatus(
-                "Nhấp vào bản đồ để tạo ga mới."
-            );
+        mode === 'none' ? 'default' :
 
-            break;
+        'pointer';
 
-        case "addEdge":
-
-            canvas.style.cursor = "pointer";
-
-            setStatus(
-                "Chọn ga thứ nhất để tạo tuyến đường."
-            );
-
-            break;
-
-        case "renameStation":
-
-            canvas.style.cursor = "pointer";
-
-            setStatus(
-                "Nhấp vào ga mà bạn muốn đổi tên."
-            );
-
-            break;
-
-        default:
-
-            canvas.style.cursor = "default";
-
-            setStatus(
-                "Chọn công cụ để bắt đầu."
-            );
-
-            break;
-    }
+    status(messages[mode]);
 
     drawGraph();
 }
 
-function resetMode() {
+for (const key of Object.keys(messages)) {
 
-    setMode("none");
-}
+    if (key !== 'none') {
 
-
-// ==================================================
-// 3. TAO DOI TUONG CHON FILE
-// ==================================================
-
-function createFileInput(accept) {
-
-    const input = document.createElement("input");
-
-    input.type = "file";
-    input.accept = accept;
-    input.style.display = "none";
-
-    document.body.appendChild(input);
-
-    return input;
-}
-
-const mapInput = createFileInput(
-    "image/png,image/jpeg,image/webp"
-);
-
-const jsonInput = createFileInput(
-    ".json,application/json"
-);
-
-
-// ==================================================
-// 4. DOC FILE ANH
-// ==================================================
-
-function readImageFile(file) {
-
-    return new Promise(function (resolve, reject) {
-
-        const reader = new FileReader();
-
-        reader.onload = function () {
-            resolve(reader.result);
-        };
-
-        reader.onerror = function () {
-            reject(new Error("Không thể đọc file ảnh."));
-        };
-
-        reader.readAsDataURL(file);
-    });
-}
-
-function loadImage(source) {
-
-    return new Promise(function (resolve, reject) {
-
-        const image = new Image();
-
-        image.onload = function () {
-            resolve(image);
-        };
-
-        image.onerror = function () {
-            reject(new Error("Ảnh bản đồ không hợp lệ."));
-        };
-
-        image.src = source;
-    });
-}
-
-
-// ==================================================
-// 5. TAI BAN DO
-// ==================================================
-
-document.getElementById("loadMap")
-    .addEventListener("click", function () {
-
-        mapInput.value = "";
-        mapInput.click();
-    });
-
-mapInput.addEventListener("change", async function () {
-
-    const file = mapInput.files[0];
-
-    if (!file) {
-        return;
+        $(key).onclick = () => setMode(key);
     }
+}
 
-    if (!["image/png", "image/jpeg", "image/webp"]
-        .includes(file.type)) {
 
-        alert("Vui lòng chọn ảnh PNG, JPG hoặc WebP.");
-        return;
-    }
+// ==================================================
+// 4. CAP NHAT KET QUA VA THONG KE
+// ==================================================
 
-    const currentLoad = ++mapLoadVersion;
-    const currentVersion = graphVersion;
+function resetMST() {
 
-    try {
+    mstEdges = [];
 
-        const source = await readImageFile(file);
-        const image = await loadImage(source);
+    mstCalculated = false;
 
-        if (
-            currentLoad !== mapLoadVersion ||
-            currentVersion !== graphVersion
-        ) {
-            return;
-        }
+    graphVersion++;
 
-        if (stations.length > 0 || edges.length > 0) {
+    dataVersion++;
 
-            if (!confirm(
-                "Thay bản đồ sẽ xóa đồ thị hiện tại. Tiếp tục?"
-            )) {
-                return;
-            }
-        }
+    $('totalWeight').textContent = '0 km';
+}
 
-        mapImage = image;
+function updateStatistics() {
 
-        stations = [];
-        edges = [];
+    $('stationCount').textContent = stations.length;
 
-        calculateMapBounds();
-        resetMST();
-        resetMode();
+    $('edgeCount').textContent = edges.length;
+}
 
-        drawGraph();
-        updateStatistics();
+function changed() {
 
-        setStatus("Đã tải bản đồ thành công.");
+    resetMST();
 
-    } catch (error) {
+    updateStatistics();
 
-        if (currentLoad === mapLoadVersion) {
-            alert(error.message);
-        }
-    }
-});
+    drawGraph();
+}
+
+
+// ==================================================
+// 5. XU LY TEN GA
+// ==================================================
+
+function nameOf(name, id) {
+
+    return typeof name === 'string' && name.trim()
+
+        ? name.trim().slice(0, 60)
+
+        : 'Ga ' + id;
+}
 
 
 // ==================================================
 // 6. TINH KICH THUOC BAN DO
 // ==================================================
 
-function calculateMapBounds() {
+function boundsFor(image) {
 
-    if (mapImage === null) {
+    if (!image) {
 
-        mapBounds = null;
-        return;
+        return null;
     }
 
     const scale = Math.min(
-        canvas.width / mapImage.width,
-        canvas.height / mapImage.height
+
+        canvas.width / image.width,
+
+        canvas.height / image.height
     );
 
-    const width = mapImage.width * scale;
-    const height = mapImage.height * scale;
+    const width = image.width * scale;
 
-    mapBounds = {
+    const height = image.height * scale;
+
+    return {
 
         x: (canvas.width - width) / 2,
+
         y: (canvas.height - height) / 2,
 
-        width: width,
-        height: height
+        width,
+
+        height
     };
 }
 
-function drawMap() {
 
-    if (mapImage === null || mapBounds === null) {
-        return;
-    }
+// ==================================================
+// 7. KIEM TRA VI TRI TRONG BAN DO
+// ==================================================
 
-    ctx.drawImage(
+function inside(x, y, b = mapBounds) {
 
-        mapImage,
+    b = b || {
 
-        mapBounds.x,
-        mapBounds.y,
+        x: 0,
 
-        mapBounds.width,
-        mapBounds.height
+        y: 0,
+
+        width: canvas.width,
+
+        height: canvas.height
+    };
+
+    return (
+
+        x >= b.x - 0.001 &&
+
+        y >= b.y - 0.001 &&
+
+        x <= b.x + b.width + 0.001 &&
+
+        y <= b.y + b.height + 0.001
     );
 }
 
 
 // ==================================================
-// 7. XU LY CAC NUT CONG CU
+// 8. LAY TOA DO CHUOT
 // ==================================================
 
-document.getElementById("addStation")
-    .addEventListener("click", function () {
+function point(ev) {
 
-        setMode("addStation");
-    });
+    const r = canvas.getBoundingClientRect();
 
-document.getElementById("addEdge")
-    .addEventListener("click", function () {
+    return {
 
-        setMode("addEdge");
-    });
+        x: (ev.clientX - r.left - canvas.clientLeft)
+            * canvas.width / canvas.clientWidth,
 
-document.getElementById("renameStation")
-    .addEventListener("click", function () {
-
-        setMode("renameStation");
-    });
+        y: (ev.clientY - r.top - canvas.clientTop)
+            * canvas.height / canvas.clientHeight
+    };
+}
 
 
 // ==================================================
-// 8. XU LY NHAP CHUOT
+// 9. TIM GA TAI VI TRI CHUOT
 // ==================================================
 
-canvas.addEventListener("click", function (event) {
+function findStation(p) {
 
-    const rect = canvas.getBoundingClientRect();
+    return stations.find(s =>
 
-    const x = (event.clientX - rect.left - canvas.clientLeft)
-        * canvas.width / canvas.clientWidth;
+        Math.hypot(
 
-    const y = (event.clientY - rect.top - canvas.clientTop)
-        * canvas.height / canvas.clientHeight;
+            s.x - p.x,
 
-    switch (mode) {
+            s.y - p.y
 
-        case "addStation":
+        ) <= 18
 
-            addNewStation(x, y);
-            break;
+    ) || null;
+}
 
-        case "addEdge":
+function tooClose(p, except = null) {
 
-            connectStation(x, y);
-            break;
+    return stations.some(s =>
 
-        case "renameStation":
+        s !== except &&
 
-            renameStation(x, y);
-            break;
+        Math.hypot(
+
+            s.x - p.x,
+
+            s.y - p.y
+
+        ) < 36
+    );
+}
+
+
+// ==================================================
+// 10. KIEM TRA CANH VA TRONG SO
+// ==================================================
+
+function sameEdge(a, b) {
+
+    return (
+
+        a.u === b.u && a.v === b.v
+
+    ) || (
+
+        a.u === b.v && a.v === b.u
+    );
+}
+
+function totalInput() {
+
+    return edges.reduce(
+
+        (sum, e) => sum + e.weight,
+
+        0
+    );
+}
+
+function askWeight(message, old = 0) {
+
+    const input = prompt(
+
+        message,
+
+        old ? String(old) : ''
+    );
+
+    if (input === null) {
+
+        return null;
+    }
+
+    const w = Number(input);
+
+    if (
+
+        !Number.isSafeInteger(w) ||
+
+        w <= 0 ||
+
+        totalInput() - old + w > MAX
+    ) {
+
+        alert(
+
+            'Nhập số nguyên dương; tổng trọng số ' +
+
+            'không được vượt ' + MAX + '.'
+        );
+
+        return null;
+    }
+
+    return w;
+}
+
+
+// ==================================================
+// 11. TINH KHOANG CACH TU DIEM DEN CANH
+// ==================================================
+
+function segmentDistance(p, a, b) {
+
+    const dx = b.x - a.x;
+
+    const dy = b.y - a.y;
+
+    const t = Math.max(
+
+        0,
+
+        Math.min(
+
+            1,
+
+            (
+
+                (p.x - a.x) * dx +
+
+                (p.y - a.y) * dy
+
+            ) / (dx * dx + dy * dy || 1)
+        )
+    );
+
+    return Math.hypot(
+
+        p.x - a.x - t * dx,
+
+        p.y - a.y - t * dy
+    );
+}
+
+
+// ==================================================
+// 12. TINH VI TRI NHAN TRONG SO
+// ==================================================
+
+function edgeLabel(e) {
+
+    const a = stations[e.u];
+
+    const b = stations[e.v];
+
+    const dx = b.x - a.x;
+
+    const dy = b.y - a.y;
+
+    const len = Math.hypot(dx, dy) || 1;
+
+    ctx.font = 'bold 14px Arial';
+
+    const text = e.weight + ' km';
+
+    const w = ctx.measureText(text).width + 12;
+
+    return {
+
+        x: Math.max(
+
+            w / 2,
+
+            Math.min(
+
+                canvas.width - w / 2,
+
+                (a.x + b.x) / 2 - dy / len * 17
+            )
+        ),
+
+        y: Math.max(
+
+            11,
+
+            Math.min(
+
+                canvas.height - 11,
+
+                (a.y + b.y) / 2 + dx / len * 17
+            )
+        ),
+
+        w,
+
+        text
+    };
+}
+
+
+// ==================================================
+// 13. TIM TUYEN DUONG DUOC CHON
+// ==================================================
+
+function findEdge(p) {
+
+    // Uu tien tim theo nhan trong so
+
+    for (let i = edges.length - 1; i >= 0; i--) {
+
+        const l = edgeLabel(edges[i]);
+
+        if (
+
+            Math.abs(p.x - l.x) <= l.w / 2 &&
+
+            Math.abs(p.y - l.y) <= 11
+        ) {
+
+            return edges[i];
+        }
+    }
+
+    // Tim theo khoang cach den doan thang
+
+    let best = null;
+
+    let d = 12;
+
+    for (const e of edges) {
+
+        const v = segmentDistance(
+
+            p,
+
+            stations[e.u],
+
+            stations[e.v]
+        );
+
+        if (v < d) {
+
+            d = v;
+
+            best = e;
+        }
+    }
+
+    return best;
+}
+
+
+// ==================================================
+// 14. XOA GA VA CAP NHAT ID
+// ==================================================
+
+function deleteStation(s) {
+
+    if (!confirm(
+
+        'Xóa ' + s.name +
+
+        ' và tất cả tuyến nối với ga này?'
+    )) {
+
+        return;
+    }
+
+    const id = s.id;
+
+    // Xoa tat ca canh noi voi ga
+
+    edges = edges.filter(e =>
+
+        e.u !== id && e.v !== id
+
+    ).map(e => ({
+
+        u: e.u > id ? e.u - 1 : e.u,
+
+        v: e.v > id ? e.v - 1 : e.v,
+
+        weight: e.weight
+    }));
+
+    // Xoa ga khoi danh sach
+
+    stations.splice(id, 1);
+
+    // Danh lai ID
+
+    stations.forEach((v, i) => v.id = i);
+
+    selectedStation = null;
+
+    changed();
+
+    status('Đã xóa ga và cập nhật ID.');
+}
+
+
+// ==================================================
+// 15. XU LY NHAP CHUOT TREN CANVAS
+// ==================================================
+
+canvas.addEventListener('click', ev => {
+
+    if (
+
+        mode === 'none' ||
+
+        mode === 'moveStation'
+    ) {
+
+        return;
+    }
+
+    const p = point(ev);
+
+    const s = findStation(p);
+
+
+    // THEM GA
+
+    if (mode === 'addStation') {
+
+        if (!inside(p.x, p.y) || tooClose(p)) {
+
+            status(
+
+                'Vị trí ngoài bản đồ hoặc quá gần ga khác.'
+            );
+
+            return;
+        }
+
+        const id = stations.length;
+
+        const input = prompt(
+
+            'Nhập tên ga:',
+
+            'Ga ' + id
+        );
+
+        if (input === null) {
+
+            return;
+        }
+
+        stations.push({
+
+            id,
+
+            name: nameOf(input, id),
+
+            ...p
+        });
+
+        changed();
+
+        status('Đã thêm ga.');
+    }
+
+
+    // DOI TEN GA
+
+    else if (mode === 'renameStation' && s) {
+
+        const input = prompt(
+
+            'Tên mới:',
+
+            s.name
+        );
+
+        if (input !== null) {
+
+            s.name = nameOf(input, s.id);
+
+            dataVersion++;
+
+            drawGraph();
+
+            status('Đã đổi tên ga.');
+        }
+    }
+
+
+    // XOA GA
+
+    else if (mode === 'deleteStation' && s) {
+
+        deleteStation(s);
+    }
+
+
+    // NOI HAI GA
+
+    else if (mode === 'addEdge' && s) {
+
+        if (!selectedStation) {
+
+            selectedStation = s;
+
+            status('Chọn ga thứ hai.');
+
+            drawGraph();
+
+            return;
+        }
+
+        if (
+
+            s === selectedStation ||
+
+            edges.some(e => sameEdge(e, {
+
+                u: s.id,
+
+                v: selectedStation.id
+            }))
+        ) {
+
+            alert(
+
+                'Không thể nối ga với chính nó ' +
+
+                'hoặc tạo tuyến trùng.'
+            );
+
+            return;
+        }
+
+        const w = askWeight(
+
+            'Chiều dài từ ' +
+
+            selectedStation.name +
+
+            ' đến ' +
+
+            s.name +
+
+            ' (km):'
+        );
+
+        if (w !== null) {
+
+            edges.push({
+
+                u: selectedStation.id,
+
+                v: s.id,
+
+                weight: w
+            });
+
+            selectedStation = null;
+
+            changed();
+
+            status('Đã tạo tuyến. Chọn ga thứ nhất.');
+        }
+    }
+
+
+    // SUA TRONG SO HOAC XOA TUYEN
+
+    else if (
+
+        mode === 'editEdge' ||
+
+        mode === 'deleteEdge'
+    ) {
+
+        if (s) {
+
+            status(
+
+                'Hãy nhấp vào đoạn tuyến hoặc ' +
+
+                'nhãn trọng số, không nhấp vào ga.'
+            );
+
+            return;
+        }
+
+        const e = findEdge(p);
+
+        if (!e) {
+
+            status('Không tìm thấy tuyến tại vị trí này.');
+
+            return;
+        }
+
+
+        // SUA TRONG SO
+
+        if (mode === 'editEdge') {
+
+            const w = askWeight(
+
+                'Chiều dài mới: ' +
+
+                stations[e.u].name +
+
+                ' – ' +
+
+                stations[e.v].name,
+
+                e.weight
+            );
+
+            if (w !== null) {
+
+                e.weight = w;
+
+                changed();
+
+                status('Đã sửa trọng số.');
+            }
+        }
+
+
+        // XOA TUYEN DUONG
+
+        else if (confirm(
+
+            'Xóa tuyến ' +
+
+            stations[e.u].name +
+
+            ' – ' +
+
+            stations[e.v].name +
+
+            ' (' + e.weight + ' km)?'
+        )) {
+
+            edges = edges.filter(v => v !== e);
+
+            changed();
+
+            status('Đã xóa tuyến.');
+        }
     }
 });
 
 
 // ==================================================
-// 9. KIEM TRA VI TRI DAT GA
+// 16. BAT DAU KEO THA GA
 // ==================================================
 
-function isInsideMap(x, y) {
-
-    if (mapBounds === null) {
-
-        return (
-
-            x >= 0 &&
-            y >= 0 &&
-
-            x <= canvas.width &&
-            y <= canvas.height
-        );
-    }
-
-    return (
-
-        x >= mapBounds.x &&
-        y >= mapBounds.y &&
-
-        x <= mapBounds.x + mapBounds.width &&
-        y <= mapBounds.y + mapBounds.height
-    );
-}
-
-
-// ==================================================
-// 10. KIEM TRA TEN GA
-// ==================================================
-
-function normalizeStationName(name, id) {
-
-    if (typeof name !== "string") {
-        return "Ga " + id;
-    }
-
-    const value = name.trim();
-
-    if (value === "") {
-        return "Ga " + id;
-    }
-
-    return value.slice(0, 60);
-}
-
-
-// ==================================================
-// 11. THEM GA MOI
-// ==================================================
-
-function addNewStation(x, y) {
-
-    if (!isInsideMap(x, y)) {
-
-        setStatus(
-            "Vui lòng đặt ga bên trong bản đồ."
-        );
-
-        return;
-    }
-
-    for (const station of stations) {
-
-        const distance = Math.hypot(
-            station.x - x,
-            station.y - y
-        );
-
-        if (distance < 36) {
-
-            setStatus(
-                "Vị trí này quá gần một ga đã tồn tại."
-            );
-
-            return;
-        }
-    }
-
-    const id = stations.length;
-
-    const input = prompt(
-        "Nhập tên ga đường sắt:",
-        "Ga " + id
-    );
-
-    if (input === null) {
-        return;
-    }
-
-    const name = normalizeStationName(input, id);
-
-    const station = {
-
-        id: id,
-
-        name: name,
-
-        x: x,
-
-        y: y
-    };
-
-    stations.push(station);
-
-    resetMST();
-
-    drawGraph();
-    updateStatistics();
-
-    setStatus(
-        "Đã thêm ga " + name +
-        ". Nhấp vào bản đồ để thêm ga tiếp theo."
-    );
-}
-
-
-// ==================================================
-// 12. TIM GA TAI VI TRI CHUOT
-// ==================================================
-
-function findStation(x, y) {
-
-    for (const station of stations) {
-
-        const distance = Math.hypot(
-
-            station.x - x,
-
-            station.y - y
-        );
-
-        if (distance <= 18) {
-
-            return station;
-        }
-    }
-
-    return null;
-}
-
-
-// ==================================================
-// 13. DOI TEN GA
-// ==================================================
-
-function renameStation(x, y) {
-
-    const station = findStation(x, y);
-
-    if (station === null) {
-
-        setStatus("Vui lòng nhấp vào một ga.");
-
-        return;
-    }
-
-    const input = prompt(
-
-        "Nhập tên mới cho ga:",
-
-        station.name
-    );
-
-    if (input === null) {
-        return;
-    }
-
-    const oldName = station.name;
-
-    station.name = normalizeStationName(
-        input,
-        station.id
-    );
-
-    // Thay doi ten khong lam thay doi MST
-    graphVersion++;
-
-    drawGraph();
-
-    setStatus(
-
-        "Đã đổi tên " +
-
-        oldName +
-
-        " thành " +
-
-        station.name + "."
-    );
-}
-
-
-// ==================================================
-// 14. KIEM TRA HAI CANH GIONG NHAU
-// ==================================================
-
-function sameEdge(edge1, edge2) {
-
-    return (
-
-        (edge1.u === edge2.u &&
-         edge1.v === edge2.v) ||
-
-        (edge1.u === edge2.v &&
-         edge1.v === edge2.u)
-    );
-}
-
-
-// ==================================================
-// 15. NOI HAI GA
-// ==================================================
-
-function connectStation(x, y) {
-
-    const station = findStation(x, y);
-
-    if (station === null) {
-        return;
-    }
-
-    // Chon ga thu nhat
-    if (selectedStation === null) {
-
-        selectedStation = station;
-
-        setStatus(
-
-            "Đã chọn " +
-
-            station.name +
-
-            ". Hãy chọn ga thứ hai."
-        );
-
-        drawGraph();
-
-        return;
-    }
-
-    // Khong noi ga voi chinh no
-    if (selectedStation.id === station.id) {
-
-        alert("Không thể nối một ga với chính nó.");
-
-        return;
-    }
-
-    const newEdge = {
-
-        u: selectedStation.id,
-
-        v: station.id
-    };
-
-    // Kiem tra canh trung lap
-    if (edges.some(edge => sameEdge(edge, newEdge))) {
-
-        alert("Tuyến đường này đã tồn tại.");
-
-        return;
-    }
-
-    const input = prompt(
-
-        "Nhập chiều dài tuyến đường từ " +
-
-        selectedStation.name +
-
-        " đến " +
-
-        station.name +
-
-        " (km):"
-    );
-
-    if (input === null) {
-
-        selectedStation = null;
-
-        setStatus("Chọn ga thứ nhất.");
-
-        drawGraph();
-
-        return;
-    }
-
-    const weight = Number(input);
+canvas.addEventListener('pointerdown', ev => {
 
     if (
 
-        !Number.isSafeInteger(weight) ||
+        mode !== 'moveStation' ||
 
-        weight <= 0 ||
-
-        weight > 2147483647
+        ev.button !== 0
     ) {
-
-        alert("Chiều dài phải là số nguyên dương hợp lệ.");
 
         return;
     }
 
-    edges.push({
+    const p = point(ev);
 
-        u: selectedStation.id,
+    const s = findStation(p);
 
-        v: station.id,
+    if (!s) {
 
-        weight: weight
-    });
+        return;
+    }
 
-    selectedStation = null;
+    drag = {
 
-    resetMST();
+        s,
 
-    drawGraph();
-    updateStatistics();
+        id: ev.pointerId,
 
-    setStatus(
+        dx: p.x - s.x,
 
-        "Đã tạo tuyến đường " +
+        dy: p.y - s.y
+    };
 
-        weight +
+    canvas.setPointerCapture(ev.pointerId);
 
-        " km. Chọn ga để tạo tuyến tiếp theo."
-    );
-}
+    canvas.style.cursor = 'grabbing';
+});
 
 
 // ==================================================
-// 16. VE GA
+// 17. DI CHUYEN GA
 // ==================================================
 
-function drawStation(station) {
-
-    ctx.beginPath();
-
-    ctx.arc(
-
-        station.x,
-
-        station.y,
-
-        18,
-
-        0,
-
-        Math.PI * 2
-    );
+canvas.addEventListener('pointermove', ev => {
 
     if (
 
-        selectedStation !== null &&
+        !drag ||
 
-        selectedStation.id === station.id
+        drag.id !== ev.pointerId
     ) {
 
-        ctx.fillStyle = "#ea580c";
-
-    } else {
-
-        ctx.fillStyle = "#2563eb";
+        return;
     }
 
-    ctx.fill();
+    const p = point(ev);
 
-    ctx.strokeStyle = "#ffffff";
-    ctx.lineWidth = 3;
-    ctx.stroke();
+    const b = mapBounds || {
 
-    // Ve ID ga
-    ctx.fillStyle = "#ffffff";
-    ctx.font = "bold 16px Arial";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
+        x: 0,
 
-    ctx.fillText(
+        y: 0,
 
-        station.id,
+        width: canvas.width,
 
-        station.x,
+        height: canvas.height
+    };
 
-        station.y
-    );
-}
+    const next = {
 
+        x: Math.max(
 
-// ==================================================
-// 17. VE TEN GA
-// ==================================================
+            b.x,
 
-function drawStationLabel(station) {
+            Math.min(
 
-    const label = station.name;
+                b.x + b.width,
 
-    ctx.font = "bold 14px Arial";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
+                p.x - drag.dx
+            )
+        ),
 
-    const textWidth = Math.min(
-        ctx.measureText(label).width,
-        canvas.width - 16
-    );
+        y: Math.max(
 
-    const boxWidth = textWidth + 12;
-    const boxHeight = 24;
+            b.y,
 
-    // Gioi han nhan trong Canvas
-    const labelX = Math.max(
+            Math.min(
 
-        boxWidth / 2,
+                b.y + b.height,
 
-        Math.min(
-            canvas.width - boxWidth / 2,
-            station.x
+                p.y - drag.dy
+            )
         )
-    );
+    };
 
-    let labelY = station.y + 34;
+    if (!tooClose(next, drag.s)) {
 
-    // Neu gan mep duoi thi ve ten o phia tren
-    if (labelY + boxHeight / 2 > canvas.height) {
+        Object.assign(drag.s, next);
 
-        labelY = station.y - 34;
+        dataVersion++;
+
+        drawGraph();
     }
-
-    // Nen trang
-    ctx.fillStyle = "#fffffff2";
-
-    ctx.fillRect(
-
-        labelX - boxWidth / 2,
-
-        labelY - boxHeight / 2,
-
-        boxWidth,
-
-        boxHeight
-    );
-
-    // Ten ga
-    ctx.fillStyle = "#102747";
-
-    ctx.fillText(
-
-        label,
-
-        labelX,
-
-        labelY,
-
-        textWidth
-    );
-}
+});
 
 
 // ==================================================
-// 18. KIEM TRA CANH THUOC MST
+// 18. KET THUC KEO THA
 // ==================================================
 
-function isMSTEdge(edge) {
+function endDrag(ev) {
 
-    return mstEdges.some(function (mstEdge) {
+    if (drag && drag.id === ev.pointerId) {
 
-        return sameEdge(edge, mstEdge) &&
+        drag = null;
 
-            edge.weight === mstEdge.weight;
-    });
-}
+        canvas.style.cursor =
 
+            mode === 'moveStation'
 
-// ==================================================
-// 19. VE TUYEN DUONG
-// ==================================================
+                ? 'grab'
 
-function drawEdge(edge) {
+                : 'default';
 
-    const stationU = stations[edge.u];
-    const stationV = stations[edge.v];
-
-    const selected = isMSTEdge(edge);
-
-    ctx.beginPath();
-
-    ctx.moveTo(stationU.x, stationU.y);
-    ctx.lineTo(stationV.x, stationV.y);
-
-    if (!mstCalculated) {
-
-        ctx.strokeStyle = "#64748b";
-        ctx.lineWidth = 3;
-        ctx.setLineDash([]);
-
-    } else if (selected) {
-
-        ctx.strokeStyle = "#16a34a";
-        ctx.lineWidth = 5;
-        ctx.setLineDash([]);
-
-    } else {
-
-        ctx.strokeStyle = "#94a3b8";
-        ctx.lineWidth = 2;
-        ctx.setLineDash([8, 6]);
+        status('Đã di chuyển ga; trọng số không đổi.');
     }
+}
 
-    ctx.stroke();
+for (const event of [
 
-    ctx.setLineDash([]);
+    'pointerup',
+
+    'pointercancel',
+
+    'lostpointercapture'
+
+]) {
+
+    canvas.addEventListener(event, endDrag);
 }
 
 
 // ==================================================
-// 20. VE TRONG SO TUYEN DUONG
+// 19. HUY CONG CU BANG ESC
 // ==================================================
 
-function drawEdgeLabel(edge) {
+document.addEventListener('keydown', ev => {
 
-    const stationU = stations[edge.u];
-    const stationV = stations[edge.v];
+    if (ev.key === 'Escape') {
 
-    const selected = isMSTEdge(edge);
-
-    const dx = stationV.x - stationU.x;
-    const dy = stationV.y - stationU.y;
-
-    const length = Math.hypot(dx, dy);
-
-    const midX = (stationU.x + stationV.x) / 2;
-    const midY = (stationU.y + stationV.y) / 2;
-
-    // Dich nhan vuong goc voi tuyen duong
-    const offset = 17;
-
-    let labelX = midX;
-    let labelY = midY;
-
-    if (length > 0) {
-
-        labelX += (-dy / length) * offset;
-        labelY += (dx / length) * offset;
+        setMode('none');
     }
+});
 
-    const label = edge.weight + " km";
 
-    ctx.font = "bold 14px Arial";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
+// ==================================================
+// 20. KIEM TRA CANH THUOC MST
+// ==================================================
 
-    const textWidth = ctx.measureText(label).width;
+function isMSTEdge(e) {
 
-    const boxWidth = textWidth + 12;
+    return mstEdges.some(v =>
 
-    labelX = Math.max(
+        sameEdge(v, e) &&
 
-        boxWidth / 2,
-
-        Math.min(
-            canvas.width - boxWidth / 2,
-            labelX
-        )
-    );
-
-    labelY = Math.max(
-
-        11,
-
-        Math.min(canvas.height - 11, labelY)
-    );
-
-    ctx.fillStyle =
-
-        mstCalculated && selected
-
-            ? "#dcfce7"
-
-            : "#ffffff";
-
-    ctx.fillRect(
-
-        labelX - boxWidth / 2,
-
-        labelY - 11,
-
-        boxWidth,
-
-        22
-    );
-
-    ctx.fillStyle =
-
-        mstCalculated && selected
-
-            ? "#15803d"
-
-            : "#334155";
-
-    ctx.fillText(
-
-        label,
-
-        labelX,
-
-        labelY
+        v.weight === e.weight
     );
 }
 
 
 // ==================================================
-// 21. VE LAI TOAN BO DO THI
+// 21. VE TOAN BO DO THI
 // ==================================================
 
 function drawGraph() {
@@ -976,154 +970,307 @@ function drawGraph() {
         canvas.height
     );
 
-    // Lop 1: Ban do
-    drawMap();
 
-    // Lop 2: Tuyen duong
-    for (const edge of edges) {
+    // VE ANH BAN DO
 
-        drawEdge(edge);
+    if (mapImage) {
+
+        ctx.drawImage(
+
+            mapImage,
+
+            mapBounds.x,
+
+            mapBounds.y,
+
+            mapBounds.width,
+
+            mapBounds.height
+        );
     }
 
-    // Lop 3: Trong so
-    for (const edge of edges) {
 
-        drawEdgeLabel(edge);
+    // VE CAC TUYEN DUONG
+
+    for (const e of edges) {
+
+        const a = stations[e.u];
+
+        const b = stations[e.v];
+
+        const selected = isMSTEdge(e);
+
+        ctx.beginPath();
+
+        ctx.moveTo(a.x, a.y);
+
+        ctx.lineTo(b.x, b.y);
+
+        ctx.strokeStyle =
+
+            selected ? '#16a34a' :
+
+            mstCalculated ? '#94a3b8' :
+
+            '#64748b';
+
+        ctx.lineWidth =
+
+            selected ? 5 :
+
+            mstCalculated ? 2 : 3;
+
+        ctx.setLineDash(
+
+            mstCalculated && !selected
+
+                ? [8, 6]
+
+                : []
+        );
+
+        ctx.stroke();
+
+        ctx.setLineDash([]);
     }
 
-    // Lop 4: Ga
-    for (const station of stations) {
 
-        drawStation(station);
+    // VE TRONG SO
+
+    for (const e of edges) {
+
+        const l = edgeLabel(e);
+
+        ctx.fillStyle =
+
+            isMSTEdge(e)
+
+                ? '#dcfce7'
+
+                : 'white';
+
+        ctx.fillRect(
+
+            l.x - l.w / 2,
+
+            l.y - 11,
+
+            l.w,
+
+            22
+        );
+
+        ctx.fillStyle =
+
+            isMSTEdge(e)
+
+                ? '#15803d'
+
+                : '#334155';
+
+        ctx.textAlign = 'center';
+
+        ctx.textBaseline = 'middle';
+
+        ctx.fillText(
+
+            l.text,
+
+            l.x,
+
+            l.y
+        );
     }
 
-    // Lop 5: Ten ga
-    for (const station of stations) {
 
-        drawStationLabel(station);
+    // VE CAC GA
+
+    for (const s of stations) {
+
+        ctx.beginPath();
+
+        ctx.arc(
+
+            s.x,
+
+            s.y,
+
+            18,
+
+            0,
+
+            Math.PI * 2
+        );
+
+        ctx.fillStyle =
+
+            s === selectedStation
+
+                ? '#ea580c'
+
+                : '#2563eb';
+
+        ctx.fill();
+
+        ctx.strokeStyle = 'white';
+
+        ctx.lineWidth = 3;
+
+        ctx.stroke();
+
+        ctx.fillStyle = 'white';
+
+        ctx.font = 'bold 16px Arial';
+
+        ctx.textAlign = 'center';
+
+        ctx.textBaseline = 'middle';
+
+        ctx.fillText(
+
+            s.id,
+
+            s.x,
+
+            s.y
+        );
+    }
+
+
+    // VE TEN GA
+
+    for (const s of stations) {
+
+        ctx.font = 'bold 14px Arial';
+
+        const w = Math.min(
+
+            ctx.measureText(s.name).width,
+
+            canvas.width - 16
+
+        ) + 12;
+
+        const x = Math.max(
+
+            w / 2,
+
+            Math.min(
+
+                canvas.width - w / 2,
+
+                s.x
+            )
+        );
+
+        const y =
+
+            s.y + 46 > canvas.height
+
+                ? s.y - 34
+
+                : s.y + 34;
+
+        ctx.fillStyle = '#fffffff2';
+
+        ctx.fillRect(
+
+            x - w / 2,
+
+            y - 12,
+
+            w,
+
+            24
+        );
+
+        ctx.fillStyle = '#102747';
+
+        ctx.fillText(
+
+            s.name,
+
+            x,
+
+            y,
+
+            w - 12
+        );
     }
 }
 
 
 // ==================================================
-// 22. CAP NHAT THONG KE
+// 22. CHAY THUAT TOAN KRUSKAL
 // ==================================================
 
-function updateStatistics() {
-
-    document.getElementById("stationCount")
-        .textContent = stations.length;
-
-    document.getElementById("edgeCount")
-        .textContent = edges.length;
-}
-
-
-// ==================================================
-// 23. DAT LAI KET QUA MST
-// ==================================================
-
-function resetMST() {
-
-    mstEdges = [];
-
-    mstCalculated = false;
-
-    graphVersion++;
-
-    document.getElementById("totalWeight")
-        .textContent = "0 km";
-}
-
-
-// ==================================================
-// 24. TIM CAY KHUNG NHO NHAT
-// ==================================================
-
-document.getElementById("runMST")
-    .addEventListener("click", runMST);
-
-async function runMST() {
+$('runMST').onclick = async () => {
 
     if (isCalculating) {
+
         return;
     }
 
-    if (stations.length === 0) {
+    if (!stations.length) {
 
-        alert("Vui lòng thêm ga trước.");
+        alert('Vui lòng thêm ga.');
 
         return;
     }
 
     if (edges.length < stations.length - 1) {
 
-        alert("Không đủ tuyến đường để tạo cây khung.");
+        alert('Không đủ tuyến để tạo cây khung.');
 
         return;
     }
 
-    const totalInputWeight = edges.reduce(
+    if (totalInput() > MAX) {
 
-        (sum, edge) => sum + edge.weight,
-
-        0
-    );
-
-    if (totalInputWeight > 2147483647) {
-
-        alert("Tổng chiều dài vượt giới hạn xử lý.");
+        alert('Tổng trọng số vượt giới hạn.');
 
         return;
     }
 
-    const data = {
-
-        n: stations.length,
-
-        edges: edges
-    };
-
-    const currentVersion = graphVersion;
-
-    const runButton = document.getElementById("runMST");
-
-    const originalText = runButton.textContent;
+    const version = graphVersion;
 
     isCalculating = true;
 
-    runButton.disabled = true;
+    $('runMST').disabled = true;
 
-    runButton.textContent = "Đang tính toán...";
-
-    setStatus("Đang chạy thuật toán Kruskal...");
+    status('Đang chạy Kruskal...');
 
     try {
 
-        const response = await fetch("/mst", {
+        const response = await fetch('/mst', {
 
-            method: "POST",
+            method: 'POST',
 
             headers: {
 
-                "Content-Type": "application/json"
+                'Content-Type': 'application/json'
             },
 
-            body: JSON.stringify(data)
+            body: JSON.stringify({
+
+                n: stations.length,
+
+                edges
+            })
         });
 
         const result = await response.json();
 
-        if (currentVersion !== graphVersion) {
+        if (version !== graphVersion) {
 
             return;
         }
 
         if (!response.ok) {
 
-            throw new Error(
+            throw Error(
 
-                result.error || "Lỗi xử lý từ Server."
+                result.error || 'Lỗi server'
             );
         }
 
@@ -1133,14 +1280,9 @@ async function runMST() {
 
             drawGraph();
 
-            setStatus("Đồ thị không liên thông.");
+            status('Đồ thị không liên thông.');
 
-            alert(
-
-                "Đồ thị không liên thông. " +
-
-                "Không tồn tại cây khung nhỏ nhất."
-            );
+            alert('Không tồn tại MST.');
 
             return;
         }
@@ -1149,500 +1291,542 @@ async function runMST() {
 
         mstCalculated = true;
 
-        resetMode();
+        $('totalWeight').textContent =
 
-        document.getElementById("totalWeight")
-            .textContent = result.totalWeight + " km";
+            result.totalWeight + ' km';
 
-        drawGraph();
+        setMode('none');
 
-        setStatus(
+        status(
 
-            "Đã tìm thấy MST gồm " +
+            'MST gồm ' +
 
             mstEdges.length +
 
-            " tuyến đường, tổng chiều dài " +
+            ' tuyến, tổng ' +
 
             result.totalWeight +
 
-            " km."
+            ' km.'
         );
 
-        console.log("Ket qua MST:", result);
+    } catch (e) {
 
-    } catch (error) {
-
-        if (currentVersion === graphVersion) {
+        if (version === graphVersion) {
 
             resetMST();
 
             drawGraph();
 
-            console.error(error);
+            status('Lỗi tính MST.');
 
-            setStatus("Không thể tính MST.");
-
-            alert(
-
-                "Không thể tính MST: " +
-
-                error.message
-            );
+            alert(e.message);
         }
 
     } finally {
 
         isCalculating = false;
 
-        runButton.disabled = false;
-
-        runButton.textContent = originalText;
+        $('runMST').disabled = false;
     }
+};
+
+
+// ==================================================
+// 23. TAO DOI TUONG CHON FILE
+// ==================================================
+
+function fileInput(accept) {
+
+    const input = document.createElement('input');
+
+    input.type = 'file';
+
+    input.accept = accept;
+
+    input.hidden = true;
+
+    document.body.append(input);
+
+    return input;
+}
+
+const mapInput = fileInput(
+
+    'image/png,image/jpeg,image/webp'
+);
+
+const jsonInput = fileInput(
+
+    '.json,application/json'
+);
+
+
+// ==================================================
+// 24. DOC FILE ANH
+// ==================================================
+
+function readImage(file) {
+
+    return new Promise((resolve, reject) => {
+
+        const r = new FileReader();
+
+        r.onload = () => resolve(r.result);
+
+        r.onerror = () => reject(
+
+            Error('Không đọc được ảnh.')
+        );
+
+        r.readAsDataURL(file);
+    });
+}
+
+function loadImage(src) {
+
+    return new Promise((resolve, reject) => {
+
+        const image = new Image();
+
+        image.onload = () => resolve(image);
+
+        image.onerror = () => reject(
+
+            Error('Ảnh không hợp lệ.')
+        );
+
+        image.src = src;
+    });
 }
 
 
 // ==================================================
-// 25. XOA TOAN BO DU LIEU
+// 25. TAI BAN DO
 // ==================================================
 
-document.getElementById("clearMap")
-    .addEventListener("click", function () {
+$('loadMap').onclick = () => {
 
-        if (!confirm(
+    mapInput.value = '';
 
-            "Bạn có muốn xóa toàn bộ ga và tuyến đường không?"
-        )) {
+    mapInput.click();
+};
+
+mapInput.onchange = async () => {
+
+    const file = mapInput.files[0];
+
+    if (!file) {
+
+        return;
+    }
+
+    const token = ++loadVersion;
+
+    const version = dataVersion;
+
+    try {
+
+        if (![
+
+            'image/png',
+
+            'image/jpeg',
+
+            'image/webp'
+
+        ].includes(file.type)) {
+
+            throw Error('Chọn PNG, JPG hoặc WebP.');
+        }
+
+        const image = await loadImage(
+
+            await readImage(file)
+        );
+
+        if (
+
+            token !== loadVersion ||
+
+            version !== dataVersion
+        ) {
 
             return;
         }
 
-        mapLoadVersion++;
+        if (
+
+            stations.length &&
+
+            !confirm(
+
+                'Thay bản đồ sẽ xóa đồ thị hiện tại. ' +
+
+                'Tiếp tục?'
+            )
+        ) {
+
+            return;
+        }
+
+        mapImage = image;
+
+        mapBounds = boundsFor(image);
 
         stations = [];
+
         edges = [];
 
-        resetMST();
-        resetMode();
+        setMode('none');
 
-        drawGraph();
-        updateStatistics();
+        changed();
 
-        setStatus("Đã xóa toàn bộ dữ liệu đồ thị.");
-    });
+        status('Đã tải bản đồ.');
+
+    } catch (e) {
+
+        if (token === loadVersion) {
+
+            alert(e.message);
+        }
+    }
+};
 
 
 // ==================================================
-// 26. EXPORT JSON
+// 26. XOA TOAN BO DO THI
 // ==================================================
 
-document.getElementById("exportData")
-    .addEventListener("click", exportJSON);
+$('clearMap').onclick = () => {
 
-function exportJSON() {
+    if (!confirm(
 
-    const projectData = {
+        'Xóa toàn bộ ga và tuyến đường?'
+    )) {
+
+        return;
+    }
+
+    loadVersion++;
+
+    stations = [];
+
+    edges = [];
+
+    setMode('none');
+
+    changed();
+
+    status('Đã xóa đồ thị, giữ ảnh bản đồ.');
+};
+
+
+// ==================================================
+// 27. EXPORT JSON
+// ==================================================
+
+$('exportData').onclick = () => {
+
+    const data = {
 
         version: 1,
 
-        projectName: "Railway-MST",
+        projectName: 'Railway-MST',
 
         canvasWidth: canvas.width,
 
         canvasHeight: canvas.height,
 
-        mapImage: mapImage !== null
+        mapImage: mapImage
 
             ? mapImage.src
 
             : null,
 
-        stations: stations,
+        stations,
 
-        edges: edges
+        edges
     };
 
-    const jsonText = JSON.stringify(
+    const url = URL.createObjectURL(
 
-        projectData,
+        new Blob(
 
-        null,
+            [JSON.stringify(data, null, 4)],
 
-        4
+            { type: 'application/json' }
+        )
     );
 
-    const blob = new Blob(
+    const a = document.createElement('a');
 
-        [jsonText],
+    a.href = url;
 
-        { type: "application/json" }
+    a.download = 'railway-map.json';
+
+    document.body.append(a);
+
+    a.click();
+
+    a.remove();
+
+    setTimeout(
+
+        () => URL.revokeObjectURL(url),
+
+        1000
     );
-
-    const url = URL.createObjectURL(blob);
-
-    const link = document.createElement("a");
-
-    link.href = url;
-
-    link.download = "railway-map.json";
-
-    document.body.appendChild(link);
-
-    link.click();
-
-    link.remove();
-
-    setTimeout(function () {
-
-        URL.revokeObjectURL(url);
-
-    }, 1000);
-
-    setStatus("Đã yêu cầu tải xuống file JSON.");
-}
+};
 
 
 // ==================================================
-// 27. KIEM TRA DU LIEU JSON
+// 28. KIEM TRA FILE JSON
 // ==================================================
 
-function validateProject(data) {
+function validateProject(d) {
 
-    if (!data || typeof data !== "object") {
+    if (
 
-        throw new Error("File JSON không hợp lệ.");
+        !d ||
+
+        d.version !== 1 ||
+
+        d.projectName !== 'Railway-MST' ||
+
+        d.canvasWidth !== canvas.width ||
+
+        d.canvasHeight !== canvas.height ||
+
+        !Array.isArray(d.stations) ||
+
+        !Array.isArray(d.edges)
+    ) {
+
+        throw Error('Định dạng JSON không tương thích.');
     }
 
     if (
 
-        data.version !== 1 ||
+        d.mapImage !== null &&
 
-        data.projectName !== "Railway-MST"
-    ) {
+        (
 
-        throw new Error("Định dạng đồ án không được hỗ trợ.");
-    }
-
-    if (
-
-        data.canvasWidth !== canvas.width ||
-
-        data.canvasHeight !== canvas.height
-    ) {
-
-        throw new Error("Kích thước Canvas không tương thích.");
-    }
-
-    if (
-
-        !Array.isArray(data.stations) ||
-
-        !Array.isArray(data.edges)
-    ) {
-
-        throw new Error("Thiếu danh sách ga hoặc tuyến đường.");
-    }
-
-    // Kiem tra anh ban do
-    if (data.mapImage !== null) {
-
-        if (
-
-            typeof data.mapImage !== "string" ||
+            typeof d.mapImage !== 'string' ||
 
             !/^data:image\/(png|jpeg|webp);base64,/i
-                .test(data.mapImage)
-        ) {
+                .test(d.mapImage)
+        )
+    ) {
 
-            throw new Error("Dữ liệu ảnh không hợp lệ.");
-        }
+        throw Error('Ảnh không hợp lệ.');
     }
 
-    // Kiem tra danh sach ga
-    for (let i = 0; i < data.stations.length; i++) {
 
-        const station = data.stations[i];
+    // KIEM TRA CAC GA
+
+    for (let i = 0; i < d.stations.length; i++) {
+
+        const s = d.stations[i];
 
         if (
 
-            !station ||
+            !s ||
 
-            station.id !== i ||
+            s.id !== i ||
 
-            !Number.isFinite(station.x) ||
+            !Number.isFinite(s.x) ||
 
-            !Number.isFinite(station.y) ||
+            !Number.isFinite(s.y) ||
 
-            station.x < 0 ||
+            s.x < 0 ||
 
-            station.y < 0 ||
+            s.y < 0 ||
 
-            station.x > canvas.width ||
+            s.x > canvas.width ||
 
-            station.y > canvas.height
+            s.y > canvas.height
         ) {
 
-            throw new Error("Dữ liệu ga không hợp lệ.");
+            throw Error('Dữ liệu ga không hợp lệ.');
         }
     }
 
-    // Kiem tra danh sach canh
-    const edgeKeys = new Set();
 
-    let totalWeight = 0;
+    // KIEM TRA CAC TUYEN DUONG
 
-    for (const edge of data.edges) {
+    const keys = new Set();
+
+    let total = 0;
+
+    for (const e of d.edges) {
 
         if (
 
-            !edge ||
+            !e ||
 
-            !Number.isInteger(edge.u) ||
+            !Number.isInteger(e.u) ||
 
-            !Number.isInteger(edge.v) ||
+            !Number.isInteger(e.v) ||
 
-            !Number.isSafeInteger(edge.weight) ||
+            e.u < 0 ||
 
-            edge.u < 0 ||
+            e.v < 0 ||
 
-            edge.v < 0 ||
+            e.u >= d.stations.length ||
 
-            edge.u >= data.stations.length ||
+            e.v >= d.stations.length ||
 
-            edge.v >= data.stations.length ||
+            e.u === e.v ||
 
-            edge.u === edge.v ||
+            !Number.isSafeInteger(e.weight) ||
 
-            edge.weight <= 0 ||
-
-            edge.weight > 2147483647
+            e.weight <= 0
         ) {
 
-            throw new Error("Dữ liệu tuyến đường không hợp lệ.");
+            throw Error('Tuyến không hợp lệ.');
         }
 
         const key =
 
-            Math.min(edge.u, edge.v) + "-" +
+            Math.min(e.u, e.v) +
 
-            Math.max(edge.u, edge.v);
+            '-' +
 
-        if (edgeKeys.has(key)) {
+            Math.max(e.u, e.v);
 
-            throw new Error("File chứa tuyến đường trùng lặp.");
+        if (keys.has(key)) {
+
+            throw Error('Tuyến trùng lặp.');
         }
 
-        edgeKeys.add(key);
+        keys.add(key);
 
-        totalWeight += edge.weight;
+        total += e.weight;
 
-        if (totalWeight > 2147483647) {
+        if (total > MAX) {
 
-            throw new Error("Tổng chiều dài vượt giới hạn xử lý.");
+            throw Error('Tổng trọng số vượt giới hạn.');
         }
     }
 }
 
 
 // ==================================================
-// 28. IMPORT JSON
+// 29. IMPORT JSON
 // ==================================================
 
-document.getElementById("importData")
-    .addEventListener("click", function () {
+$('importData').onclick = () => {
 
-        jsonInput.value = "";
+    jsonInput.value = '';
 
-        jsonInput.click();
-    });
+    jsonInput.click();
+};
 
-jsonInput.addEventListener("change", async function () {
+jsonInput.onchange = async () => {
 
     const file = jsonInput.files[0];
 
     if (!file) {
+
         return;
     }
 
-    const currentLoad = ++mapLoadVersion;
+    const token = ++loadVersion;
 
-    const currentVersion = graphVersion;
+    const version = dataVersion;
 
     try {
 
-        const jsonText = await file.text();
+        const d = JSON.parse(await file.text());
 
-        const data = JSON.parse(jsonText);
+        validateProject(d);
 
-        validateProject(data);
+        const image = d.mapImage
 
-        let importedImage = null;
+            ? await loadImage(d.mapImage)
 
-        if (data.mapImage !== null) {
+            : null;
 
-            importedImage = await loadImage(
-
-                data.mapImage
-            );
-        }
+        const b = boundsFor(image);
 
         if (
 
-            currentLoad !== mapLoadVersion ||
+            token !== loadVersion ||
 
-            currentVersion !== graphVersion
+            version !== dataVersion
         ) {
 
             return;
         }
 
-        // Kiem tra toa do ga tren ban do
-        if (importedImage !== null) {
+        if (d.stations.some(s =>
 
-            const scale = Math.min(
+            !inside(s.x, s.y, b)
+        )) {
 
-                canvas.width / importedImage.width,
-
-                canvas.height / importedImage.height
-            );
-
-            const width = importedImage.width * scale;
-
-            const height = importedImage.height * scale;
-
-            const x = (canvas.width - width) / 2;
-
-            const y = (canvas.height - height) / 2;
-
-            for (const station of data.stations) {
-
-                if (
-
-                    station.x < x - 0.001 ||
-
-                    station.y < y - 0.001 ||
-
-                    station.x > x + width + 0.001 ||
-
-                    station.y > y + height + 0.001
-                ) {
-
-                    throw new Error(
-
-                        "Có ga nằm ngoài vùng bản đồ."
-                    );
-                }
-            }
+            throw Error('Có ga nằm ngoài bản đồ.');
         }
-
-        // Xac nhan thay the du lieu
-        if (
-
-            stations.length > 0 ||
-
-            edges.length > 0 ||
-
-            mapImage !== null
-        ) {
-
-            if (!confirm(
-
-                "Bạn có muốn thay thế dữ liệu hiện tại không?"
-            )) {
-
-                return;
-            }
-        }
-
-        // Khoi phuc ga va ten ga
-        stations = data.stations.map(function (station) {
-
-            return {
-
-                id: station.id,
-
-                name: normalizeStationName(
-
-                    station.name,
-
-                    station.id
-                ),
-
-                x: station.x,
-
-                y: station.y
-            };
-        });
-
-        edges = data.edges.map(function (edge) {
-
-            return {
-
-                u: edge.u,
-
-                v: edge.v,
-
-                weight: edge.weight
-            };
-        });
-
-        mapImage = importedImage;
-
-        calculateMapBounds();
-
-        resetMST();
-
-        resetMode();
-
-        drawGraph();
-
-        updateStatistics();
-
-        setStatus("Import dữ liệu thành công!");
-
-        alert("Import dữ liệu thành công!");
-
-    } catch (error) {
 
         if (
 
-            currentLoad === mapLoadVersion &&
+            (stations.length || edges.length || mapImage) &&
 
-            currentVersion === graphVersion
+            !confirm('Thay thế dữ liệu hiện tại?')
         ) {
 
-            console.error(error);
+            return;
+        }
 
-            alert(
+        stations = d.stations.map(s => ({
 
-                "Không thể Import JSON: " +
+            id: s.id,
 
-                error.message
-            );
+            name: nameOf(s.name, s.id),
+
+            x: s.x,
+
+            y: s.y
+        }));
+
+        edges = d.edges.map(e => ({
+
+            u: e.u,
+
+            v: e.v,
+
+            weight: e.weight
+        }));
+
+        mapImage = image;
+
+        mapBounds = b;
+
+        setMode('none');
+
+        changed();
+
+        status('Import thành công.');
+
+    } catch (e) {
+
+        if (
+
+            token === loadVersion &&
+
+            version === dataVersion
+        ) {
+
+            alert('Import thất bại: ' + e.message);
         }
     }
-});
+};
 
 
 // ==================================================
-// 29. HUY CONG CU BANG PHIM ESC
+// 30. KHOI TAO CHUONG TRINH
 // ==================================================
 
-document.addEventListener("keydown", function (event) {
-
-    if (event.key === "Escape") {
-
-        resetMode();
-    }
-});
-
-
-// ==================================================
-// 30. KHOI TAO GIAO DIEN
-// ==================================================
-
-resetMode();
-
-drawGraph();
+setMode('none');
 
 updateStatistics();

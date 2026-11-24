@@ -1,25 +1,26 @@
-
 <!DOCTYPE html>
 <html lang="vi">
+
 <head>
+
     <meta charset="UTF-8">
+
     <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+          content="width=device-width, initial-scale=1">
 
     <title>Railway MST</title>
 
     <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
-
-    <!-- HEADER -->
 
     <header class="header">
 
         <div class="brand">
 
-            <div class="brand-icon">🚆</div>
+            <span class="brand-icon">🚆</span>
 
             <div>
                 <h1>RAILWAY MST</h1>
@@ -29,161 +30,122 @@
 
         </div>
 
-        <div class="algorithm-label">
-            Kruskal Algorithm
-        </div>
+        <span>Kruskal Algorithm</span>
 
     </header>
 
 
-    <!-- WORKSPACE -->
-
     <main class="workspace">
 
-        <!-- SIDEBAR -->
+        <!-- THANH CONG CU -->
 
         <aside class="sidebar">
 
-            <div class="tool-group">
+            <h2>CÔNG CỤ BẢN ĐỒ</h2>
 
-                <h2>CÔNG CỤ BẢN ĐỒ</h2>
+            <button id="loadMap">
+                🗺️ Tải bản đồ
+            </button>
 
-                <button id="loadMap">
-                    🗺️ Tải bản đồ
-                </button>
+            <button id="addStation">
+                📍 Thêm ga
+            </button>
 
-                <button id="addStation">
-                    📍 Thêm ga
-                </button>
+            <button id="addEdge">
+                🔗 Nối hai ga
+            </button>
 
-                <button id="addEdge">
-                    🔗 Nối hai ga
-                </button>
+            <button id="renameStation">
+                ✏️ Đổi tên ga
+            </button>
 
-                <button id="renameStation">
-                    ✏️ Đổi tên ga
-                </button>
+            <button id="moveStation">
+                ✥ Di chuyển ga
+            </button>
 
-            </div>
+            <button id="editEdge">
+                ✏️ Sửa trọng số
+            </button>
+
+            <button id="deleteStation" class="danger">
+                Xóa ga
+            </button>
+
+            <button id="deleteEdge" class="danger">
+                Xóa tuyến đường
+            </button>
 
 
-            <div class="tool-group">
+            <h2>THUẬT TOÁN</h2>
 
-                <h2>THUẬT TOÁN</h2>
-
-                <button id="runMST" class="primary">
-                    Tìm cây khung nhỏ nhất
-                </button>
-
-            </div>
+            <button id="runMST" class="primary">
+                Tìm cây khung nhỏ nhất
+            </button>
 
 
-            <div class="tool-group">
+            <h2>QUẢN LÝ DỮ LIỆU</h2>
 
-                <h2>QUẢN LÝ DỮ LIỆU</h2>
+            <button id="importData">
+                📂 Import JSON
+            </button>
 
-                <button id="importData">
-                    📂 Import JSON
-                </button>
+            <button id="exportData">
+                💾 Export JSON
+            </button>
 
-                <button id="exportData">
-                    💾 Export JSON
-                </button>
-
-                <button id="clearMap" class="danger">
-                    🗑️ Xóa dữ liệu
-                </button>
-
-            </div>
+            <button id="clearMap" class="danger">
+                Xóa dữ liệu
+            </button>
 
 
             <div class="help-panel">
 
-                <h3>Hướng dẫn thao tác</h3>
+                <strong>Hướng dẫn thao tác</strong>
 
-                <p id="toolStatus">
-                    Chọn công cụ để bắt đầu.
-                </p>
+                <p id="toolStatus" aria-live="polite"></p>
 
             </div>
 
         </aside>
 
 
-        <!-- MAIN CONTENT -->
+        <!-- NOI DUNG CHINH -->
 
         <section class="content">
 
             <div class="map-panel">
 
-                <div class="panel-header">
+                <h2>Mạng lưới đường sắt</h2>
 
-                    <div>
-
-                        <h2>Mạng lưới đường sắt</h2>
-
-                        <p>
-                            Xây dựng và tối ưu hệ thống
-                            kết nối các ga
-                        </p>
-
-                    </div>
-
-                    <span class="canvas-label">
-                        GRAPH VIEW
-                    </span>
-
-                </div>
-
+                <p>
+                    Xây dựng và tối ưu hệ thống kết nối các ga
+                </p>
 
                 <canvas id="graphCanvas"
                         width="1000"
                         height="600">
                 </canvas>
 
-
-                <!-- LEGEND -->
-
                 <div class="legend">
 
-                    <div class="legend-item">
+                    <span>🔵 Ga đường sắt</span>
 
-                        <span class="legend-station"></span>
+                    <span>━ Tuyến ban đầu</span>
 
-                        Ga đường sắt
+                    <span class="green">━ Tuyến MST</span>
 
-                    </div>
-
-                    <div class="legend-item">
-
-                        <span class="legend-edge"></span>
-
-                        Tuyến ban đầu
-
-                    </div>
-
-                    <div class="legend-item">
-
-                        <span class="legend-mst"></span>
-
-                        Tuyến thuộc MST
-
-                    </div>
-
-                    <div class="legend-item">
-
-                        <span class="legend-rejected"></span>
-
-                        Tuyến bị loại
-
-                    </div>
+                    <span>┄ Tuyến không thuộc MST</span>
 
                 </div>
 
             </div>
 
 
-            <!-- STATISTICS -->
+            <!-- THONG KE -->
+
+            <h2 class="section-title">
+                Thống kê mạng lưới
+            </h2>
 
             <div class="statistics">
 
@@ -191,13 +153,9 @@
 
                     <div class="stat-icon">📍</div>
 
-                    <div>
+                    <p>Số lượng ga</p>
 
-                        <p>Số lượng ga</p>
-
-                        <h2 id="stationCount">0</h2>
-
-                    </div>
+                    <h2 id="stationCount">0</h2>
 
                 </div>
 
@@ -206,13 +164,20 @@
 
                     <div class="stat-icon">🔗</div>
 
-                    <div>
+                    <p>Số tuyến ban đầu</p>
 
-                        <p>Số tuyến đường</p>
+                    <h2 id="edgeCount">0</h2>
 
-                        <h2 id="edgeCount">0</h2>
+                </div>
 
-                    </div>
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">🚆</div>
+
+                    <p>Số tuyến thuộc MST</p>
+
+                    <h2 id="mstEdgeCount">—</h2>
 
                 </div>
 
@@ -221,11 +186,135 @@
 
                     <div class="stat-icon">📏</div>
 
-                    <div>
+                    <p>Chiều dài ban đầu</p>
 
-                        <p>Tổng chiều dài MST</p>
+                    <h2 id="originalWeight">0 km</h2>
 
-                        <h2 id="totalWeight">0 km</h2>
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">🌐</div>
+
+                    <p>Chiều dài MST</p>
+
+                    <h2 id="totalWeight">0 km</h2>
+
+                </div>
+
+
+                <div class="stat-card">
+
+                    <div class="stat-icon">📉</div>
+
+                    <p>Chiều dài tiết kiệm</p>
+
+                    <h2 id="savedWeight" class="success">
+                        —
+                    </h2>
+
+                </div>
+
+            </div>
+
+
+            <!-- BIEU DO -->
+
+            <div class="analysis-panel">
+
+                <h2>Hiệu quả tối ưu mạng lưới</h2>
+
+                <p id="analysisStatus">
+                    Hãy chạy thuật toán Kruskal để xem kết quả.
+                </p>
+
+
+                <div class="chart">
+
+                    <div class="chart-label">
+
+                        <span>Mạng lưới ban đầu</span>
+
+                        <strong id="originalChartValue">
+                            0 km
+                        </strong>
+
+                    </div>
+
+                    <div class="bar-track">
+
+                        <div id="originalBar"
+                             class="bar original-bar">
+                        </div>
+
+                    </div>
+
+
+                    <div class="chart-label">
+
+                        <span>Mạng lưới MST</span>
+
+                        <strong id="mstChartValue">
+                            —
+                        </strong>
+
+                    </div>
+
+                    <div class="bar-track">
+
+                        <div id="mstBar"
+                             class="bar mst-bar">
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="result-panel">
+
+                    <div id="percentCircle"
+                         class="percent-circle">
+
+                        <div class="percent-inner">
+
+                            <strong id="savingPercent">
+                                —
+                            </strong>
+
+                            <span>Tiết kiệm</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="result-details">
+
+                        <h3>Kết quả tối ưu</h3>
+
+                        <p>
+                            Số tuyến được loại bỏ:
+
+                            <strong id="removedEdges">
+                                —
+                            </strong>
+                        </p>
+
+                        <p>
+                            Chiều dài tiết kiệm:
+
+                            <strong id="savedWeightDetail">
+                                —
+                            </strong>
+                        </p>
+
+                        <p id="resultMessage">
+
+                            Chưa có kết quả MST.
+
+                        </p>
 
                     </div>
 
@@ -238,22 +327,23 @@
     </main>
 
 
-    <!-- FOOTER -->
-
     <footer>
 
         <p>
-            Railway-MST | Đồ án cuối kỳ
-            - Lý thuyết đồ thị
+            Railway-MST | Đồ án cuối kỳ – Lý thuyết đồ thị
         </p>
 
         <p>
-            Minimum Spanning Tree - Kruskal Algorithm
+            Minimum Spanning Tree – Kruskal Algorithm
         </p>
 
     </footer>
 
+
     <script src="script.js"></script>
 
+    <script src="statistics.js"></script>
+
 </body>
+
 </html>
