@@ -646,10 +646,10 @@ hệ thống đường sắt thực tế.
 
 ### Tác giả
 
-- Họ và tên: [Điền họ và tên]
-- MSSV: [Điền mã số sinh viên]
-- Lớp: [Điền lớp]
-- Giảng viên hướng dẫn: [Điền tên giảng viên]
+- Họ và tên: Nguyễn Tiến Thành
+- MSSV: 51.01.103.081
+- Lớp: SPTIN.B
+- Giảng viên hướng dẫn: TS. Nguyễn Viết Hưng
 
 ### GitHub Repository
 
