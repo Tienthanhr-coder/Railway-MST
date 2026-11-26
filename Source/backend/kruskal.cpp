@@ -124,10 +124,7 @@ static KruskalTraceResult runKruskal(
 
         // Dung khi da du n - 1 canh
 
-        if (
-            result.selectedEdges.size() ==
-            static_cast<std::size_t>(n - 1)
-        ) {
+        if (result.selectedEdges.size() == static_cast<std::size_t>(n - 1)) {
 
             break;
         }
@@ -163,49 +160,28 @@ static KruskalTraceResult runKruskal(
         // Ghi lai tung buoc neu can
 
         if (recordSteps) {
-
             KruskalStep step;
 
             step.stepNumber = ++stepNumber;
-
             step.edge = edge;
-
             step.rootU = rootU;
-
             step.rootV = rootV;
-
             step.accepted = accepted;
-
-            step.totalWeight =
-                result.totalWeight;
-
-            step.selectedCount =
-                static_cast<int>(
-                    result.selectedEdges.size()
-                );
-
-            step.componentCount =
-                dsu.getComponentCount();
-
-            step.components =
-                dsu.getComponents();
-
+            step.totalWeight = result.totalWeight;
+            step.selectedCount = static_cast<int>(result.selectedEdges.size());
+            step.componentCount = dsu.getComponentCount();
+            step.components = dsu.getComponents();
 
             // Luu buoc vao ket qua
 
-            result.steps.push_back(
-                std::move(step)
-            );
+            result.steps.push_back(std::move(step));
         }
     }
 
 
     // Kiem tra tinh lien thong
 
-    result.isConnected =
-
-        dsu.getComponentCount() == 1;
-
+    result.isConnected = dsu.getComponentCount() == 1;
 
     return result;
 }

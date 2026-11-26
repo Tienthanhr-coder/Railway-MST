@@ -53,16 +53,10 @@ public:
 
         int rootV = find(v);
 
-
-        // Hai dinh cung tap hop
-
         if (rootU == rootV) {
 
             return false;
         }
-
-
-        // Union by Rank
 
         if (rank[rootU] < rank[rootV]) {
 
@@ -75,9 +69,6 @@ public:
 
             rank[rootU]++;
         }
-
-
-        // Giam so luong tap hop
 
         componentCount--;
 
