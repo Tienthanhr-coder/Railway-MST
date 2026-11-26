@@ -124,10 +124,7 @@ static KruskalTraceResult runKruskal(
 
         // Dung khi da du n - 1 canh
 
-        if (
-            result.selectedEdges.size() ==
-            static_cast<std::size_t>(n - 1)
-        ) {
+        if (result.selectedEdges.size() ==static_cast<std::size_t>(n - 1)) {
 
             break;
         }
