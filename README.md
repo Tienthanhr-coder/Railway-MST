@@ -3,14 +3,6 @@
 
 ## Ứng dụng cây khung nhỏ nhất để xây dựng hệ thống đường sắt tối ưu
 
-![Version](https://img.shields.io/badge/Version-1.0-blue)
-![C++](https://img.shields.io/badge/C++-17-00599C)
-![HTML](https://img.shields.io/badge/HTML-5-E34F26)
-![CSS](https://img.shields.io/badge/CSS-3-1572B6)
-![JavaScript](https://img.shields.io/badge/JavaScript-ES6-F7DF1E)
-![Algorithm](https://img.shields.io/badge/Algorithm-Kruskal-green)
-![Platform](https://img.shields.io/badge/Platform-Linux%20%7C%20WSL-orange)
-
 ---
 
 ## 1. Giới thiệu đồ án
