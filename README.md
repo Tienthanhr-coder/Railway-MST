@@ -3,8 +3,6 @@
 
 ## Ứng dụng cây khung nhỏ nhất để xây dựng hệ thống đường sắt tối ưu
 
----
-
 ## 1. Giới thiệu đồ án
 
 Railway-MST là đồ án cuối kỳ môn Lý thuyết đồ thị,
