@@ -127,9 +127,9 @@ static KruskalTraceResult runKruskal(int n, std::vector<Edge> edges, bool record
 
         // Lay ma thanh phan lien thong
 
-        int rootU = components.find(edge.u);
+        int componentU = components.find(edge.u);
 
-        int rootV = components.find(edge.v);
+        int componentV = components.find(edge.v);
 
 
         // Kiem tra va hop nhat
@@ -162,9 +162,9 @@ static KruskalTraceResult runKruskal(int n, std::vector<Edge> edges, bool record
 
             step.edge = edge;
 
-            step.rootU = rootU;
+            step.componentU = componentU;
 
-            step.rootV = rootV;
+            step.componentV = componentV;
 
             step.accepted = accepted;
 

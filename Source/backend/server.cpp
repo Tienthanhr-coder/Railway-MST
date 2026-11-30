@@ -283,13 +283,13 @@ json stepToJson(const KruskalStep& step) {
         },
 
         {
-            "rootU",
-            step.rootU
+            "componentU",
+            step.componentU
         },
 
         {
-            "rootV",
-            step.rootV
+            "componentV",
+            step.componentV
         },
 
         {
@@ -489,7 +489,7 @@ void handleMSTSteps(
         }
 
 
-        // TAO CAC TAP HOP DSU BAN DAU
+        // KHOI TAO CAC THANH PHAN LIEN THONG
 
         json initialComponents =
             json::array();

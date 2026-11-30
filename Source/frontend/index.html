@@ -318,7 +318,7 @@
 
                         <p>
                             Quan sát quá trình lựa chọn cạnh,
-                            kiểm tra chu trình và hợp nhất DSU.
+                            kiểm tra chu trình và hợp nhất thành phần liên thông.
                         </p>
 
                     </div>
@@ -440,7 +440,7 @@
 
                     <div class="simulation-stat">
 
-                        <span>Số tập hợp DSU</span>
+                        <span>Số thành phần liên thông</span>
 
                         <strong id="simulationComponents">
                             0
@@ -476,16 +476,16 @@
                         sau đó nhấn nút Bắt đầu.
                     </p>
 
-                    <div class="root-information">
+                    <div class="component-information">
 
                         <span>
-                            Root U:
-                            <strong id="rootUValue">—</strong>
+                            Thành phần U:
+                            <strong id="componentUValue">—</strong>
                         </span>
 
                         <span>
-                            Root V:
-                            <strong id="rootVValue">—</strong>
+                            Thành phần V:
+                            <strong id="componentVValue">—</strong>
                         </span>
 
                     </div>
@@ -493,21 +493,21 @@
                 </div>
 
 
-                <!-- DSU -->
+                	<!-- CONNECTED COMPONENTS -->
 
-                <div class="dsu-panel">
+                <div class="component-panel">
 
-                    <h3>Các tập hợp DSU hiện tại</h3>
+                    <h3>Các thành phần liên thông</h3>
 
                     <p class="section-description">
                         Các đỉnh cùng tập hợp đã được kết nối
                         thông qua những cạnh được chấp nhận.
                     </p>
 
-                    <div id="dsuGroups" class="dsu-groups">
+                    <div id="componentGroups" class="component-groups">
 
                         <p class="empty-message">
-                            Chưa có dữ liệu DSU.
+                            Chưa có dữ liệu liên thông.
                         </p>
 
                     </div>
@@ -589,8 +589,6 @@
             <span>JavaScript</span>
 
             <span>Kruskal</span>
-
-            <span>DSU</span>
 
         </div>
 

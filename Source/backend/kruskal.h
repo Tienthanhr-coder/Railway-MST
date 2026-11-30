@@ -42,9 +42,9 @@ struct KruskalStep {
 
     Edge edge{};
 
-    int rootU = 0;
+    int componentU = 0;
 
-    int rootV = 0;
+    int componentV = 0;
 
     bool accepted = false;
 

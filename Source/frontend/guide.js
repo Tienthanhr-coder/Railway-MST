@@ -96,7 +96,7 @@ function initializeGuide() {
                 Railway-MST là ứng dụng mô phỏng và
                 tối ưu mạng lưới đường sắt bằng
                 thuật toán Kruskal kết hợp với
-                cấu trúc dữ liệu Disjoint Set Union (DSU).
+                phương pháp kiểm tra thành phần liên thông.
 
             </p>
 
@@ -250,7 +250,7 @@ function initializeGuide() {
                         Sử dụng Bước trước, Bước tiếp
                         hoặc Chạy tự động để quan sát
                         quá trình xét cạnh, kiểm tra
-                        chu trình và hợp nhất DSU.
+                        chu trình và hợp nhất thành phần liên thông.
 
                     </p>
 

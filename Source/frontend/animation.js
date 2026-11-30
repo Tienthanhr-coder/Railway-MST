@@ -43,10 +43,10 @@ const simUI = {
     title: $("stepTitle"),
     description: $("stepDescription"),
 
-    rootU: $("rootUValue"),
-    rootV: $("rootVValue"),
+    componentU: $("componentUValue"),
+    componentV: $("componentVValue"),
 
-    groups: $("dsuGroups"),
+    groups: $("componentGroups"),
     table: $("sortedEdgesBody")
 };
 
@@ -206,9 +206,9 @@ function clearSimulation(message = "") {
 
     simUI.rejected.textContent = "0";
 
-    simUI.rootU.textContent = "—";
+    simUI.componentU.textContent = "—";
 
-    simUI.rootV.textContent = "—";
+    simUI.componentV.textContent = "—";
 
     simUI.explanation.className =
         "step-explanation";
@@ -227,7 +227,7 @@ function clearSimulation(message = "") {
 
     emptyGroup.className = "empty-message";
 
-    emptyGroup.textContent = "Chưa có dữ liệu DSU.";
+    emptyGroup.textContent = "Chưa có dữ liệu liên thông.";
 
     simUI.groups.appendChild(emptyGroup);
 
@@ -518,7 +518,7 @@ function getCurrentSimulationStep() {
 
 
 // ==================================================
-// 14. HIEN THI CAC TAP HOP DSU
+// 14. HIEN THI CAC THANH PHAN LIEN THONG
 // ==================================================
 
 function renderSimulationGroups(components) {
@@ -529,7 +529,7 @@ function renderSimulationGroups(components) {
 
         const group = document.createElement("div");
 
-        group.className = "dsu-group";
+        group.className = "component-group";
 
         if (component.length > 1) {
 
@@ -540,7 +540,7 @@ function renderSimulationGroups(components) {
 
             const node = document.createElement("span");
 
-            node.className = "dsu-node";
+            node.className = "component-node";
 
             node.textContent = vertex;
 
@@ -666,11 +666,11 @@ function renderStepExplanation() {
 
         simUI.description.textContent =
             "Sắp xếp các cạnh theo trọng số tăng dần. " +
-            "Mỗi đỉnh ban đầu thuộc một tập hợp DSU riêng.";
+            "Ban đầu, mỗi đỉnh là một thành phần liên thông riêng.";
 
-        simUI.rootU.textContent = "—";
+        simUI.componentU.textContent = "—";
 
-        simUI.rootV.textContent = "—";
+        simUI.componentV.textContent = "—";
 
         return;
     }
@@ -681,9 +681,9 @@ function renderStepExplanation() {
 
     const nameV = simulationStationName(edge.v);
 
-    simUI.rootU.textContent = step.rootU;
+    simUI.componentU.textContent = step.componentU;
 
-    simUI.rootV.textContent = step.rootV;
+    simUI.componentV.textContent = step.componentV;
 
     if (step.accepted) {
 
@@ -699,13 +699,13 @@ function renderStepExplanation() {
 
         simUI.description.textContent =
 
-            "Root U = " + step.rootU +
+            "Thành phần U = " + step.componentU +
 
-            ", Root V = " + step.rootV +
+            ", Thành phần V = " + step.componentV +
 
             ". Hai đỉnh thuộc hai tập hợp khác nhau. " +
 
-            "Tiến hành Union và thêm cạnh vào cây khung.";
+            "Hợp nhất hai thành phần và thêm cạnh vào cây khung.";
 
     } else {
 
@@ -721,7 +721,7 @@ function renderStepExplanation() {
 
         simUI.description.textContent =
 
-            "Root U = Root V = " + step.rootU +
+            "Thành phần U = Thành phần V = " + step.componentU +
 
             ". Hai đỉnh đã thuộc cùng một tập hợp. " +
 
@@ -1236,7 +1236,7 @@ function renderSimulation() {
 
         rejectedCount;
 
-    // Cap nhat DSU va bang du lieu
+    // Cap nhat thanh phan lien thong va bang du lieu
 
     renderSimulationGroups(components);
 

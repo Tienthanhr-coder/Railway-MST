@@ -381,7 +381,7 @@
    8. ROOT INFORMATION
 ======================================== */
 
-.root-information {
+.component-information {
     display: flex;
 
     flex-wrap: wrap;
@@ -391,7 +391,7 @@
     margin-top: 16px;
 }
 
-.root-information span {
+.component-information span {
     background: white;
 
     border: 1px solid #0000000d;
@@ -403,7 +403,7 @@
     font-size: 13px;
 }
 
-.root-information strong {
+.component-information strong {
     margin-left: 5px;
 
     color: var(--navy);
@@ -413,14 +413,14 @@
 
 
 /* ========================================
-   9. DSU GROUPS
+   9. CONNECTED COMPONENTS
 ======================================== */
 
-.dsu-panel {
+.component-panel {
     margin-top: 28px;
 }
 
-.dsu-panel h3 {
+.component-panel h3 {
     margin: 0;
 
     font-size: 16px;
@@ -436,7 +436,7 @@
     font-size: 12px;
 }
 
-.dsu-groups {
+.component-groups {
     display: flex;
 
     flex-wrap: wrap;
@@ -456,7 +456,7 @@
     border-radius: 10px;
 }
 
-.dsu-group {
+.component-group {
     display: flex;
 
     flex-wrap: wrap;
@@ -476,13 +476,13 @@
     max-width: 100%;
 }
 
-.dsu-group.merged {
+.component-group.merged {
     background: #f0fdf4;
 
     border-color: #86efac;
 }
 
-.dsu-node {
+.component-node {
     display: inline-flex;
 
     justify-content: center;
@@ -507,7 +507,7 @@
         0 2px 4px #2563eb20;
 }
 
-.dsu-group.merged .dsu-node {
+.component-group.merged .component-node {
     background: var(--green);
 
     box-shadow:
@@ -643,7 +643,7 @@
     font-size: 13px;
 }
 
-.dsu-groups > .empty-message {
+.component-groups > .empty-message {
     width: 100%;
 
     margin: auto;

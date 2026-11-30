@@ -82,13 +82,13 @@ int main() {
             << " km\n";
 
         cout
-            << "Root U: "
-            << step.rootU
+            << "Thành phần U: "
+            << step.componentU
             << "\n";
 
         cout
-            << "Root V: "
-            << step.rootV
+            << "Thành phần V: "
+            << step.componentV
             << "\n";
 
         cout
@@ -111,14 +111,14 @@ int main() {
             << "\n";
 
         cout
-            << "So tap hop DSU: "
+            << "So thanh phan lien thong: "
             << step.componentCount
             << "\n";
 
 
-        // Hien thi cac tap hop DSU
+        // Hien thi cac thanh phan lien thong
 
-        cout << "Cac tap hop: ";
+        cout << "Cac thanh phan lien thong: ";
 
         for (const auto& group : step.components) {
 
