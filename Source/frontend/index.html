@@ -56,8 +56,6 @@
 
         <a href="#simulationPanel">▶ Mô phỏng Kruskal</a>
 
-        <a href="#analysisSection">▥ Kết quả tối ưu</a>
-
     </nav>
 
 
@@ -228,18 +226,6 @@
 
                     <h2 id="totalWeight" class="success">
                         0 km
-                    </h2>
-
-                </div>
-
-                <div class="stat-card">
-
-                    <div class="stat-icon green-icon">📉</div>
-
-                    <p>Chiều dài tiết kiệm</p>
-
-                    <h2 id="savedWeight" class="success">
-                        —
                     </h2>
 
                 </div>
@@ -577,113 +563,6 @@
 
             </section>
 
-
-            <!-- 8. ANALYSIS -->
-
-            <section id="analysisSection"
-                     class="analysis-panel">
-
-                <span class="eyebrow">
-                    03 / OPTIMIZATION RESULTS
-                </span>
-
-                <h2>Hiệu quả tối ưu mạng lưới</h2>
-
-                <p id="analysisStatus">
-                    Hãy chạy thuật toán Kruskal để xem kết quả.
-                </p>
-
-
-                <div class="chart">
-
-                    <div class="chart-label">
-
-                        <span>Mạng lưới ban đầu</span>
-
-                        <strong id="originalChartValue">
-                            0 km
-                        </strong>
-
-                    </div>
-
-                    <div class="bar-track">
-
-                        <div id="originalBar"
-                             class="bar original-bar">
-                        </div>
-
-                    </div>
-
-
-                    <div class="chart-label">
-
-                        <span>Mạng lưới MST</span>
-
-                        <strong id="mstChartValue">—</strong>
-
-                    </div>
-
-                    <div class="bar-track">
-
-                        <div id="mstBar" class="bar mst-bar">
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <div class="result-panel">
-
-                    <div id="percentCircle"
-                         class="percent-circle">
-
-                        <div class="percent-inner">
-
-                            <strong id="savingPercent">—</strong>
-
-                            <span>Tiết kiệm</span>
-
-                        </div>
-
-                    </div>
-
-
-                    <div class="result-details">
-
-                        <h3>Kết quả tối ưu</h3>
-
-                        <p>
-                            Số tuyến được loại bỏ:
-                            <strong id="removedEdges">—</strong>
-                        </p>
-
-                        <p>
-                            Chiều dài tiết kiệm:
-                            <strong id="savedWeightDetail">
-                                —
-                            </strong>
-                        </p>
-
-                        <p id="resultMessage">
-                            Chưa có kết quả MST.
-                        </p>
-
-                    </div>
-
-                </div>
-
-                <div class="analysis-note">
-
-                    ⓘ Kết quả tối ưu dựa trên đồ thị và
-                    trọng số do người dùng cung cấp.
-                    Không thay thế việc khảo sát kỹ thuật
-                    đường sắt thực tế.
-
-                </div>
-
-            </section>
-
         </section>
 
     </main>
@@ -721,7 +600,6 @@
     <!-- 10. JAVASCRIPT -->
 
     <script src="script.js"></script>
-    <script src="statistics.js"></script>
     <script src="animation.js"></script>
     <script src="guide.js"></script>
 

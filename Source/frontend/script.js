@@ -119,14 +119,38 @@ function resetMST() {
     dataVersion++;
 
     $('totalWeight').textContent = '0 km';
+
+    $('mstEdgeCount').textContent = '—';
 }
+
 
 function updateStatistics() {
 
     $('stationCount').textContent = stations.length;
 
     $('edgeCount').textContent = edges.length;
+
+    let originalWeight = 0;
+
+    for (let i = 0; i < edges.length; i++) {
+
+        originalWeight += edges[i].weight;
+    }
+
+    $('originalWeight').textContent =
+        originalWeight + ' km';
+
+    if (mstCalculated) {
+
+        $('mstEdgeCount').textContent =
+            mstEdges.length;
+
+    } else {
+
+        $('mstEdgeCount').textContent = '—';
+    }
 }
+
 
 function changed() {
 
@@ -136,6 +160,9 @@ function changed() {
 
     drawGraph();
 }
+
+
+
 
 
 // ==================================================
@@ -1289,11 +1316,13 @@ $('runMST').onclick = async () => {
 
         mstEdges = result.selectedEdges;
 
+        
         mstCalculated = true;
 
-        $('totalWeight').textContent =
+        $('totalWeight').textContent = result.totalWeight + ' km';
 
-            result.totalWeight + ' km';
+        updateStatistics();
+
 
         setMode('none');
 
