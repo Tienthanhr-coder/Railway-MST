@@ -265,14 +265,13 @@ function initializeGuide() {
 
                 <div class="guide-step-content">
 
-                    <h3>Phân tích kết quả</h3>
+                    <h3>Xem kết quả</h3>
 
                     <p>
 
-                        Quan sát tổng chiều dài ban đầu,
-                        chiều dài MST, số tuyến bị loại bỏ
-                        và tỷ lệ chiều dài tiết kiệm
-                        trong khu vực thống kê.
+                        Quan sát số lượng đỉnh, số lượng cạnh,
+                        số cạnh thuộc cây khung nhỏ nhất,
+                        tổng trọng số ban đầu và tổng trọng số MST.
 
                     </p>
 
