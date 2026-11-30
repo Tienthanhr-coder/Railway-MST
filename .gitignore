@@ -3,3 +3,6 @@
 *.obj
 .vscode/
 Source/backend/main
+/server
+/test_json
+/test_steps

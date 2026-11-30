@@ -44,13 +44,7 @@ function calculateOriginalWeight() {
 // ==================================================
 
 function calculateMSTWeight() {
-
-    return mstEdges.reduce(
-
-        (sum, edge) => sum + edge.weight,
-
-        0
-    );
+    return mstEdges.reduce((sum, edge) => sum + edge.weight,0);
 }
 
 
@@ -144,20 +138,12 @@ function updateAdvancedStatistics() {
 
     // Ty le tiet kiem
 
-    const percent = originalWeight > 0
-
-        ? saved / originalWeight * 100
-
-        : 0;
+    const percent = originalWeight > 0 ? saved / originalWeight * 100 : 0;
 
 
     // Ty le chieu dai MST so voi ban dau
 
-    const mstPercent = originalWeight > 0
-
-        ? mstWeight / originalWeight * 100
-
-        : 0;
+    const mstPercent = originalWeight > 0 ? mstWeight / originalWeight * 100: 0;
 
 
     // Cap nhat cac o thong ke

@@ -1,5 +1,6 @@
+
 #include "kruskal.h"
-#include "dsu.h"
+#include "components.h"
 
 #include <algorithm>
 #include <limits>
@@ -82,11 +83,7 @@ static bool compareEdges(
 // 3. KRUSKAL CORE
 // ==================================================
 
-static KruskalTraceResult runKruskal(
-    int n,
-    std::vector<Edge> edges,
-    bool recordSteps
-) {
+static KruskalTraceResult runKruskal(int n, std::vector<Edge> edges, bool recordSteps) {
 
     validateGraph(n, edges);
 
@@ -104,15 +101,14 @@ static KruskalTraceResult runKruskal(
 
     // Luu danh sach canh da sap xep
 
-    if (recordSteps) {
-
+    if (recordSteps){
         result.sortedEdges = edges;
     }
 
 
-    // Khoi tao DSU
+    // Khoi tao cac thanh phan lien thong
 
-    DSU dsu(n);
+    Components components(n);
 
     int stepNumber = 0;
 
@@ -124,22 +120,21 @@ static KruskalTraceResult runKruskal(
 
         // Dung khi da du n - 1 canh
 
-        if (result.selectedEdges.size() ==static_cast<std::size_t>(n - 1)) {
-
+        if(result.selectedEdges.size() == static_cast<std::size_t>(n - 1)){
             break;
         }
 
 
-        // Tim goc cua hai dinh
+        // Lay ma thanh phan lien thong
 
-        int rootU = dsu.find(edge.u);
+        int rootU = components.find(edge.u);
 
-        int rootV = dsu.find(edge.v);
+        int rootV = components.find(edge.v);
 
 
         // Kiem tra va hop nhat
 
-        bool accepted = dsu.unite(
+        bool accepted = components.unite(
             edge.u,
             edge.v
         );
@@ -173,36 +168,27 @@ static KruskalTraceResult runKruskal(
 
             step.accepted = accepted;
 
-            step.totalWeight =
-                result.totalWeight;
+            step.totalWeight = result.totalWeight;
 
-            step.selectedCount =
-                static_cast<int>(
-                    result.selectedEdges.size()
-                );
+            step.selectedCount = static_cast<int>(
+                result.selectedEdges.size()
+            );
 
-            step.componentCount =
-                dsu.getComponentCount();
+            step.componentCount = components.getComponentCount();
 
-            step.components =
-                dsu.getComponents();
+            step.components = components.getComponents();
 
 
             // Luu buoc vao ket qua
 
-            result.steps.push_back(
-                std::move(step)
-            );
+            result.steps.push_back(std::move(step));
         }
     }
 
 
     // Kiem tra tinh lien thong
 
-    result.isConnected =
-
-        dsu.getComponentCount() == 1;
-
+    result.isConnected = components.getComponentCount() == 1;
 
     return result;
 }
@@ -227,14 +213,11 @@ MSTResult kruskal(
 
     MSTResult result;
 
-    result.isConnected =
-        coreResult.isConnected;
+    result.isConnected = coreResult.isConnected;
 
-    result.totalWeight =
-        coreResult.totalWeight;
+    result.totalWeight = coreResult.totalWeight;
 
-    result.selectedEdges =
-        std::move(coreResult.selectedEdges);
+    result.selectedEdges = std::move(coreResult.selectedEdges);
 
     return result;
 }
