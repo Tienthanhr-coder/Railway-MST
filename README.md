@@ -26,97 +26,23 @@ HTML, CSS, JavaScript để xây dựng giao diện web.
 
 ---
 
-## 2. Mục tiêu đồ án
+## 2. Các chức năng chính
 
-- Vận dụng kiến thức lý thuyết đồ thị vào bài toán thực tế.
-- Biểu diễn mạng lưới đường sắt bằng đồ thị vô hướng có trọng số.
-- Xây dựng thuật toán Kruskal bằng ngôn ngữ C++.
-- Sử dụng thành phần liên thông để kiểm tra chu trình.
-- Tìm cây khung nhỏ nhất của đồ thị.
-- Xây dựng giao diện trực quan để thao tác với đồ thị.
-- Mô phỏng từng bước thực hiện thuật toán Kruskal.
-- Lưu trữ và tái sử dụng dữ liệu đồ thị.
-
----
-
-## 3. Cơ sở lý thuyết
-
-### 3.1. Đồ thị vô hướng
-
-Đồ thị vô hướng G = (V, E) gồm:
-
-- V: Tập hợp các đỉnh.
-- E: Tập hợp các cạnh nối giữa các đỉnh.
-
-Trong chương trình, các cạnh không phân biệt chiều đi.
-
-### 3.2. Đồ thị có trọng số
-
-Mỗi cạnh của đồ thị được gắn với một trọng số.
-
-Trong đồ án, trọng số biểu diễn chiều dài tuyến đường
-giữa hai ga, tính bằng km.
-
-Trọng số được nhập bởi người dùng và được biểu diễn
-bằng số nguyên dương trên giao diện.
-
-### 3.3. Thành phần liên thông
-
-Hai đỉnh thuộc cùng một thành phần liên thông
-nếu tồn tại đường đi nối giữa chúng.
-
-Đồ thị được gọi là liên thông nếu chỉ có
-một thành phần liên thông.
-
-### 3.4. Chu trình
-
-Chu trình là đường đi khép kín,
-bắt đầu và kết thúc tại cùng một đỉnh.
-
-Trong thuật toán Kruskal, nếu hai đầu mút của
-một cạnh đã liên thông thông qua các cạnh được chọn,
-việc thêm cạnh đó sẽ tạo thành chu trình.
-
-### 3.5. Cây
-
-Cây là đồ thị vô hướng liên thông
-và không có chu trình.
-
-Một cây có n đỉnh thì có đúng n - 1 cạnh.
-
-### 3.6. Cây khung
-
-Cây khung là đồ thị con của đồ thị ban đầu,
-chứa tất cả các đỉnh và có cấu trúc là một cây.
-
-### 3.7. Cây khung nhỏ nhất
-
-Cây khung nhỏ nhất là cây khung có tổng
-trọng số các cạnh nhỏ nhất trong số các cây khung
-của đồ thị.
-
-Điều kiện tồn tại cây khung là đồ thị vô hướng
-phải liên thông.
-
----
-
-## 4. Các chức năng chính
-
-### 4.1. Quản lý bản đồ
+### 2.1. Quản lý bản đồ
 
 - Tải ảnh bản đồ từ máy tính.
 - Hỗ trợ định dạng PNG, JPEG và WebP.
 - Hiển thị bản đồ bằng HTML Canvas.
 - Cho phép xây dựng đồ thị không cần ảnh bản đồ.
 
-### 4.2. Quản lý ga đường sắt
+### 2.2. Quản lý ga đường sắt
 
 - Thêm ga mới.
 - Đặt tên và đổi tên ga.
 - Di chuyển vị trí ga.
 - Xóa ga khỏi mạng lưới.
 
-### 4.3. Quản lý tuyến đường
+### 2.3. Quản lý tuyến đường
 
 - Kết nối hai ga.
 - Nhập trọng số tuyến đường.
@@ -124,7 +50,7 @@ phải liên thông.
 - Xóa tuyến đường.
 - Kiểm tra tuyến đường trùng lặp.
 
-### 4.4. Tìm cây khung nhỏ nhất
+### 2.4. Tìm cây khung nhỏ nhất
 
 - Sắp xếp các cạnh theo trọng số tăng dần.
 - Kiểm tra thành phần liên thông.
@@ -134,7 +60,7 @@ phải liên thông.
 - Kiểm tra tính liên thông của đồ thị.
 - Hiển thị các cạnh thuộc MST bằng màu xanh lá.
 
-### 4.5. Mô phỏng thuật toán Kruskal
+### 2.5. Mô phỏng thuật toán Kruskal
 
 - Hiển thị danh sách các cạnh đã sắp xếp.
 - Mô phỏng từng bước xét cạnh.
@@ -149,7 +75,7 @@ phải liên thông.
 - Giải thích lý do chấp nhận hoặc loại bỏ cạnh.
 - Hiển thị trọng số tích lũy.
 
-### 4.6. Thống kê cơ bản
+### 2.6. Thống kê cơ bản
 
 - Số lượng ga.
 - Số tuyến ban đầu.
@@ -157,7 +83,7 @@ phải liên thông.
 - Tổng chiều dài ban đầu.
 - Tổng chiều dài MST.
 
-### 4.7. Quản lý dữ liệu
+### 2.7. Quản lý dữ liệu
 
 - Import dữ liệu từ file JSON.
 - Export dữ liệu sang file JSON.
@@ -165,7 +91,7 @@ phải liên thông.
 - Lưu ảnh bản đồ cùng dữ liệu đồ thị.
 - Hỗ trợ các bộ dữ liệu mẫu.
 
-### 4.8. Hướng dẫn sử dụng
+### 2.8. Hướng dẫn sử dụng
 
 - Tích hợp cửa sổ hướng dẫn trong ứng dụng.
 - Giải thích chức năng các công cụ.
@@ -175,7 +101,7 @@ phải liên thông.
 
 ---
 
-## 5. Công nghệ sử dụng
+## 3. Công nghệ sử dụng
 
 | Công nghệ | Vai trò |
 |---|---|
@@ -194,7 +120,7 @@ phải liên thông.
 
 ---
 
-## 6. Kiến trúc hệ thống
+## 4. Kiến trúc hệ thống
 
 Chương trình được xây dựng theo mô hình Frontend - Backend.
 
@@ -238,12 +164,12 @@ Chịu trách nhiệm:
 
 ---
 
-## 7. Thuật toán Kruskal
+## 5. Thuật toán Kruskal
 
 Kruskal là thuật toán tham lam dùng để tìm cây khung
 nhỏ nhất của đồ thị vô hướng, có trọng số và liên thông.
 
-### 7.1. Nguyên lý hoạt động
+### 5.1. Nguyên lý hoạt động
 
 1. Khởi tạo mỗi đỉnh là một thành phần liên thông riêng.
 2. Sắp xếp tất cả các cạnh theo trọng số tăng dần.
@@ -256,7 +182,7 @@ nhỏ nhất của đồ thị vô hướng, có trọng số và liên thông.
 7. Dừng khi đã chọn đủ n - 1 cạnh
    hoặc đã xét hết các cạnh.
 
-### 7.2. Quản lý thành phần liên thông
+### 5.2. Quản lý thành phần liên thông
 
 Chương trình sử dụng mảng component để lưu
 mã thành phần liên thông của từng đỉnh.
@@ -282,82 +208,9 @@ Nếu hai đỉnh có mã thành phần khác nhau,
 chương trình có thể chọn cạnh nối chúng
 và hợp nhất hai thành phần.
 
-### 7.3. Mã giả
-
-```text
-Kruskal(G):
-
-    MST = empty
-    totalWeight = 0
-    componentCount = n
-
-    For i = 0 to n - 1:
-        component[i] = i
-
-    Sort edges by ascending weight
-
-    For each edge (u, v, w):
-
-        If MST.size == n - 1:
-            Break
-
-        componentU = component[u]
-        componentV = component[v]
-
-        If componentU != componentV:
-
-            For i = 0 to n - 1:
-
-                If component[i] == componentV:
-                    component[i] = componentU
-
-            componentCount -= 1
-
-            Add edge to MST
-
-            totalWeight += w
-
-    isConnected = (componentCount == 1)
-
-    Return MST, totalWeight and isConnected
-```
-
-### 7.4. Độ phức tạp
-
-Gọi:
-
-- n: Số đỉnh của đồ thị.
-- m: Số cạnh của đồ thị.
-
-Sắp xếp danh sách cạnh:
-
-O(m log m)
-
-Kiểm tra hai đỉnh có cùng thành phần:
-
-O(1)
-
-Hợp nhất hai thành phần:
-
-O(n)
-
-Số lần hợp nhất thành công tối đa là n - 1.
-
-Độ phức tạp thời gian trong trường hợp xấu nhất
-của phiên bản Kruskal thông thường:
-
-O(m log m + m + n²)
-
-Độ phức tạp bộ nhớ:
-
-O(n + m)
-
-Phiên bản mô phỏng sử dụng thêm bộ nhớ
-để lưu thông tin từng bước và các thành phần liên thông.
-
 ---
 
-## 8. Cấu trúc thư mục
+## 6. Cấu trúc thư mục
 
 ```text
 Railway-MST/
@@ -419,7 +272,7 @@ Railway-MST/
 
 ---
 
-## 9. Yêu cầu hệ thống
+## 7. Yêu cầu hệ thống
 
 ### Hệ điều hành
 
@@ -440,7 +293,7 @@ Railway-MST/
 
 ---
 
-## 10. Hướng dẫn cài đặt
+## 8. Hướng dẫn cài đặt
 
 ### Bước 1: Clone repository
 
@@ -490,7 +343,7 @@ Giữ Terminal hoạt động trong suốt quá trình sử dụng.
 
 ---
 
-## 11. Hướng dẫn sử dụng
+## 9. Hướng dẫn sử dụng
 
 ### Bước 1: Tải bản đồ
 
@@ -543,19 +396,7 @@ Sử dụng Import JSON để mở lại dữ liệu đã lưu.
 
 ---
 
-## 12. Quy ước màu sắc
-
-| Màu sắc | Ý nghĩa |
-|---|---|
-| 🔵 Xanh dương | Ga đường sắt |
-| 🟢 Xanh lá | Cạnh được chấp nhận |
-| 🔴 Đỏ | Cạnh bị loại vì tạo chu trình |
-| 🟠 Cam | Cạnh chuẩn bị được xét |
-| ⚪ Xám | Cạnh chưa xét hoặc không thuộc MST |
-
----
-
-## 13. API của hệ thống
+## 10. API của hệ thống
 
 ### POST /mst
 
@@ -619,6 +460,7 @@ Thông tin trong mỗi bước:
 | componentU | Mã thành phần của đỉnh u trước khi hợp nhất |
 | componentV | Mã thành phần của đỉnh v trước khi hợp nhất |
 | accepted | Trạng thái chấp nhận cạnh |
+| reason | Lý do chấp nhận hoặc loại bỏ cạnh |
 | totalWeight | Tổng trọng số tích lũy |
 | selectedCount | Số cạnh đã chọn |
 | componentCount | Số thành phần liên thông |
@@ -626,7 +468,7 @@ Thông tin trong mỗi bước:
 
 ---
 
-## 14. Bộ dữ liệu mẫu
+## 11. Bộ dữ liệu mẫu
 
 Các bộ dữ liệu được lưu trong thư mục Samples.
 
@@ -639,7 +481,7 @@ Các bộ dữ liệu được lưu trong thư mục Samples.
 
 ---
 
-## 15. Ví dụ kết quả
+## 12. Ví dụ kết quả
 
 Sử dụng bộ dữ liệu 01-basic.json:
 
@@ -671,30 +513,30 @@ Tổng trọng số nhỏ nhất là 29 km.
 
 ---
 
-## 16. Kiểm thử chương trình
+## 13. Kiểm thử chương trình
 
-### 16.1. Kiểm thử JSON
+### 13.1. Kiểm thử JSON
 
 ```bash
 g++ -std=c++17 Source/backend/test_json.cpp Source/backend/kruskal.cpp -o test_json
 ./test_json
 ```
 
-### 16.2. Kiểm thử từng bước Kruskal
+### 13.2. Kiểm thử từng bước Kruskal
 
 ```bash
 g++ -std=c++17 Source/backend/test_steps.cpp Source/backend/kruskal.cpp -o test_steps
 ./test_steps
 ```
 
-### 16.3. Kiểm thử trên Terminal
+### 13.3. Kiểm thử trên Terminal
 
 ```bash
 g++ -std=c++17 Source/backend/main.cpp Source/backend/kruskal.cpp -o railway_mst
 ./railway_mst
 ```
 
-### 16.4. Các trường hợp cần kiểm thử
+### 13.4. Các trường hợp cần kiểm thử
 
 - Đồ thị liên thông.
 - Đồ thị không liên thông.
@@ -712,26 +554,7 @@ g++ -std=c++17 Source/backend/main.cpp Source/backend/kruskal.cpp -o railway_mst
 
 ---
 
-## 17. Hạn chế của chương trình
-
-- Trọng số được nhập bởi người dùng.
-- Chưa tự động tính khoảng cách địa lý thực tế.
-- Chưa xét địa hình và chi phí xây dựng.
-- Chưa xét lưu lượng hành khách.
-- Chưa xét các yêu cầu về tuyến dự phòng.
-- Backend cần được khởi động trước khi sử dụng.
-- Phương pháp hợp nhất thành phần cần duyệt mảng.
-- Mô phỏng giới hạn tối đa 200 đỉnh và 2000 cạnh.
-
-Kết quả của chương trình mang tính chất mô hình hóa
-và minh họa thuật toán trong lý thuyết đồ thị.
-
-MST không thay thế cho quá trình khảo sát
-và thiết kế hệ thống đường sắt thực tế.
-
----
-
-## 18. Hướng phát triển
+## 14. Hướng phát triển
 
 - Bổ sung thuật toán Prim.
 - So sánh kết quả giữa Kruskal và Prim.
@@ -742,7 +565,7 @@ và thiết kế hệ thống đường sắt thực tế.
 
 ---
 
-## 19. Thông tin đồ án
+## 15. Thông tin đồ án
 
 - Tên đồ án: Railway-MST.
 - Môn học: Lý thuyết đồ thị.
@@ -762,33 +585,6 @@ và thiết kế hệ thống đường sắt thực tế.
 ### GitHub Repository
 
 https://github.com/Tienthanhr-coder/Railway-MST
-
----
-
-## 20. Tài liệu tham khảo
-
-1. Tài liệu bài giảng môn Lý thuyết đồ thị.
-   Các nội dung về đồ thị vô hướng, đồ thị có trọng số,
-   thành phần liên thông, chu trình, cây, cây khung
-   và thuật toán Kruskal.
-
-2. Kenneth H. Rosen.
-   Discrete Mathematics and Its Applications,
-   8th Edition, McGraw-Hill.
-
-3. Thomas H. Cormen, Charles E. Leiserson,
-   Ronald L. Rivest, Clifford Stein.
-   Introduction to Algorithms, 4th Edition,
-   MIT Press, 2022.
-
-4. cpp-httplib:
-   https://github.com/yhirose/cpp-httplib
-
-5. nlohmann/json:
-   https://github.com/nlohmann/json
-
-6. MDN Web Docs:
-   https://developer.mozilla.org/
 
 ---
 
