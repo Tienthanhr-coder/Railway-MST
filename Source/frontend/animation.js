@@ -50,22 +50,16 @@ const simUI = {
     table: $("sortedEdgesBody")
 };
 
-
 // ==================================================
 // 3. LAY TEN GA
 // ==================================================
 
 function simulationStationName(id) {
 
-    const station = stations.find(
-        item => item.id === id
-    );
+    const station = stations.find(item => item.id === id);
 
-    return station
-        ? station.name || "Ga " + id
-        : "Ga " + id;
+    return station ? station.name || "Ga " + id : "Ga " + id;
 }
-
 
 // ==================================================
 // 4. NHAN DIEN DO THI HIEN TAI
@@ -75,11 +69,7 @@ function getSimulationGraphKey() {
 
     return JSON.stringify({
 
-        version: graphVersion,
-
-        stations: stations.map(
-            station => station.id
-        ),
+        version: graphVersion, stations: stations.map(station => station.id),
 
         edges: edges.map(edge => ({
 
@@ -102,7 +92,6 @@ function simulationSameEdge(a, b) {
         a.weight === b.weight;
 }
 
-
 // ==================================================
 // 6. CAP NHAT TRANG THAI MO PHONG
 // ==================================================
@@ -114,7 +103,6 @@ function setSimulationState(message, className = "") {
     simUI.state.className = "simulation-state";
 
     if (className) {
-
         simUI.state.classList.add(className);
     }
 }
@@ -133,31 +121,17 @@ function updateSimulationButtons() {
     const finished = hasData &&
         simulationStep >= simulationData.stepCount;
 
-    simUI.start.disabled =
-        simulationLoading || playing;
+    simUI.start.disabled = simulationLoading || playing;
 
-    simUI.previous.disabled =
-        simulationLoading ||
-        !hasData ||
-        simulationStep === 0 ||
-        playing;
+    simUI.previous.disabled = simulationLoading || !hasData || simulationStep === 0 || playing;
 
-    simUI.next.disabled =
-        simulationLoading ||
-        !hasData ||
-        finished ||
-        playing;
+    simUI.next.disabled = simulationLoading || !hasData || finished || playing;
 
-    simUI.auto.disabled =
-        simulationLoading ||
-        !hasData ||
-        finished ||
-        playing;
+    simUI.auto.disabled = simulationLoading || !hasData || finished || playing;
 
     simUI.pause.disabled = !playing;
 
-    simUI.reset.disabled =
-        !hasData || simulationLoading;
+    simUI.reset.disabled = !hasData || simulationLoading;
 }
 
 
@@ -259,13 +233,7 @@ function clearSimulation(message = "") {
 
 function checkSimulationGraph() {
 
-    if (
-
-        simulationGraphKey !== null &&
-
-        simulationGraphKey !== getSimulationGraphKey()
-
-    ) {
+    if (simulationGraphKey !== null && simulationGraphKey !== getSimulationGraphKey()) {
 
         clearSimulation(
             "Đồ thị đã thay đổi. " +
@@ -316,25 +284,13 @@ function validateSimulationResult(result) {
 
     for (const step of result.steps) {
 
-        if (
-
-            !step ||
-
-            !step.edge ||
-
-            typeof step.accepted !== "boolean" ||
-
-            !Array.isArray(step.components)
-
-        ) {
-
+        if (!step || !step.edge || typeof step.accepted !== "boolean" || !Array.isArray(step.components)) {
             throw new Error(
                 "Dữ liệu bước mô phỏng không hợp lệ."
             );
         }
     }
 }
-
 
 // ==================================================
 // 12. BAT DAU MO PHONG KRUSKAL
@@ -343,35 +299,23 @@ function validateSimulationResult(result) {
 async function startKruskalSimulation() {
 
     if (simulationLoading) {
-
         return;
     }
 
     if (stations.length === 0) {
-
         alert("Vui lòng thêm ít nhất một ga.");
 
         return;
     }
 
-    if (
+    if (stations.length > 200 || edges.length > 2000) {
 
-        stations.length > 200 ||
-
-        edges.length > 2000
-
-    ) {
-
-        alert(
-            "Chế độ mô phỏng chỉ hỗ trợ " +
-            "tối đa 200 ga và 2000 tuyến đường."
-        );
+        alert("Chế độ mô phỏng chỉ hỗ trợ " + "tối đa 200 ga và 2000 tuyến đường.");
 
         return;
     }
 
     if (totalInput() > MAX) {
-
         alert("Tổng trọng số vượt giới hạn.");
 
         return;
@@ -388,11 +332,7 @@ async function startKruskalSimulation() {
     simulationGraphKey = getSimulationGraphKey();
 
     simulationLoading = true;
-
-    setSimulationState(
-        "Đang xử lý...",
-        "running"
-    );
+    setSimulationState("Đang xử lý...","running");
 
     updateSimulationButtons();
 
@@ -485,7 +425,6 @@ async function startKruskalSimulation() {
     } finally {
 
         if (requestId === simulationRequestId) {
-
             simulationLoading = false;
 
             updateSimulationButtons();
@@ -493,21 +432,13 @@ async function startKruskalSimulation() {
     }
 }
 
-
 // ==================================================
 // 13. LAY BUOC MO PHONG HIEN TAI
 // ==================================================
 
 function getCurrentSimulationStep() {
 
-    if (
-
-        simulationData === null ||
-
-        simulationStep === 0
-
-    ) {
-
+    if (simulationData === null || simulationStep === 0) {
         return null;
     }
 
@@ -532,7 +463,6 @@ function renderSimulationGroups(components) {
         group.className = "component-group";
 
         if (component.length > 1) {
-
             group.classList.add("merged");
         }
 
@@ -576,8 +506,7 @@ function renderSimulationTable() {
 
     simUI.table.replaceChildren();
 
-    const finished =
-        simulationStep >= simulationData.stepCount;
+    const finished = simulationStep >= simulationData.stepCount;
 
     simulationData.sortedEdges.forEach(
 
@@ -647,7 +576,6 @@ function renderSimulationTable() {
     );
 }
 
-
 // ==================================================
 // 17. GIAI THICH TUNG BUOC KRUSKAL
 // ==================================================
@@ -656,17 +584,13 @@ function renderStepExplanation() {
 
     const step = getCurrentSimulationStep();
 
-    simUI.explanation.className =
-        "step-explanation";
+    simUI.explanation.className = "step-explanation";
 
     if (step === null) {
 
-        simUI.title.textContent =
-            "Khởi tạo thuật toán Kruskal";
+        simUI.title.textContent = "Khởi tạo thuật toán Kruskal";
 
-        simUI.description.textContent =
-            "Sắp xếp các cạnh theo trọng số tăng dần. " +
-            "Ban đầu, mỗi đỉnh là một thành phần liên thông riêng.";
+        simUI.description.textContent = "Sắp xếp các cạnh theo trọng số tăng dần. " + "Ban đầu, mỗi đỉnh là một thành phần liên thông riêng.";
 
         simUI.componentU.textContent = "—";
 
@@ -689,46 +613,19 @@ function renderStepExplanation() {
 
         simUI.explanation.classList.add("accepted");
 
-        simUI.title.textContent =
+        simUI.title.textContent = "Chấp nhận cạnh " + nameU + " – " + nameV + " (" + edge.weight + " km)";
 
-            "Chấp nhận cạnh " +
-
-            nameU + " – " + nameV +
-
-            " (" + edge.weight + " km)";
-
-        simUI.description.textContent =
-
-            "Thành phần U = " + step.componentU +
-
-            ", Thành phần V = " + step.componentV +
-
-            ". Hai đỉnh thuộc hai tập hợp khác nhau. " +
-
-            "Hợp nhất hai thành phần và thêm cạnh vào cây khung.";
+        simUI.description.textContent = "Thành phần U = " + step.componentU + ", Thành phần V = " + step.componentV + ". Hai đỉnh thuộc hai tập hợp khác nhau. " + "Hợp nhất hai thành phần và thêm cạnh vào cây khung.";
 
     } else {
 
         simUI.explanation.classList.add("rejected");
 
-        simUI.title.textContent =
+        simUI.title.textContent = "Loại bỏ cạnh " + nameU + " – " + nameV + " (" + edge.weight + " km)";
 
-            "Loại bỏ cạnh " +
-
-            nameU + " – " + nameV +
-
-            " (" + edge.weight + " km)";
-
-        simUI.description.textContent =
-
-            "Thành phần U = Thành phần V = " + step.componentU +
-
-            ". Hai đỉnh đã thuộc cùng một tập hợp. " +
-
-            "Nếu thêm cạnh này sẽ tạo thành chu trình.";
+        simUI.description.textContent = "Thành phần U = Thành phần V = " + step.componentU + ". Hai đỉnh đã thuộc cùng một tập hợp. " + "Nếu thêm cạnh này sẽ tạo thành chu trình.";
     }
 }
-
 
 // ==================================================
 // 18. VE ANH BAN DO GOC
@@ -764,18 +661,7 @@ function drawSimulationStation(station) {
 
     ctx.beginPath();
 
-    ctx.arc(
-
-        station.x,
-
-        station.y,
-
-        18,
-
-        0,
-
-        Math.PI * 2
-    );
+    ctx.arc(station.x, station.y, 18, 0, Math.PI * 2);
 
     ctx.fillStyle = "#2563eb";
 
@@ -795,18 +681,10 @@ function drawSimulationStation(station) {
 
     ctx.textBaseline = "middle";
 
-    ctx.fillText(
-
-        station.id,
-
-        station.x,
-
-        station.y
-    );
+    ctx.fillText(station.id, station.x, station.y);
 
     ctx.restore();
 }
-
 
 // ==================================================
 // 20. VE TEN GA
@@ -822,63 +700,22 @@ function drawSimulationStationLabel(station) {
 
     ctx.textBaseline = "middle";
 
-    const width = Math.min(
+    const width = Math.min(ctx.measureText(station.name).width, canvas.width - 16) + 12;
 
-        ctx.measureText(station.name).width,
+    const x = Math.max(width / 2, Math.min(canvas.width - width / 2, station.x));
 
-        canvas.width - 16
-
-    ) + 12;
-
-    const x = Math.max(
-
-        width / 2,
-
-        Math.min(
-
-            canvas.width - width / 2,
-
-            station.x
-        )
-    );
-
-    const y =
-
-        station.y + 46 > canvas.height
-
-            ? station.y - 34
-
-            : station.y + 34;
+    const y = station.y + 46 > canvas.height ? station.y - 34 : station.y + 34;
 
     ctx.fillStyle = "#fffffff2";
 
-    ctx.fillRect(
-
-        x - width / 2,
-
-        y - 12,
-
-        width,
-
-        24
-    );
+    ctx.fillRect(x - width / 2, y - 12, width, 24);
 
     ctx.fillStyle = "#102747";
 
-    ctx.fillText(
-
-        station.name,
-
-        x,
-
-        y,
-
-        width - 12
-    );
+    ctx.fillText( station.name, x, y, width - 12);
 
     ctx.restore();
 }
-
 
 // ==================================================
 // 21. VE TUYEN DUONG MO PHONG
@@ -891,7 +728,6 @@ function drawSimulationEdge(edge, color, width, dashed) {
     const v = stations[edge.v];
 
     if (!u || !v) {
-
         return;
     }
 
@@ -907,15 +743,12 @@ function drawSimulationEdge(edge, color, width, dashed) {
 
     ctx.lineWidth = width;
 
-    ctx.setLineDash(
-        dashed ? [8, 6] : []
-    );
+    ctx.setLineDash(dashed ? [8, 6] : []);
 
     ctx.stroke();
 
     ctx.restore();
 }
-
 
 // ==================================================
 // 22. VE TRONG SO CANH
@@ -937,31 +770,14 @@ function drawSimulationWeight(edge, color) {
 
     ctx.fillStyle = "#ffffff";
 
-    ctx.fillRect(
-
-        label.x - label.w / 2,
-
-        label.y - 11,
-
-        label.w,
-
-        22
-    );
+    ctx.fillRect(label.x - label.w / 2, label.y - 11, label.w, 22);
 
     ctx.fillStyle = color;
 
-    ctx.fillText(
-
-        label.text,
-
-        label.x,
-
-        label.y
-    );
+    ctx.fillText(label.text, label.x, label.y);
 
     ctx.restore();
 }
-
 
 // ==================================================
 // 23. XAC DINH MAU SAC CUA CANH
@@ -969,14 +785,7 @@ function drawSimulationWeight(edge, color) {
 
 function getSimulationEdgeStyle(edge) {
 
-    const processed = simulationData.steps
-
-        .slice(0, simulationStep)
-
-        .find(step =>
-
-            simulationSameEdge(step.edge, edge)
-        );
+    const processed = simulationData.steps.slice(0, simulationStep).find(step => simulationSameEdge(step.edge, edge));
 
     // Canh da duoc xet
 
@@ -985,81 +794,34 @@ function getSimulationEdgeStyle(edge) {
         // Canh duoc chap nhan
 
         if (processed.accepted) {
-
-            return {
-
-                color: "#16a34a",
-
-                width: 5,
-
-                dashed: false
-            };
+            return {color: "#16a34a", width: 5, dashed: false};
         }
 
         // Canh bi loai vi tao chu trinh
 
-        return {
-
-            color: "#dc2626",
-
-            width: 4,
-
-            dashed: true
-        };
+        return {color: "#dc2626",width: 4, dashed: true};
     }
 
     // Thuat toan da ket thuc
 
-    const finished =
-        simulationStep >= simulationData.stepCount;
+    const finished = simulationStep >= simulationData.stepCount;
 
     if (finished) {
-
-        return {
-
-            color: "#94a3b8",
-
-            width: 2,
-
-            dashed: true
-        };
+        return {color: "#94a3b8", width: 2, dashed: true};
     }
 
     // Canh sap duoc xet
 
-    const next =
-        simulationData.steps[simulationStep];
+    const next = simulationData.steps[simulationStep];
 
-    if (
-
-        next &&
-
-        simulationSameEdge(next.edge, edge)
-
-    ) {
-
-        return {
-
-            color: "#d97706",
-
-            width: 4,
-
-            dashed: false
-        };
+    if (next && simulationSameEdge(next.edge, edge)) {
+        return {color: "#d97706", width: 4, dashed: false};
     }
 
     // Canh dang cho
 
-    return {
-
-        color: "#64748b",
-
-        width: 2,
-
-        dashed: false
-    };
+    return {color: "#64748b", width: 2, dashed: false};
 }
-
 
 // ==================================================
 // 24. VE TOAN BO DO THI MO PHONG
@@ -1068,7 +830,6 @@ function getSimulationEdgeStyle(edge) {
 function drawSimulationGraph() {
 
     if (simulationData === null) {
-
         return;
     }
 
@@ -1078,16 +839,7 @@ function drawSimulationGraph() {
 
         // Xoa hinh anh cu tren Canvas
 
-        ctx.clearRect(
-
-            0,
-
-            0,
-
-            canvas.width,
-
-            canvas.height
-        );
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
 
         // Ve lai anh ban do
 
@@ -1096,55 +848,35 @@ function drawSimulationGraph() {
         // Ve cac tuyen duong
 
         for (const edge of edges) {
-
             const style = getSimulationEdgeStyle(edge);
 
-            drawSimulationEdge(
-
-                edge,
-
-                style.color,
-
-                style.width,
-
-                style.dashed
-            );
+            drawSimulationEdge(edge, style.color, style.width, style.dashed);
         }
 
         // Ve trong so cac tuyen
 
         for (const edge of edges) {
-
             const style = getSimulationEdgeStyle(edge);
 
-            drawSimulationWeight(
-
-                edge,
-
-                style.color
-            );
+            drawSimulationWeight(edge, style.color);
         }
 
         // Ve cac ga
 
         for (const station of stations) {
-
             drawSimulationStation(station);
         }
 
         // Ve ten ga
 
         for (const station of stations) {
-
             drawSimulationStationLabel(station);
         }
 
     } finally {
-
         ctx.restore();
     }
 }
-
 
 // ==================================================
 // 25. CAP NHAT TOAN BO GIAO DIEN MO PHONG
@@ -1153,12 +885,10 @@ function drawSimulationGraph() {
 function renderSimulation() {
 
     if (simulationData === null) {
-
         return;
     }
 
     if (!checkSimulationGraph()) {
-
         originalDrawGraph();
 
         return;
@@ -1168,73 +898,35 @@ function renderSimulation() {
 
     const totalSteps = simulationData.stepCount;
 
-    const requiredEdges =
-        simulationData.vertexCount - 1;
+    const requiredEdges = simulationData.vertexCount - 1;
 
-    const finished =
-        simulationStep >= totalSteps;
+    const finished = simulationStep >= totalSteps;
 
-    const selectedCount = step
+    const selectedCount = step ? step.selectedCount : 0;
 
-        ? step.selectedCount
+    const totalWeight = step ? step.totalWeight : 0;
 
-        : 0;
+    const components = step ? step.components : simulationData.initialComponents;
 
-    const totalWeight = step
-
-        ? step.totalWeight
-
-        : 0;
-
-    const components = step
-
-        ? step.components
-
-        : simulationData.initialComponents;
-
-    const rejectedCount = simulationData.steps
-
-        .slice(0, simulationStep)
-
-        .filter(item => !item.accepted)
-
-        .length;
+    const rejectedCount = simulationData.steps.slice(0, simulationStep).filter(item => !item.accepted).length;
 
     // Tien trinh
 
-    simUI.progress.textContent =
+    simUI.progress.textContent = "Bước " + simulationStep + "/" + totalSteps;
 
-        "Bước " + simulationStep +
+    const progressPercent = totalSteps === 0 ? 100 : simulationStep / totalSteps * 100;
 
-        "/" + totalSteps;
-
-    const progressPercent = totalSteps === 0
-
-        ? 100
-
-        : simulationStep / totalSteps * 100;
-
-    simUI.progressBar.style.width =
-
-        progressPercent + "%";
+    simUI.progressBar.style.width = progressPercent + "%";
 
     // Thong ke
 
-    simUI.selected.textContent =
+    simUI.selected.textContent = selectedCount + "/" + requiredEdges;
 
-        selectedCount + "/" + requiredEdges;
+    simUI.weight.textContent = totalWeight + " km";
 
-    simUI.weight.textContent =
+    simUI.components.textContent = components.length;
 
-        totalWeight + " km";
-
-    simUI.components.textContent =
-
-        components.length;
-
-    simUI.rejected.textContent =
-
-        rejectedCount;
+    simUI.rejected.textContent = rejectedCount;
 
     // Cap nhat thanh phan lien thong va bang du lieu
 
@@ -1256,62 +948,24 @@ function renderSimulation() {
 
         if (simulationData.isConnected) {
 
-            setSimulationState(
+            setSimulationState("Hoàn thành", "completed");
 
-                "Hoàn thành",
-
-                "completed"
-            );
-
-            simUI.description.textContent +=
-
-                " Thuật toán kết thúc. " +
-
-                "MST có tổng trọng số " +
-
-                simulationData.totalWeight +
-
-                " km.";
+            simUI.description.textContent += " Thuật toán kết thúc. " + "MST có tổng trọng số " + simulationData.totalWeight + " km.";
 
         } else {
 
-            setSimulationState(
+            setSimulationState( "Không liên thông", "failed");
 
-                "Không liên thông",
-
-                "failed"
-            );
-
-            simUI.description.textContent +=
-
-                " Đồ thị không liên thông. " +
-
-                "Không tồn tại cây khung nhỏ nhất. " +
-
-                "Kết quả hiện tại là rừng khung nhỏ nhất.";
+            simUI.description.textContent += " Đồ thị không liên thông. " + "Không tồn tại cây khung nhỏ nhất. " + "Kết quả hiện tại là rừng khung nhỏ nhất.";
         }
 
     } else if (simulationTimer !== null) {
 
-        setSimulationState(
-
-            "Đang chạy tự động",
-
-            "running"
-        );
+        setSimulationState( "Đang chạy tự động", "running");
 
     } else {
 
-        setSimulationState(
-
-            simulationStep === 0
-
-                ? "Sẵn sàng"
-
-                : "Đang mô phỏng",
-
-            "running"
-        );
+        setSimulationState(simulationStep === 0 ? "Sẵn sàng" : "Đang mô phỏng", "running");
     }
 
     updateSimulationButtons();
@@ -1324,27 +978,18 @@ function renderSimulation() {
 
 function nextSimulationStep() {
 
-    if (
-
-        simulationData === null ||
-
-        !checkSimulationGraph()
-
-    ) {
-
+    if (simulationData === null || !checkSimulationGraph()) {
         originalDrawGraph();
 
         return;
     }
 
     if (simulationStep < simulationData.stepCount) {
-
         simulationStep++;
 
         renderSimulation();
     }
 }
-
 
 // ==================================================
 // 27. QUAY LAI BUOC TRUOC
@@ -1352,14 +997,7 @@ function nextSimulationStep() {
 
 function previousSimulationStep() {
 
-    if (
-
-        simulationData === null ||
-
-        !checkSimulationGraph()
-
-    ) {
-
+    if (simulationData === null || !checkSimulationGraph()) {
         originalDrawGraph();
 
         return;
@@ -1368,13 +1006,11 @@ function previousSimulationStep() {
     stopSimulationTimer();
 
     if (simulationStep > 0) {
-
         simulationStep--;
 
         renderSimulation();
     }
 }
-
 
 // ==================================================
 // 28. CHAY TU DONG
@@ -1382,25 +1018,13 @@ function previousSimulationStep() {
 
 function autoPlaySimulation() {
 
-    if (
-
-        simulationData === null ||
-
-        !checkSimulationGraph()
-
-    ) {
-
+    if (simulationData === null || !checkSimulationGraph()) {
         originalDrawGraph();
 
         return;
     }
 
-    if (
-
-        simulationStep >= simulationData.stepCount
-
-    ) {
-
+    if (simulationStep >= simulationData.stepCount) {
         return;
     }
 
@@ -1408,23 +1032,12 @@ function autoPlaySimulation() {
 
     const delay = Number(simUI.speed.value);
 
-    simulationTimer = setInterval(
+    simulationTimer = setInterval(nextSimulationStep, delay);
 
-        nextSimulationStep,
-
-        delay
-    );
-
-    setSimulationState(
-
-        "Đang chạy tự động",
-
-        "running"
-    );
+    setSimulationState( "Đang chạy tự động", "running");
 
     updateSimulationButtons();
 }
-
 
 // ==================================================
 // 29. TAM DUNG MO PHONG
@@ -1439,21 +1052,13 @@ function pauseKruskalSimulation() {
     updateSimulationButtons();
 }
 
-
 // ==================================================
 // 30. LAM LAI TU DAU
 // ==================================================
 
 function resetKruskalSimulation() {
 
-    if (
-
-        simulationData === null ||
-
-        !checkSimulationGraph()
-
-    ) {
-
+    if (simulationData === null || !checkSimulationGraph()) {
         originalDrawGraph();
 
         return;
@@ -1466,7 +1071,6 @@ function resetKruskalSimulation() {
     renderSimulation();
 }
 
-
 // ==================================================
 // 31. THAY DOI TOC DO MO PHONG
 // ==================================================
@@ -1475,21 +1079,14 @@ function updateSimulationSpeed() {
 
     const delay = Number(simUI.speed.value);
 
-    simUI.speedValue.textContent =
-
-        (delay / 1000).toFixed(1) +
-
-        " giây/bước";
+    simUI.speedValue.textContent = (delay / 1000).toFixed(1) + " giây/bước";
 
     if (simulationTimer !== null) {
-
         autoPlaySimulation();
     }
 }
 
-simUI.speed.addEventListener(
-
-    "input",
+simUI.speed.addEventListener("input",
 
     updateSimulationSpeed
 );
