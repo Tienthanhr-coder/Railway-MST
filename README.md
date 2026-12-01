@@ -1,5 +1,5 @@
 
-# 🚆 Railway-MST
+#  Railway-MST
 
 ## Ứng dụng cây khung nhỏ nhất để xây dựng hệ thống đường sắt tối ưu
 
@@ -590,7 +590,7 @@ https://github.com/Tienthanhr-coder/Railway-MST
 
 <div align="center">
 
-### 🚆 Railway-MST v1.0
+###  Railway-MST
 
 Minimum Spanning Tree - Kruskal Algorithm
 
