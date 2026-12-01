@@ -1086,78 +1086,30 @@ function updateSimulationSpeed() {
     }
 }
 
-simUI.speed.addEventListener("input",
-
-    updateSimulationSpeed
-);
+simUI.speed.addEventListener("input",updateSimulationSpeed);
 
 
 // ==================================================
 // 32. DANG KY CAC NUT DIEU KHIEN
 // ==================================================
 
-simUI.start.addEventListener(
+simUI.start.addEventListener("click", startKruskalSimulation);
 
-    "click",
+simUI.next.addEventListener("click", nextSimulationStep);
 
-    startKruskalSimulation
-);
+simUI.previous.addEventListener("click", previousSimulationStep);
 
-simUI.next.addEventListener(
+simUI.auto.addEventListener("click", autoPlaySimulation);
 
-    "click",
+simUI.pause.addEventListener("click", pauseKruskalSimulation);
 
-    nextSimulationStep
-);
-
-simUI.previous.addEventListener(
-
-    "click",
-
-    previousSimulationStep
-);
-
-simUI.auto.addEventListener(
-
-    "click",
-
-    autoPlaySimulation
-);
-
-simUI.pause.addEventListener(
-
-    "click",
-
-    pauseKruskalSimulation
-);
-
-simUI.reset.addEventListener(
-
-    "click",
-
-    resetKruskalSimulation
-);
-
+simUI.reset.addEventListener("click", resetKruskalSimulation);
 
 // ==================================================
 // 33. MO KHU VUC MO PHONG
 // ==================================================
 
-$("openSimulation").addEventListener(
-
-    "click",
-
-    () => {
-
-        simUI.panel.scrollIntoView({
-
-            behavior: "smooth",
-
-            block: "start"
-        });
-    }
-);
-
+$("openSimulation").addEventListener("click", () => {simUI.panel.scrollIntoView({behavior: "smooth", block: "start"});});
 
 // ==================================================
 // 34. KET NOI VOI HAM VE DO THI GOC
@@ -1170,7 +1122,6 @@ drawGraph = function () {
     // Neu do thi thay doi thi huy mo phong
 
     if (!checkSimulationGraph()) {
-
         originalDrawGraph();
 
         return;
@@ -1179,7 +1130,6 @@ drawGraph = function () {
     // Neu dang mo phong thi ve theo buoc hien tai
 
     if (simulationData !== null) {
-
         drawSimulationGraph();
 
         return;
@@ -1190,95 +1140,39 @@ drawGraph = function () {
     originalDrawGraph();
 };
 
-
 // ==================================================
 // 35. THOAT CHE DO MO PHONG
 // ==================================================
 
 function exitKruskalSimulation() {
 
-    if (
-
-        simulationData !== null ||
-
-        simulationLoading
-
-    ) {
-
-        clearSimulation(
-
-            "Đã thoát chế độ mô phỏng."
-        );
+    if (simulationData !== null || simulationLoading) {
+        clearSimulation("Đã thoát chế độ mô phỏng.");
 
         originalDrawGraph();
     }
 }
 
-
 // ==================================================
 // 36. THOAT MO PHONG KHI CHON CONG CU KHAC
 // ==================================================
 
-const simulationExitTools = [
-
-    "loadMap",
-
-    "addStation",
-
-    "addEdge",
-
-    "renameStation",
-
-    "moveStation",
-
-    "editEdge",
-
-    "deleteStation",
-
-    "deleteEdge",
-
-    "clearMap",
-
-    "importData",
-
-    "runMST"
-];
+const simulationExitTools = ["loadMap", "addStation", "addEdge", "renameStation", "moveStation", "editEdge", "deleteStation", "deleteEdge", "clearMap", "importData", "runMST"];
 
 for (const toolId of simulationExitTools) {
 
     const tool = $(toolId);
 
     if (tool) {
-
-        tool.addEventListener(
-
-            "click",
-
-            exitKruskalSimulation,
-
-            true
-        );
+        tool.addEventListener("click", exitKruskalSimulation,true);
     }
 }
-
 
 // ==================================================
 // 37. THOAT MO PHONG BANG PHIM ESC
 // ==================================================
 
-document.addEventListener(
-
-    "keydown",
-
-    event => {
-
-        if (event.key === "Escape") {
-
-            exitKruskalSimulation();
-        }
-    }
-);
-
+document.addEventListener("keydown", event => {if (event.key === "Escape") {exitKruskalSimulation();}});
 
 // ==================================================
 // 38. KHOI TAO GIAO DIEN
