@@ -12,16 +12,10 @@
 // 1. KIEM TRA DU LIEU DO THI
 // ==================================================
 
-static void validateGraph(
-    int n,
-    const std::vector<Edge>& edges
-) {
+static void validateGraph(int n, const std::vector<Edge>& edges) {
 
     if (n <= 0) {
-
-        throw std::invalid_argument(
-            "So dinh khong hop le."
-        );
+        throw std::invalid_argument("So dinh khong hop le.");
     }
 
     long long total = 0;
@@ -35,19 +29,12 @@ static void validateGraph(
             edge.v >= n ||
             edge.weight < 0
         ) {
-
-            throw std::invalid_argument(
-                "Canh khong hop le."
-            );
+            throw std::invalid_argument("Canh khong hop le.");
         }
 
         total += edge.weight;
 
-        if (
-            total >
-            std::numeric_limits<int>::max()
-        ) {
-
+        if (total > std::numeric_limits<int>::max()){
             throw std::overflow_error(
                 "Tong trong so vuot gioi han int."
             );
@@ -60,18 +47,13 @@ static void validateGraph(
 // 2. HAM SO SANH CANH
 // ==================================================
 
-static bool compareEdges(
-    const Edge& a,
-    const Edge& b
-) {
+static bool compareEdges(const Edge& a,const Edge& b) {
 
     if (a.weight != b.weight) {
-
         return a.weight < b.weight;
     }
 
     if (a.u != b.u) {
-
         return a.u < b.u;
     }
 
@@ -112,11 +94,9 @@ static KruskalTraceResult runKruskal(int n, std::vector<Edge> edges, bool record
 
     int stepNumber = 0;
 
-
     // Duyet cac canh
 
     for (const Edge& edge : edges) {
-
 
         // Dung khi da du n - 1 canh
 
@@ -124,13 +104,11 @@ static KruskalTraceResult runKruskal(int n, std::vector<Edge> edges, bool record
             break;
         }
 
-
         // Lay ma thanh phan lien thong
 
         int componentU = components.find(edge.u);
 
         int componentV = components.find(edge.v);
-
 
         // Kiem tra va hop nhat
 
@@ -139,18 +117,12 @@ static KruskalTraceResult runKruskal(int n, std::vector<Edge> edges, bool record
             edge.v
         );
 
-
         // Neu canh duoc chap nhan
 
         if (accepted) {
-
-            result.selectedEdges.push_back(
-                edge
-            );
-
+            result.selectedEdges.push_back(edge);
             result.totalWeight += edge.weight;
         }
-
 
         // Ghi lai tung buoc neu can
 
@@ -170,21 +142,17 @@ static KruskalTraceResult runKruskal(int n, std::vector<Edge> edges, bool record
 
             step.totalWeight = result.totalWeight;
 
-            step.selectedCount = static_cast<int>(
-                result.selectedEdges.size()
-            );
+            step.selectedCount = static_cast<int>(result.selectedEdges.size());
 
             step.componentCount = components.getComponentCount();
 
             step.components = components.getComponents();
-
 
             // Luu buoc vao ket qua
 
             result.steps.push_back(std::move(step));
         }
     }
-
 
     // Kiem tra tinh lien thong
 
@@ -193,23 +161,13 @@ static KruskalTraceResult runKruskal(int n, std::vector<Edge> edges, bool record
     return result;
 }
 
-
 // ==================================================
 // 4. KRUSKAL THONG THUONG
 // ==================================================
 
-MSTResult kruskal(
-    int n,
-    std::vector<Edge> edges
-) {
+MSTResult kruskal(int n, std::vector<Edge> edges) {
 
-    KruskalTraceResult coreResult =
-
-        runKruskal(
-            n,
-            std::move(edges),
-            false
-        );
+    KruskalTraceResult coreResult = runKruskal(n, std::move(edges), false);
 
     MSTResult result;
 
@@ -222,19 +180,10 @@ MSTResult kruskal(
     return result;
 }
 
-
 // ==================================================
 // 5. KRUSKAL CO GHI LAI TUNG BUOC
 // ==================================================
 
-KruskalTraceResult kruskalWithSteps(
-    int n,
-    std::vector<Edge> edges
-) {
-
-    return runKruskal(
-        n,
-        std::move(edges),
-        true
-    );
+KruskalTraceResult kruskalWithSteps( int n, std::vector<Edge> edges) {
+    return runKruskal(n, std::move(edges), true);
 }
