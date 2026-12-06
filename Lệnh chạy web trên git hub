@@ -1,0 +1,4 @@
+sudo apt update
+sudo apt install -y g++ libcpp-httplib-dev nlohmann-json3-dev
+g++ -std=c++17 Source/backend/server.cpp Source/backend/kruskal.cpp -o server -lcpp-httplib -pthread
+./server
