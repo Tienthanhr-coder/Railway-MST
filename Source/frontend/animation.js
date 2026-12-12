@@ -580,6 +580,7 @@ function renderSimulationTable() {
 // 17. GIAI THICH TUNG BUOC KRUSKAL
 // ==================================================
 
+
 function renderStepExplanation() {
 
     const step = getCurrentSimulationStep();
@@ -590,10 +591,9 @@ function renderStepExplanation() {
 
         simUI.title.textContent = "Khởi tạo thuật toán Kruskal";
 
-        simUI.description.textContent = "Sắp xếp các cạnh theo trọng số tăng dần. " + "Ban đầu, mỗi đỉnh là một thành phần liên thông riêng.";
+        simUI.description.textContent = "Sắp xếp các cạnh theo trọng số tăng dần. Ban đầu, mỗi đỉnh là một thành phần liên thông riêng.";
 
         simUI.componentU.textContent = "—";
-
         simUI.componentV.textContent = "—";
 
         return;
@@ -602,28 +602,28 @@ function renderStepExplanation() {
     const edge = step.edge;
 
     const nameU = simulationStationName(edge.u);
-
     const nameV = simulationStationName(edge.v);
 
-    simUI.componentU.textContent = step.componentU;
+    // Hien thi ten hai ga dang xet
 
-    simUI.componentV.textContent = step.componentV;
+    simUI.componentU.textContent = nameU;
+    simUI.componentV.textContent = nameV;
+
+    // Kiem tra trang thai cua canh
 
     if (step.accepted) {
-
         simUI.explanation.classList.add("accepted");
 
-        simUI.title.textContent = "Chấp nhận cạnh " + nameU + " – " + nameV + " (" + edge.weight + " km)";
+        simUI.title.textContent = "Chấp nhận tuyến đường " + nameU + " – " + nameV + " (" + edge.weight + " km)";
 
-        simUI.description.textContent = "Thành phần U = " + step.componentU + ", Thành phần V = " + step.componentV + ". Hai đỉnh thuộc hai tập hợp khác nhau. " + "Hợp nhất hai thành phần và thêm cạnh vào cây khung.";
+        simUI.description.textContent = "Hai ga thuộc hai thành phần liên thông khác nhau. Tuyến đường được chọn vì không tạo thành chu trình.";
 
     } else {
-
         simUI.explanation.classList.add("rejected");
 
-        simUI.title.textContent = "Loại bỏ cạnh " + nameU + " – " + nameV + " (" + edge.weight + " km)";
+        simUI.title.textContent = "Loại bỏ tuyến đường " + nameU + " – " + nameV + " (" + edge.weight + " km)";
 
-        simUI.description.textContent = "Thành phần U = Thành phần V = " + step.componentU + ". Hai đỉnh đã thuộc cùng một tập hợp. " + "Nếu thêm cạnh này sẽ tạo thành chu trình.";
+        simUI.description.textContent = "Hai ga đã được kết nối thông qua các tuyến đường được chọn trước đó. Nếu thêm tuyến đường này sẽ tạo thành chu trình.";
     }
 }
 
