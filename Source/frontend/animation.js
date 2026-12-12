@@ -1157,7 +1157,7 @@ function exitKruskalSimulation() {
 // 36. THOAT MO PHONG KHI CHON CONG CU KHAC
 // ==================================================
 
-const simulationExitTools = ["loadMap", "addStation", "addEdge", "renameStation", "moveStation", "editEdge", "deleteStation", "deleteEdge", "clearMap", "importData", "runMST"];
+const simulationExitTools = ["loadMap", "removeMap", "addStation", "addEdge", "renameStation", "moveStation", "editEdge", "deleteStation", "deleteEdge", "clearMap", "importData", "runMST"];
 
 for (const toolId of simulationExitTools) {
 
