@@ -1,189 +1,222 @@
-
 #include "kruskal.h"
 #include "components.h"
 
 #include <algorithm>
-#include <limits>
+#include <climits>
 #include <stdexcept>
-#include <utility>
+
+using namespace std;
 
 
 // ==================================================
 // 1. KIEM TRA DU LIEU DO THI
 // ==================================================
 
-static void validateGraph(int n, const std::vector<Edge>& edges) {
+void validateGraph(int n, const vector<Edge>& edges) {
+
+    // Kiem tra so luong dinh
 
     if (n <= 0) {
-        throw std::invalid_argument("So dinh khong hop le.");
+        throw invalid_argument("So dinh khong hop le.");
     }
 
     long long total = 0;
 
-    for (const Edge& edge : edges) {
+    // Kiem tra tung canh cua do thi
 
-        if (
-            edge.u < 0 ||
-            edge.u >= n ||
-            edge.v < 0 ||
-            edge.v >= n ||
-            edge.weight < 0
-        ) {
-            throw std::invalid_argument("Canh khong hop le.");
+    for (int i = 0; i < edges.size(); i++) {
+
+        int u = edges[i].u;
+        int v = edges[i].v;
+        int weight = edges[i].weight;
+
+        // Kiem tra chi so dinh va trong so
+
+        if (u < 0 || u >= n || v < 0 || v >= n || weight < 0) {
+            throw invalid_argument("Canh khong hop le.");
         }
 
-        total += edge.weight;
+        total = total + weight;
 
-        if (total > std::numeric_limits<int>::max()){
-            throw std::overflow_error(
-                "Tong trong so vuot gioi han int."
-            );
+        // Kiem tra tong trong so co vuot gioi han int
+
+        if (total > INT_MAX) {
+            throw overflow_error("Tong trong so vuot gioi han int.");
         }
     }
 }
 
 
 // ==================================================
-// 2. HAM SO SANH CANH
+// 2. HAM SO SANH HAI CANH
 // ==================================================
 
-static bool compareEdges(const Edge& a,const Edge& b) {
+bool compareEdges(Edge a, Edge b) {
+
+    // So sanh trong so
 
     if (a.weight != b.weight) {
         return a.weight < b.weight;
     }
 
+    // Neu trong so bang nhau, so sanh dinh u
+
     if (a.u != b.u) {
         return a.u < b.u;
     }
+
+    // Neu dinh u bang nhau, so sanh dinh v
 
     return a.v < b.v;
 }
 
 
 // ==================================================
-// 3. KRUSKAL CORE
+// 3. THUC HIEN THUAT TOAN KRUSKAL
 // ==================================================
 
-static KruskalTraceResult runKruskal(int n, std::vector<Edge> edges, bool recordSteps) {
+KruskalTraceResult runKruskal(int n, vector<Edge> edges, bool recordSteps) {
+
+    // Buoc 1: Kiem tra du lieu do thi
 
     validateGraph(n, edges);
 
     KruskalTraceResult result;
 
 
-    // Sap xep cac canh tang dan
+    // Buoc 2: Sap xep cac canh theo trong so tang dan
 
-    std::sort(
-        edges.begin(),
-        edges.end(),
-        compareEdges
-    );
+    sort(edges.begin(), edges.end(), compareEdges);
 
+    // Luu danh sach canh da sap xep neu mo phong
 
-    // Luu danh sach canh da sap xep
-
-    if (recordSteps){
+    if (recordSteps == true) {
         result.sortedEdges = edges;
     }
 
 
-    // Khoi tao cac thanh phan lien thong
+    // Buoc 3: Khoi tao cac thanh phan lien thong
 
     Components components(n);
 
     int stepNumber = 0;
 
-    // Duyet cac canh
 
-    for (const Edge& edge : edges) {
+    // Buoc 4: Lan luot xet cac canh
 
-        // Dung khi da du n - 1 canh
+    for (int i = 0; i < edges.size(); i++) {
 
-        if(result.selectedEdges.size() == static_cast<std::size_t>(n - 1)){
+        // Dung khi da chon du n - 1 canh
+
+        if (result.selectedEdges.size() == n - 1) {
             break;
         }
 
-        // Lay ma thanh phan lien thong
+        // Lay canh dang xet
 
-        int componentU = components.find(edge.u);
+        Edge edge = edges[i];
 
-        int componentV = components.find(edge.v);
+        int u = edge.u;
+        int v = edge.v;
 
-        // Kiem tra va hop nhat
+        // Lay nhan thanh phan lien thong cua hai dinh
 
-        bool accepted = components.unite(
-            edge.u,
-            edge.v
-        );
+        int componentU = components.find(u);
+        int componentV = components.find(v);
 
-        // Neu canh duoc chap nhan
+        // Kiem tra chu trinh va hop nhat thanh phan
 
-        if (accepted) {
+        bool accepted = components.unite(u, v);
+
+        // Neu canh khong tao thanh chu trinh
+
+        if (accepted == true) {
+
+            // Them canh vao cay khung
+
             result.selectedEdges.push_back(edge);
-            result.totalWeight += edge.weight;
+
+            // Cong trong so cua canh
+
+            result.totalWeight = result.totalWeight + edge.weight;
         }
 
-        // Ghi lai tung buoc neu can
 
-        if (recordSteps) {
+        // Buoc 5: Ghi nhan trang thai cua tung buoc
+
+        if (recordSteps == true) {
 
             KruskalStep step;
 
-            step.stepNumber = ++stepNumber;
+            stepNumber++;
+
+            step.stepNumber = stepNumber;
 
             step.edge = edge;
 
             step.componentU = componentU;
-
             step.componentV = componentV;
 
             step.accepted = accepted;
 
             step.totalWeight = result.totalWeight;
 
-            step.selectedCount = static_cast<int>(result.selectedEdges.size());
+            step.selectedCount = result.selectedEdges.size();
 
             step.componentCount = components.getComponentCount();
 
             step.components = components.getComponents();
 
-            // Luu buoc vao ket qua
+            // Them buoc hien tai vao danh sach
 
-            result.steps.push_back(std::move(step));
+            result.steps.push_back(step);
         }
     }
 
-    // Kiem tra tinh lien thong
 
-    result.isConnected = components.getComponentCount() == 1;
+    // Buoc 6: Kiem tra tinh lien thong cua do thi
+
+    if (components.getComponentCount() == 1) {
+        result.isConnected = true;
+    }
+    else {
+        result.isConnected = false;
+    }
+
+
+    // Buoc 7: Tra ve ket qua
 
     return result;
 }
+
 
 // ==================================================
 // 4. KRUSKAL THONG THUONG
 // ==================================================
 
-MSTResult kruskal(int n, std::vector<Edge> edges) {
+MSTResult kruskal(int n, vector<Edge> edges) {
 
-    KruskalTraceResult coreResult = runKruskal(n, std::move(edges), false);
+    // Thuc hien Kruskal, khong ghi lai tung buoc
+
+    KruskalTraceResult coreResult = runKruskal(n, edges, false);
 
     MSTResult result;
 
     result.isConnected = coreResult.isConnected;
-
     result.totalWeight = coreResult.totalWeight;
-
-    result.selectedEdges = std::move(coreResult.selectedEdges);
+    result.selectedEdges = coreResult.selectedEdges;
 
     return result;
 }
+
 
 // ==================================================
 // 5. KRUSKAL CO GHI LAI TUNG BUOC
 // ==================================================
 
-KruskalTraceResult kruskalWithSteps( int n, std::vector<Edge> edges) {
-    return runKruskal(n, std::move(edges), true);
+KruskalTraceResult kruskalWithSteps(int n, vector<Edge> edges) {
+
+    // Thuc hien Kruskal va ghi lai tung buoc
+
+    return runKruskal(n, edges, true);
 }
