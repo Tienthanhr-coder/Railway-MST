@@ -44,7 +44,8 @@ int main() {
     // Xuat ket qua
     cout << "CAC TUYEN DUONG SAT DUOC CHON:\n";
 
-    for (const Edge& e : result.selectedEdges) {
+    for (int i = 0; i < result.selectedEdges.size(); i++) {
+        Edge e = result.selectedEdges[i];
         cout << e.u << " - " << e.v
              << " : " << e.weight << " km\n";
     }
