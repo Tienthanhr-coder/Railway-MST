@@ -2,6 +2,7 @@
 #define KRUSKAL_H
 
 #include <vector>
+using namespace std;
 
 
 // ==================================================
@@ -9,26 +10,20 @@
 // ==================================================
 
 struct Edge {
-
     int u;
-
     int v;
-
     int weight;
 };
 
 
 // ==================================================
-// 2. KET QUA MST
+// 2. KET QUA CAY KHUNG NHO NHAT
 // ==================================================
 
 struct MSTResult {
-
     bool isConnected = false;
-
     int totalWeight = 0;
-
-    std::vector<Edge> selectedEdges;
+    vector<Edge> selectedEdges;
 };
 
 
@@ -37,24 +32,19 @@ struct MSTResult {
 // ==================================================
 
 struct KruskalStep {
-
     int stepNumber = 0;
-
-    Edge edge{};
+    Edge edge;
 
     int componentU = 0;
-
     int componentV = 0;
 
     bool accepted = false;
 
     int totalWeight = 0;
-
     int selectedCount = 0;
-
     int componentCount = 0;
 
-    std::vector<std::vector<int>> components;
+    vector<vector<int>> components;
 };
 
 
@@ -63,37 +53,27 @@ struct KruskalStep {
 // ==================================================
 
 struct KruskalTraceResult {
-
     bool isConnected = false;
-
     int totalWeight = 0;
 
-    std::vector<Edge> selectedEdges;
-
-    std::vector<Edge> sortedEdges;
-
-    std::vector<KruskalStep> steps;
+    vector<Edge> selectedEdges;
+    vector<Edge> sortedEdges;
+    vector<KruskalStep> steps;
 };
 
 
 // ==================================================
-// 5. KHAI BAO HAM KRUSKAL CU
+// 5. KHAI BAO HAM KRUSKAL THONG THUONG
 // ==================================================
 
-MSTResult kruskal(
-    int n,
-    std::vector<Edge> edges
-);
+MSTResult kruskal(int n, vector<Edge> edges);
 
 
 // ==================================================
-// 6. KHAI BAO HAM KRUSKAL MO PHONG
+// 6. KHAI BAO HAM KRUSKAL CO MO PHONG
 // ==================================================
 
-KruskalTraceResult kruskalWithSteps(
-    int n,
-    std::vector<Edge> edges
-);
+KruskalTraceResult kruskalWithSteps(int n, vector<Edge> edges);
 
 
 #endif
