@@ -1522,6 +1522,33 @@ mapInput.onchange = async () => {
     }
 };
 
+// ==================================================
+// XOA ANH BAN DO
+// ==================================================
+
+$('removeMap').onclick = () => {
+
+    if (mapImage === null) {
+        status('Chưa có ảnh bản đồ.');
+        return;
+    }
+
+    if (!confirm('Xóa ảnh bản đồ và giữ lại đồ thị?')) {
+        return;
+    }
+
+    loadVersion++;
+    dataVersion++;
+
+    mapImage = null;
+    mapBounds = null;
+
+    mapInput.value = '';
+
+    setMode('none');
+
+    status('Đã xóa ảnh bản đồ.');
+};
 
 // ==================================================
 // 26. XOA TOAN BO DO THI
