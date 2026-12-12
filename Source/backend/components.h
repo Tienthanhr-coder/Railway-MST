@@ -1,50 +1,55 @@
-
 #ifndef COMPONENTS_H
 #define COMPONENTS_H
 
 #include <vector>
+using namespace std;
 
 class Components {
 
 private:
 
-    std::vector<int> component;
+    // Nhan thanh phan lien thong cua tung dinh
+    vector<int> component;
 
+    // So luong thanh phan lien thong
     int componentCount;
 
 public:
 
     // 1. Khoi tao cac thanh phan lien thong
 
-    explicit Components(int n) : component(n), componentCount(n) {
+    Components(int n) {
+        component.resize(n);
+        componentCount = n;
 
         for (int i = 0; i < n; i++) {
             component[i] = i;
         }
     }
 
-    // 2. Lay ma thanh phan cua dinh x
 
-    int find(int x) const {
+    // 2. Lay nhan thanh phan lien thong cua dinh x
+
+    int find(int x) {
         return component[x];
     }
 
-    // 3. Hop nhat hai thanh phan lien thong
+
+    // 3. Kiem tra chu trinh va hop nhat thanh phan
 
     bool unite(int u, int v) {
 
         int componentU = component[u];
-
         int componentV = component[v];
 
-        // Hai dinh da lien thong
-        // Neu them canh se tao chu trinh
+        // Hai dinh cung thanh phan lien thong
+        // Them canh se tao thanh chu trinh
 
         if (componentU == componentV) {
             return false;
         }
 
-        // Hop nhat thanh phan V vao U
+        // Hop nhat thanh phan V vao thanh phan U
 
         for (int i = 0; i < component.size(); i++) {
             if (component[i] == componentV) {
@@ -52,34 +57,41 @@ public:
             }
         }
 
+        // Giam so luong thanh phan lien thong
+
         componentCount--;
 
         return true;
     }
 
-    // 4. Lay so thanh phan lien thong
 
-    int getComponentCount() const {
+    // 4. Lay so luong thanh phan lien thong
+
+    int getComponentCount() {
         return componentCount;
     }
 
+
     // 5. Lay danh sach cac thanh phan lien thong
 
-    std::vector<std::vector<int>> getComponents() const {
+    vector<vector<int>> getComponents() {
 
         int n = component.size();
 
-        std::vector<std::vector<int>> groups(n);
+        vector<vector<int>> groups(n);
+        vector<vector<int>> result;
+
+        // Dua cac dinh cung nhan vao cung mot nhom
 
         for (int i = 0; i < n; i++) {
             groups[component[i]].push_back(i);
         }
 
-        std::vector<std::vector<int>> result;
+        // Chi lay cac nhom khong rong
 
-        for (const auto& group : groups) {
-            if (!group.empty()) {
-                result.push_back(group);
+        for (int i = 0; i < n; i++) {
+            if (groups[i].size() != 0) {
+                result.push_back(groups[i]);
             }
         }
 
