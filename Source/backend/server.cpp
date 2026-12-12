@@ -1,8 +1,7 @@
 #include <iostream>
 #include <vector>
-#include <limits>
+#include <climits>
 #include <stdexcept>
-#include <utility>
 
 #include <httplib.h>
 #include <nlohmann/json.hpp>
@@ -36,11 +35,8 @@ json edgesToJson(const vector<Edge>& edges) {
 
     json result = json::array();
 
-    for (const Edge& edge : edges) {
-
-        result.push_back(
-            edgeToJson(edge)
-        );
+    for (int i = 0; i < edges.size(); i++) {
+        result.push_back(edgeToJson(edges[i]));
     }
 
     return result;
@@ -82,27 +78,27 @@ int readInt(const json& value) {
 
     if (value.is_number_unsigned()) {
 
-        auto number =value.get<unsigned long long>();
+        unsigned long long number = value.get<unsigned long long>();
 
-        if (number > static_cast<unsigned long long>(numeric_limits<int>::max())) {
+        if (number > INT_MAX) {
             throw invalid_argument(
                 "Gia tri vuot gioi han int."
             );
         }
 
-        return static_cast<int>(number);
+        return (int)number;
     }
 
-    auto number = value.get<long long>();
+    long long number = value.get<long long>();
 
-    if (number < numeric_limits<int>::min() || number > numeric_limits<int>::max()) {
+    if (number < INT_MIN || number > INT_MAX) {
 
         throw invalid_argument(
             "Gia tri vuot gioi han int."
         );
     }
 
-    return static_cast<int>(number);
+    return (int)number;
 }
 
 // ==================================================
@@ -167,7 +163,8 @@ void readGraph(const json& input, int& n, vector<Edge>& edges, bool recordSteps)
 
     long long totalWeight = 0;
 
-    for (const auto& item : edgeList) {
+    for (int i = 0; i < edgeList.size(); i++) {
+        const json& item = edgeList[i];
 
         Edge edge;
 
@@ -186,9 +183,9 @@ void readGraph(const json& input, int& n, vector<Edge>& edges, bool recordSteps)
 
         // KIEM TRA TRAN SO NGUYEN
 
-        totalWeight += edge.weight;
+        totalWeight = totalWeight + edge.weight;
 
-        if (totalWeight > numeric_limits<int>::max()) {
+        if (totalWeight > INT_MAX) {
             throw overflow_error(
                 "Tong trong so vuot gioi han int."
             );
@@ -204,6 +201,14 @@ void readGraph(const json& input, int& n, vector<Edge>& edges, bool recordSteps)
 // ==================================================
 
 json stepToJson(const KruskalStep& step) {
+
+    string reason;
+
+    if (step.accepted == true) {
+        reason = "DIFFERENT_COMPONENTS";
+    } else {
+        reason = "CYCLE";
+    }
 
     return {
 
@@ -254,9 +259,7 @@ json stepToJson(const KruskalStep& step) {
 
         {
             "reason",
-            step.accepted
-                ? "DIFFERENT_COMPONENTS"
-                : "CYCLE"
+            reason
         }
     };
 }
@@ -281,7 +284,7 @@ void handleMST(const httplib::Request& req, httplib::Response& res) {
 
         // CHAY KRUSKAL THONG THUONG
 
-        MSTResult result = kruskal(n, std::move(edges));
+        MSTResult result = kruskal(n, edges);
 
         // TAO JSON KET QUA
 
@@ -348,18 +351,15 @@ void handleMSTSteps(const httplib::Request& req, httplib::Response& res) {
 
         KruskalTraceResult result =
 
-            kruskalWithSteps(n, std::move(edges));
+            kruskalWithSteps(n, edges);
 
 
         // TAO DANH SACH CAC BUOC
 
         json steps = json::array();
 
-        for (
-            const KruskalStep& step :
-            result.steps
-        ) {
-            steps.push_back(stepToJson(step));
+        for (int i = 0; i < result.steps.size(); i++) {
+            steps.push_back(stepToJson(result.steps[i]));
         }
 
         // KHOI TAO CAC THANH PHAN LIEN THONG
