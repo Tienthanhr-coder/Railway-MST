@@ -21,10 +21,12 @@ void validateGraph(int n, const vector<Edge>& edges) {
     }
 
     long long total = 0;
+    vector<long long> edgeKeys;
+    int edgeCount = (int)edges.size();
 
     // Kiem tra tung canh cua do thi
 
-    for (int i = 0; i < edges.size(); i++) {
+    for (int i = 0; i < edgeCount; i++) {
 
         int u = edges[i].u;
         int v = edges[i].v;
@@ -32,9 +34,14 @@ void validateGraph(int n, const vector<Edge>& edges) {
 
         // Kiem tra chi so dinh va trong so
 
-        if (u < 0 || u >= n || v < 0 || v >= n || weight < 0) {
+        if (u < 0 || u >= n || v < 0 || v >= n || u == v || weight <= 0) {
             throw invalid_argument("Canh khong hop le.");
         }
+
+        // Cạnh vô hướng (u, v) và (v, u) có cùng mã.
+        int a = min(u, v);
+        int b = max(u, v);
+        edgeKeys.push_back((long long)a * n + b);
 
         total = total + weight;
 
@@ -42,6 +49,14 @@ void validateGraph(int n, const vector<Edge>& edges) {
 
         if (total > INT_MAX) {
             throw overflow_error("Tong trong so vuot gioi han int.");
+        }
+    }
+
+    // Sap xep ma canh de phat hien canh trung lap.
+    sort(edgeKeys.begin(), edgeKeys.end());
+    for (int i = 1; i < edgeCount; i++) {
+        if (edgeKeys[i] == edgeKeys[i - 1]) {
+            throw invalid_argument("Canh trung lap.");
         }
     }
 }
@@ -100,15 +115,16 @@ KruskalTraceResult runKruskal(int n, vector<Edge> edges, bool recordSteps) {
     Components components(n);
 
     int stepNumber = 0;
+    int edgeCount = (int)edges.size();
 
 
     // Buoc 4: Lan luot xet cac canh
 
-    for (int i = 0; i < edges.size(); i++) {
+    for (int i = 0; i < edgeCount; i++) {
 
         // Dung khi da chon du n - 1 canh
 
-        if (result.selectedEdges.size() == n - 1) {
+        if ((int)result.selectedEdges.size() == n - 1) {
             break;
         }
 

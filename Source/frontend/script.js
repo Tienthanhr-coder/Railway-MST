@@ -2,7 +2,9 @@
 // 1. KHOI TAO DU LIEU
 // ==================================================
 
-const $ = id => document.getElementById(id);
+function $(id) {
+    return document.getElementById(id);
+}
 
 const canvas = $('graphCanvas');
 const ctx = canvas.getContext('2d');
@@ -51,6 +53,8 @@ const messages = {
     deleteEdge: 'Nhấp vào tuyến hoặc trọng số cần xóa.'
 };
 
+const toolKeys = Object.keys(messages);
+
 function status(text) {
 
     $('toolStatus').textContent = text;
@@ -69,7 +73,8 @@ function setMode(value) {
 
     selectedStation = null;
 
-    for (const key of Object.keys(messages)) {
+    for (let i = 0; i < toolKeys.length; i++) {
+        const key = toolKeys[i];
 
         if (key !== 'none') {
 
@@ -80,26 +85,27 @@ function setMode(value) {
         }
     }
 
-    canvas.style.cursor =
-
-        mode === 'moveStation' ? 'grab' :
-
-        mode === 'addStation' ? 'crosshair' :
-
-        mode === 'none' ? 'default' :
-
-        'pointer';
+    if (mode === 'moveStation') {
+        canvas.style.cursor = 'grab';
+    } else if (mode === 'addStation') {
+        canvas.style.cursor = 'crosshair';
+    } else if (mode === 'none') {
+        canvas.style.cursor = 'default';
+    } else {
+        canvas.style.cursor = 'pointer';
+    }
 
     status(messages[mode]);
 
     drawGraph();
 }
 
-for (const key of Object.keys(messages)) {
+for (let i = 0; i < toolKeys.length; i++) {
+        const key = toolKeys[i];
 
     if (key !== 'none') {
 
-        $(key).onclick = () => setMode(key);
+        $(key).onclick = function () { setMode(key); };
     }
 }
 
@@ -268,34 +274,23 @@ function point(ev) {
 // ==================================================
 
 function findStation(p) {
-
-    return stations.find(s =>
-
-        Math.hypot(
-
-            s.x - p.x,
-
-            s.y - p.y
-
-        ) <= 18
-
-    ) || null;
+    for (let i = 0; i < stations.length; i++) {
+        const s = stations[i];
+        if (Math.hypot(s.x - p.x, s.y - p.y) <= 18) {
+            return s;
+        }
+    }
+    return null;
 }
 
 function tooClose(p, except = null) {
-
-    return stations.some(s =>
-
-        s !== except &&
-
-        Math.hypot(
-
-            s.x - p.x,
-
-            s.y - p.y
-
-        ) < 36
-    );
+    for (let i = 0; i < stations.length; i++) {
+        const s = stations[i];
+        if (s !== except && Math.hypot(s.x - p.x, s.y - p.y) < 36) {
+            return true;
+        }
+    }
+    return false;
 }
 
 
@@ -316,13 +311,11 @@ function sameEdge(a, b) {
 }
 
 function totalInput() {
-
-    return edges.reduce(
-
-        (sum, e) => sum + e.weight,
-
-        0
-    );
+    let sum = 0;
+    for (let i = 0; i < edges.length; i++) {
+        sum += edges[i].weight;
+    }
+    return sum;
 }
 
 function askWeight(message, old = 0) {
@@ -485,7 +478,8 @@ function findEdge(p) {
 
     let d = 12;
 
-    for (const e of edges) {
+    for (let i = 0; i < edges.length; i++) {
+        const e = edges[i];
 
         const v = segmentDistance(
 
@@ -528,18 +522,23 @@ function deleteStation(s) {
 
     // Xoa tat ca canh noi voi ga
 
-    edges = edges.filter(e =>
-
-        e.u !== id && e.v !== id
-
-    ).map(e => ({
-
-        u: e.u > id ? e.u - 1 : e.u,
-
-        v: e.v > id ? e.v - 1 : e.v,
-
-        weight: e.weight
-    }));
+    const remainingEdges = [];
+    for (let i = 0; i < edges.length; i++) {
+        const e = edges[i];
+        if (e.u === id || e.v === id) {
+            continue;
+        }
+        let u = e.u;
+        let v = e.v;
+        if (u > id) {
+            u--;
+        }
+        if (v > id) {
+            v--;
+        }
+        remainingEdges.push({u: u, v: v, weight: e.weight});
+    }
+    edges = remainingEdges;
 
     // Xoa ga khoi danh sach
 
@@ -547,7 +546,9 @@ function deleteStation(s) {
 
     // Danh lai ID
 
-    stations.forEach((v, i) => v.id = i);
+    for (let i = 0; i < stations.length; i++) {
+        stations[i].id = i;
+    }
 
     selectedStation = null;
 
@@ -561,7 +562,7 @@ function deleteStation(s) {
 // 15. XU LY NHAP CHUOT TREN CANVAS
 // ==================================================
 
-canvas.addEventListener('click', ev => {
+canvas.addEventListener('click', function (ev) {
 
     if (
 
@@ -612,7 +613,8 @@ canvas.addEventListener('click', ev => {
 
             name: nameOf(input, id),
 
-            ...p
+            x: p.x,
+            y: p.y
         });
 
         changed();
@@ -668,17 +670,14 @@ canvas.addEventListener('click', ev => {
             return;
         }
 
-        if (
-
-            s === selectedStation ||
-
-            edges.some(e => sameEdge(e, {
-
-                u: s.id,
-
-                v: selectedStation.id
-            }))
-        ) {
+        let duplicate = false;
+        for (let i = 0; i < edges.length; i++) {
+            if (sameEdge(edges[i], {u: s.id, v: selectedStation.id})) {
+                duplicate = true;
+                break;
+            }
+        }
+        if (s === selectedStation || duplicate) {
 
             alert(
 
@@ -797,7 +796,12 @@ canvas.addEventListener('click', ev => {
             ' (' + e.weight + ' km)?'
         )) {
 
-            edges = edges.filter(v => v !== e);
+            for (let i = 0; i < edges.length; i++) {
+                if (edges[i] === e) {
+                    edges.splice(i, 1);
+                    break;
+                }
+            }
 
             changed();
 
@@ -811,7 +815,7 @@ canvas.addEventListener('click', ev => {
 // 16. BAT DAU KEO THA GA
 // ==================================================
 
-canvas.addEventListener('pointerdown', ev => {
+canvas.addEventListener('pointerdown', function (ev) {
 
     if (
 
@@ -853,7 +857,7 @@ canvas.addEventListener('pointerdown', ev => {
 // 17. DI CHUYEN GA
 // ==================================================
 
-canvas.addEventListener('pointermove', ev => {
+canvas.addEventListener('pointermove', function (ev) {
 
     if (
 
@@ -907,7 +911,8 @@ canvas.addEventListener('pointermove', ev => {
 
     if (!tooClose(next, drag.s)) {
 
-        Object.assign(drag.s, next);
+        drag.s.x = next.x;
+        drag.s.y = next.y;
 
         dataVersion++;
 
@@ -938,7 +943,7 @@ function endDrag(ev) {
     }
 }
 
-for (const event of [
+const pointerEndEvents = [
 
     'pointerup',
 
@@ -946,7 +951,9 @@ for (const event of [
 
     'lostpointercapture'
 
-]) {
+];
+for (let i = 0; i < pointerEndEvents.length; i++) {
+    const event = pointerEndEvents[i];
 
     canvas.addEventListener(event, endDrag);
 }
@@ -956,7 +963,7 @@ for (const event of [
 // 19. HUY CONG CU BANG ESC
 // ==================================================
 
-document.addEventListener('keydown', ev => {
+document.addEventListener('keydown', function (ev) {
 
     if (ev.key === 'Escape') {
 
@@ -970,13 +977,13 @@ document.addEventListener('keydown', ev => {
 // ==================================================
 
 function isMSTEdge(e) {
-
-    return mstEdges.some(v =>
-
-        sameEdge(v, e) &&
-
-        v.weight === e.weight
-    );
+    for (let i = 0; i < mstEdges.length; i++) {
+        const v = mstEdges[i];
+        if (sameEdge(v, e) && v.weight === e.weight) {
+            return true;
+        }
+    }
+    return false;
 }
 
 
@@ -1019,7 +1026,8 @@ function drawGraph() {
 
     // VE CAC TUYEN DUONG
 
-    for (const e of edges) {
+    for (let i = 0; i < edges.length; i++) {
+        const e = edges[i];
 
         const a = stations[e.u];
 
@@ -1033,19 +1041,16 @@ function drawGraph() {
 
         ctx.lineTo(b.x, b.y);
 
-        ctx.strokeStyle =
-
-            selected ? '#16a34a' :
-
-            mstCalculated ? '#94a3b8' :
-
-            '#64748b';
-
-        ctx.lineWidth =
-
-            selected ? 5 :
-
-            mstCalculated ? 2 : 3;
+        if (selected) {
+            ctx.strokeStyle = '#16a34a';
+            ctx.lineWidth = 5;
+        } else if (mstCalculated) {
+            ctx.strokeStyle = '#94a3b8';
+            ctx.lineWidth = 2;
+        } else {
+            ctx.strokeStyle = '#64748b';
+            ctx.lineWidth = 3;
+        }
 
         ctx.setLineDash(
 
@@ -1064,7 +1069,8 @@ function drawGraph() {
 
     // VE TRONG SO
 
-    for (const e of edges) {
+    for (let i = 0; i < edges.length; i++) {
+        const e = edges[i];
 
         const l = edgeLabel(e);
 
@@ -1112,7 +1118,8 @@ function drawGraph() {
 
     // VE CAC GA
 
-    for (const s of stations) {
+    for (let i = 0; i < stations.length; i++) {
+        const s = stations[i];
 
         ctx.beginPath();
 
@@ -1166,7 +1173,8 @@ function drawGraph() {
 
     // VE TEN GA
 
-    for (const s of stations) {
+    for (let i = 0; i < stations.length; i++) {
+        const s = stations[i];
 
         ctx.font = 'bold 14px Arial';
 
@@ -1231,7 +1239,7 @@ function drawGraph() {
 // 22. CHAY THUAT TOAN KRUSKAL
 // ==================================================
 
-$('runMST').onclick = async () => {
+$('runMST').onclick = async function () {
 
     if (isCalculating) {
 
@@ -1397,16 +1405,13 @@ const jsonInput = fileInput(
 
 function readImage(file) {
 
-    return new Promise((resolve, reject) => {
+    return new Promise(function (resolve, reject) {
 
         const r = new FileReader();
 
-        r.onload = () => resolve(r.result);
+        r.onload = function () { resolve(r.result); };
 
-        r.onerror = () => reject(
-
-            Error('Không đọc được ảnh.')
-        );
+        r.onerror = function () { reject(Error('Không đọc được ảnh.')); };
 
         r.readAsDataURL(file);
     });
@@ -1414,16 +1419,13 @@ function readImage(file) {
 
 function loadImage(src) {
 
-    return new Promise((resolve, reject) => {
+    return new Promise(function (resolve, reject) {
 
         const image = new Image();
 
-        image.onload = () => resolve(image);
+        image.onload = function () { resolve(image); };
 
-        image.onerror = () => reject(
-
-            Error('Ảnh không hợp lệ.')
-        );
+        image.onerror = function () { reject(Error('Ảnh không hợp lệ.')); };
 
         image.src = src;
     });
@@ -1434,14 +1436,14 @@ function loadImage(src) {
 // 25. TAI BAN DO
 // ==================================================
 
-$('loadMap').onclick = () => {
+$('loadMap').onclick = function () {
 
     mapInput.value = '';
 
     mapInput.click();
 };
 
-mapInput.onchange = async () => {
+mapInput.onchange = async function () {
 
     const file = mapInput.files[0];
 
@@ -1507,9 +1509,8 @@ mapInput.onchange = async () => {
 
         edges = [];
 
-        setMode('none');
-
         changed();
+        setMode('none');
 
         status('Đã tải bản đồ.');
 
@@ -1526,7 +1527,7 @@ mapInput.onchange = async () => {
 // XOA ANH BAN DO
 // ==================================================
 
-$('removeMap').onclick = () => {
+$('removeMap').onclick = function () {
 
     if (mapImage === null) {
         status('Chưa có ảnh bản đồ.');
@@ -1554,7 +1555,7 @@ $('removeMap').onclick = () => {
 // 26. XOA TOAN BO DO THI
 // ==================================================
 
-$('clearMap').onclick = () => {
+$('clearMap').onclick = function () {
 
     if (!confirm(
 
@@ -1570,9 +1571,8 @@ $('clearMap').onclick = () => {
 
     edges = [];
 
-    setMode('none');
-
     changed();
+    setMode('none');
 
     status('Đã xóa đồ thị, giữ ảnh bản đồ.');
 };
@@ -1582,7 +1582,7 @@ $('clearMap').onclick = () => {
 // 27. EXPORT JSON
 // ==================================================
 
-$('exportData').onclick = () => {
+$('exportData').onclick = function () {
 
     const data = {
 
@@ -1629,7 +1629,7 @@ $('exportData').onclick = () => {
 
     setTimeout(
 
-        () => URL.revokeObjectURL(url),
+        function () { URL.revokeObjectURL(url); },
 
         1000
     );
@@ -1679,6 +1679,10 @@ function validateProject(d) {
     }
 
 
+    if (d.stations.length > 10000 || d.edges.length > 100000) {
+        throw Error('Đồ thị vượt giới hạn xử lý.');
+    }
+
     // KIEM TRA CAC GA
 
     for (let i = 0; i < d.stations.length; i++) {
@@ -1709,13 +1713,26 @@ function validateProject(d) {
     }
 
 
+    // KIEM TRA CAC GA CO BI CHONG LAN KHONG
+    for (let i = 0; i < d.stations.length; i++) {
+        for (let j = i + 1; j < d.stations.length; j++) {
+            const a = d.stations[i];
+            const b = d.stations[j];
+            if (Math.hypot(a.x - b.x, a.y - b.y) < 36) {
+                throw Error('Hai ga quá gần hoặc trùng vị trí.');
+            }
+        }
+    }
+
     // KIEM TRA CAC TUYEN DUONG
 
+    // Dùng Set để kiểm tra cạnh trùng nhanh, tránh hai vòng for trên nhiều cạnh.
     const keys = new Set();
 
     let total = 0;
 
-    for (const e of d.edges) {
+    for (let i = 0; i < d.edges.length; i++) {
+        const e = d.edges[i];
 
         if (
 
@@ -1772,14 +1789,14 @@ function validateProject(d) {
 // 29. IMPORT JSON
 // ==================================================
 
-$('importData').onclick = () => {
+$('importData').onclick = function () {
 
     jsonInput.value = '';
 
     jsonInput.click();
 };
 
-jsonInput.onchange = async () => {
+jsonInput.onchange = async function () {
 
     const file = jsonInput.files[0];
 
@@ -1816,12 +1833,11 @@ jsonInput.onchange = async () => {
             return;
         }
 
-        if (d.stations.some(s =>
-
-            !inside(s.x, s.y, b)
-        )) {
-
-            throw Error('Có ga nằm ngoài bản đồ.');
+        for (let i = 0; i < d.stations.length; i++) {
+            const s = d.stations[i];
+            if (!inside(s.x, s.y, b)) {
+                throw Error('Có ga nằm ngoài bản đồ.');
+            }
         }
 
         if (
@@ -1834,33 +1850,23 @@ jsonInput.onchange = async () => {
             return;
         }
 
-        stations = d.stations.map(s => ({
-
-            id: s.id,
-
-            name: nameOf(s.name, s.id),
-
-            x: s.x,
-
-            y: s.y
-        }));
-
-        edges = d.edges.map(e => ({
-
-            u: e.u,
-
-            v: e.v,
-
-            weight: e.weight
-        }));
+        stations = [];
+        for (let i = 0; i < d.stations.length; i++) {
+            const s = d.stations[i];
+            stations.push({id: s.id, name: nameOf(s.name, s.id), x: s.x, y: s.y});
+        }
+        edges = [];
+        for (let i = 0; i < d.edges.length; i++) {
+            const e = d.edges[i];
+            edges.push({u: e.u, v: e.v, weight: e.weight});
+        }
 
         mapImage = image;
 
         mapBounds = b;
 
-        setMode('none');
-
         changed();
+        setMode('none');
 
         status('Import thành công.');
 

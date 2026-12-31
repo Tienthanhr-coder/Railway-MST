@@ -35,7 +35,7 @@ json edgesToJson(const vector<Edge>& edges) {
 
     json result = json::array();
 
-    for (int i = 0; i < edges.size(); i++) {
+    for (int i = 0; i < (int)edges.size(); i++) {
         result.push_back(edgeToJson(edges[i]));
     }
 
@@ -163,7 +163,7 @@ void readGraph(const json& input, int& n, vector<Edge>& edges, bool recordSteps)
 
     long long totalWeight = 0;
 
-    for (int i = 0; i < edgeList.size(); i++) {
+    for (int i = 0; i < (int)edgeList.size(); i++) {
         const json& item = edgeList[i];
 
         Edge edge;
@@ -176,7 +176,7 @@ void readGraph(const json& input, int& n, vector<Edge>& edges, bool recordSteps)
 
         // KIEM TRA DINH VA TRONG SO
 
-        if (edge.u < 0 || edge.u >= n || edge.v < 0 || edge.v >= n || edge.u == edge.v || edge.weight < 0) {
+        if (edge.u < 0 || edge.u >= n || edge.v < 0 || edge.v >= n || edge.u == edge.v || edge.weight <= 0) {
             throw invalid_argument("Canh khong hop le.");
         }
 
@@ -358,7 +358,7 @@ void handleMSTSteps(const httplib::Request& req, httplib::Response& res) {
 
         json steps = json::array();
 
-        for (int i = 0; i < result.steps.size(); i++) {
+        for (int i = 0; i < (int)result.steps.size(); i++) {
             steps.push_back(stepToJson(result.steps[i]));
         }
 

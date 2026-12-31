@@ -51,7 +51,7 @@ public:
 
         // Hop nhat thanh phan V vao thanh phan U
 
-        for (int i = 0; i < component.size(); i++) {
+        for (int i = 0; i < (int)component.size(); i++) {
             if (component[i] == componentV) {
                 component[i] = componentU;
             }
