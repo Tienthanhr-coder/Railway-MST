@@ -214,40 +214,28 @@ và hợp nhất hai thành phần.
 
 ```text
 Railway-MST/
-│
-├── Document/
-│   └── Tai lieu do an
-│
-├── Release/
-│   └── Phien ban phan phoi
-│
 ├── Samples/
 │   ├── 01-basic.json
 │   ├── 02-disconnected.json
 │   ├── 03-equal-weight.json
 │   └── 04-railway-hcm.json
-│
 ├── Source/
-│   │
 │   ├── backend/
 │   │   ├── components.h
-│   │   ├── kruskal.h
 │   │   ├── kruskal.cpp
+│   │   ├── kruskal.h
 │   │   ├── main.cpp
-│   │   ├── server.cpp
-│   │   ├── test_json.cpp
-│   │   └── test_steps.cpp
-│   │
+│   │   └── server.cpp
 │   └── frontend/
-│       ├── index.html
-│       ├── style.css
-│       ├── script.js
 │       ├── animation.css
 │       ├── animation.js
 │       ├── guide.css
-│       └── guide.js
-│
+│       ├── guide.js
+│       ├── index.html
+│       ├── script.js
+│       └── style.css
 ├── .gitignore
+├── Lệnh chạy web trên git hub
 └── README.md
 ```
 
@@ -258,10 +246,8 @@ Railway-MST/
 | components.h | Quản lý các thành phần liên thông bằng mảng |
 | kruskal.h | Khai báo cấu trúc dữ liệu và hàm Kruskal |
 | kruskal.cpp | Cài đặt thuật toán Kruskal |
-| main.cpp | Chạy thuật toán bằng Terminal |
+| main.cpp | Nhập đồ thị và chạy thuật toán bằng Terminal |
 | server.cpp | Xây dựng HTTP Server và API |
-| test_json.cpp | Kiểm thử xử lý dữ liệu JSON |
-| test_steps.cpp | Kiểm thử từng bước Kruskal |
 | index.html | Cấu trúc giao diện web |
 | style.css | Thiết kế giao diện chính |
 | script.js | Quản lý bản đồ, đồ thị và thống kê cơ bản |
@@ -269,6 +255,15 @@ Railway-MST/
 | animation.js | Điều khiển mô phỏng Kruskal |
 | guide.css | Thiết kế cửa sổ hướng dẫn |
 | guide.js | Quản lý hướng dẫn sử dụng |
+
+### Các tệp và thư mục hỗ trợ
+
+| Tệp / thư mục | Chức năng |
+|---|---|
+| Samples/ | Chứa bốn bộ dữ liệu JSON phục vụ kiểm thử |
+| .gitignore | Khai báo các tệp và thư mục không cần Git theo dõi |
+| Lệnh chạy web trên git hub | Lệnh cài đặt thư viện, biên dịch và khởi động Backend |
+| README.md | Giới thiệu, hướng dẫn cài đặt, sử dụng và kiểm thử đồ án |
 
 ---
 
@@ -515,28 +510,45 @@ Tổng trọng số nhỏ nhất là 29 km.
 
 ## 13. Kiểm thử chương trình
 
-### 13.1. Kiểm thử JSON
+### 13.1. Kiểm thử trên Terminal
 
-```bash
-g++ -std=c++17 Source/backend/test_json.cpp Source/backend/kruskal.cpp -o test_json
-./test_json
-```
-
-### 13.2. Kiểm thử từng bước Kruskal
-
-```bash
-g++ -std=c++17 Source/backend/test_steps.cpp Source/backend/kruskal.cpp -o test_steps
-./test_steps
-```
-
-### 13.3. Kiểm thử trên Terminal
+Thực hiện tại thư mục gốc Railway-MST:
 
 ```bash
 g++ -std=c++17 Source/backend/main.cpp Source/backend/kruskal.cpp -o railway_mst
 ./railway_mst
 ```
 
-### 13.4. Các trường hợp cần kiểm thử
+Nhập lần lượt số ga, số tuyến đường và các cạnh theo dạng
+`u v weight` (chỉ số ga bắt đầu từ 0).
+
+Ví dụ:
+
+```text
+5
+7
+0 1 10
+0 2 20
+1 2 5
+1 3 15
+2 3 8
+2 4 12
+3 4 6
+```
+
+Kết quả dự kiến: 4 cạnh được chọn, tổng trọng số MST là 29 km.
+
+### 13.2. Kiểm thử trên giao diện web
+
+1. Biên dịch và khởi động Backend theo hướng dẫn ở mục 8.
+2. Mở http://localhost:8080.
+3. Import từng tệp JSON trong thư mục Samples.
+4. Chạy chức năng tìm cây khung nhỏ nhất và đối chiếu kết quả dự kiến tại mục 11.
+5. Mở mô phỏng Kruskal, kiểm tra các cạnh được chọn hoặc loại bỏ,
+   thành phần liên thông và tổng trọng số tích lũy.
+6. Export JSON rồi Import lại để kiểm tra dữ liệu được lưu và khôi phục.
+
+### 13.3. Các trường hợp cần kiểm thử
 
 - Đồ thị liên thông.
 - Đồ thị không liên thông.
