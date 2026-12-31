@@ -16,7 +16,6 @@
     --green-light: #dcfce7;
 
     --red: #dc2626;
-    --orange: #d97706;
 
     --background: #f1f5f9;
     --surface: #ffffff;
@@ -783,9 +782,6 @@ canvas {
     border-top: 3px dashed var(--red);
 }
 
-.current-line {
-    border-top-color: var(--orange);
-}
 
 .green {
     color: var(--green-dark);

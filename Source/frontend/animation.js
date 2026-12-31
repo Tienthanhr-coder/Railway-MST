@@ -535,7 +535,6 @@ function renderSimulationTable() {
 
                 edgeStatus = "Tiếp theo";
 
-                row.className = "edge-current";
             }
 
             appendSimulationCell(
@@ -807,13 +806,6 @@ function getSimulationEdgeStyle(edge) {
         return {color: "#94a3b8", width: 2, dashed: true};
     }
 
-    // Canh sap duoc xet
-
-    const next = simulationData.steps[simulationStep];
-
-    if (next && simulationSameEdge(next.edge, edge)) {
-        return {color: "#d97706", width: 4, dashed: false};
-    }
 
     // Canh dang cho
 
