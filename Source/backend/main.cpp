@@ -22,7 +22,7 @@ int main() {
 
     vector<Edge> edges;
 
-    // Nhap danh sach cac canh
+    // Nhập danh sách các cạnh
     for (int i = 0; i < m; i++) {
         Edge e;
 
@@ -38,7 +38,7 @@ int main() {
         edges.push_back(e);
     }
 
-    // Goi thuat toan Kruskal
+    // Gọi thuật toán Kruskal
     MSTResult result;
     try {
         result = kruskal(n, edges);
@@ -47,7 +47,7 @@ int main() {
         return 1;
     }
 
-    // Xuat ket qua
+    // Xuất kết quả
     cout << "CAC TUYEN DUONG SAT DUOC CHON:\n";
 
     for (int i = 0; i < (int)result.selectedEdges.size(); i++) {
