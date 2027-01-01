@@ -363,17 +363,6 @@ function initializeGuide() {
 
                     </tr>
 
-                    <tr>
-
-                        <td>
-                            <span class="guide-color guide-orange">
-                            </span>
-                            Cam
-                        </td>
-
-                        <td>Cạnh chuẩn bị được xét</td>
-
-                    </tr>
 
                     <tr>
 

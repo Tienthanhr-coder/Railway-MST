@@ -623,11 +623,6 @@
     color: #b91c1c;
 }
 
-.edge-table tr.edge-current {
-    background: #fef3c7;
-
-    color: #92400e;
-}
 
 .edge-table tr.edge-skipped {
     background: #f1f5f9;
@@ -664,9 +659,6 @@
     color: var(--red);
 }
 
-.legend-current {
-    color: var(--orange);
-}
 
 
 /* ========================================

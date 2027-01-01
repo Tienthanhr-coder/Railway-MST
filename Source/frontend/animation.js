@@ -55,10 +55,11 @@ const simUI = {
 // ==================================================
 
 function simulationStationName(id) {
-
-    const station = stations.find(item => item.id === id);
-
-    return station ? station.name || "Ga " + id : "Ga " + id;
+    // ID luôn trùng với chỉ số trong mảng stations.
+    if (id >= 0 && id < stations.length && stations[id].id === id) {
+        return stations[id].name || "Ga " + id;
+    }
+    return "Ga " + id;
 }
 
 // ==================================================
@@ -66,19 +67,8 @@ function simulationStationName(id) {
 // ==================================================
 
 function getSimulationGraphKey() {
-
-    return JSON.stringify({
-
-        version: graphVersion, stations: stations.map(station => station.id),
-
-        edges: edges.map(edge => ({
-
-            u: edge.u,
-            v: edge.v,
-            weight: edge.weight
-
-        }))
-    });
+    // graphVersion tăng mỗi khi thay đổi đỉnh, cạnh hoặc trọng số.
+    return graphVersion;
 }
 
 
@@ -282,7 +272,8 @@ function validateSimulationResult(result) {
         );
     }
 
-    for (const step of result.steps) {
+    for (let i = 0; i < result.steps.length; i++) {
+        const step = result.steps[i];
 
         if (!step || !step.edge || typeof step.accepted !== "boolean" || !Array.isArray(step.components)) {
             throw new Error(
@@ -456,7 +447,8 @@ function renderSimulationGroups(components) {
 
     simUI.groups.replaceChildren();
 
-    for (const component of components) {
+    for (let i = 0; i < components.length; i++) {
+        const component = components[i];
 
         const group = document.createElement("div");
 
@@ -466,7 +458,8 @@ function renderSimulationGroups(components) {
             group.classList.add("merged");
         }
 
-        for (const vertex of component) {
+        for (let j = 0; j < component.length; j++) {
+            const vertex = component[j];
 
             const node = document.createElement("span");
 
@@ -508,9 +501,8 @@ function renderSimulationTable() {
 
     const finished = simulationStep >= simulationData.stepCount;
 
-    simulationData.sortedEdges.forEach(
-
-        (edge, index) => {
+    for (let index = 0; index < simulationData.sortedEdges.length; index++) {
+        const edge = simulationData.sortedEdges[index];
 
             const row = document.createElement("tr");
 
@@ -543,7 +535,6 @@ function renderSimulationTable() {
 
                 edgeStatus = "Tiếp theo";
 
-                row.className = "edge-current";
             }
 
             appendSimulationCell(
@@ -572,8 +563,7 @@ function renderSimulationTable() {
             );
 
             simUI.table.appendChild(row);
-        }
-    );
+    }
 }
 
 // ==================================================
@@ -785,7 +775,13 @@ function drawSimulationWeight(edge, color) {
 
 function getSimulationEdgeStyle(edge) {
 
-    const processed = simulationData.steps.slice(0, simulationStep).find(step => simulationSameEdge(step.edge, edge));
+    let processed = null;
+    for (let i = 0; i < simulationStep; i++) {
+        if (simulationSameEdge(simulationData.steps[i].edge, edge)) {
+            processed = simulationData.steps[i];
+            break;
+        }
+    }
 
     // Canh da duoc xet
 
@@ -810,13 +806,6 @@ function getSimulationEdgeStyle(edge) {
         return {color: "#94a3b8", width: 2, dashed: true};
     }
 
-    // Canh sap duoc xet
-
-    const next = simulationData.steps[simulationStep];
-
-    if (next && simulationSameEdge(next.edge, edge)) {
-        return {color: "#d97706", width: 4, dashed: false};
-    }
 
     // Canh dang cho
 
@@ -845,31 +834,37 @@ function drawSimulationGraph() {
 
         drawSimulationMap();
 
+        // Tinh mau va kieu net mot lan cho moi canh.
+        const edgeStyles = [];
         // Ve cac tuyen duong
-
-        for (const edge of edges) {
+        for (let i = 0; i < edges.length; i++) {
+            const edge = edges[i];
             const style = getSimulationEdgeStyle(edge);
+            edgeStyles.push(style);
 
             drawSimulationEdge(edge, style.color, style.width, style.dashed);
         }
 
         // Ve trong so cac tuyen
 
-        for (const edge of edges) {
-            const style = getSimulationEdgeStyle(edge);
+        for (let i = 0; i < edges.length; i++) {
+            const edge = edges[i];
+            const style = edgeStyles[i];
 
             drawSimulationWeight(edge, style.color);
         }
 
         // Ve cac ga
 
-        for (const station of stations) {
+        for (let i = 0; i < stations.length; i++) {
+            const station = stations[i];
             drawSimulationStation(station);
         }
 
         // Ve ten ga
 
-        for (const station of stations) {
+        for (let i = 0; i < stations.length; i++) {
+            const station = stations[i];
             drawSimulationStationLabel(station);
         }
 
@@ -908,7 +903,12 @@ function renderSimulation() {
 
     const components = step ? step.components : simulationData.initialComponents;
 
-    const rejectedCount = simulationData.steps.slice(0, simulationStep).filter(item => !item.accepted).length;
+    let rejectedCount = 0;
+    for (let i = 0; i < simulationStep; i++) {
+        if (!simulationData.steps[i].accepted) {
+            rejectedCount++;
+        }
+    }
 
     // Tien trinh
 
@@ -1109,7 +1109,7 @@ simUI.reset.addEventListener("click", resetKruskalSimulation);
 // 33. MO KHU VUC MO PHONG
 // ==================================================
 
-$("openSimulation").addEventListener("click", () => {simUI.panel.scrollIntoView({behavior: "smooth", block: "start"});});
+$("openSimulation").addEventListener("click", function () {simUI.panel.scrollIntoView({behavior: "smooth", block: "start"});});
 
 // ==================================================
 // 34. KET NOI VOI HAM VE DO THI GOC
@@ -1159,7 +1159,8 @@ function exitKruskalSimulation() {
 
 const simulationExitTools = ["loadMap", "removeMap", "addStation", "addEdge", "renameStation", "moveStation", "editEdge", "deleteStation", "deleteEdge", "clearMap", "importData", "runMST"];
 
-for (const toolId of simulationExitTools) {
+for (let i = 0; i < simulationExitTools.length; i++) {
+    const toolId = simulationExitTools[i];
 
     const tool = $(toolId);
 
@@ -1172,7 +1173,7 @@ for (const toolId of simulationExitTools) {
 // 37. THOAT MO PHONG BANG PHIM ESC
 // ==================================================
 
-document.addEventListener("keydown", event => {if (event.key === "Escape") {exitKruskalSimulation();}});
+document.addEventListener("keydown", function (event) {if (event.key === "Escape") {exitKruskalSimulation();}});
 
 // ==================================================
 // 38. KHOI TAO GIAO DIEN

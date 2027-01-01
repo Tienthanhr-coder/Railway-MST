@@ -14,7 +14,7 @@ Trong bài toán này:
 
 - Mỗi đỉnh biểu diễn một ga đường sắt.
 - Mỗi cạnh biểu diễn một tuyến đường kết nối hai ga.
-- Trọng số của cạnh biểu diễn chiều dài tuyến đường.
+- Trọng số của cạnh biểu diễn chiều dài tuyến đường (số nguyên dương, tính bằng km).
 - Đồ thị được mô hình hóa dưới dạng đồ thị vô hướng có trọng số.
 
 Mục tiêu của chương trình là lựa chọn các tuyến đường
@@ -71,7 +71,7 @@ HTML, CSS, JavaScript để xây dựng giao diện web.
 - Điều chỉnh tốc độ mô phỏng.
 - Khởi động lại quá trình mô phỏng.
 - Hiển thị các thành phần liên thông.
-- Hiển thị mã thành phần của hai đầu mút cạnh.
+- Hiển thị tên hai ga đang xét và danh sách các thành phần liên thông.
 - Giải thích lý do chấp nhận hoặc loại bỏ cạnh.
 - Hiển thị trọng số tích lũy.
 
@@ -553,6 +553,9 @@ Kết quả dự kiến: 4 cạnh được chọn, tổng trọng số MST là 2
 - Đồ thị liên thông.
 - Đồ thị không liên thông.
 - Đồ thị chứa chu trình.
+- Cạnh trùng lặp, cạnh tự nối và trọng số không hợp lệ.
+- Tổng trọng số vượt giới hạn số nguyên.
+- Import JSON có hai ga trùng hoặc quá gần nhau.
 - Đồ thị có các cạnh cùng trọng số.
 - Đồ thị chỉ có một đỉnh.
 - Đồ thị không có cạnh.
