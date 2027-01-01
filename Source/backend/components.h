@@ -8,15 +8,15 @@ class Components { // Lớp quản lý các thành phần liên thông của đ�
 
 private: // Các thuộc tính chỉ được truy cập bên trong lớp.
 
-    // Nhan thanh phan lien thong cua tung dinh
+    // Nhãn thành phần liên thông của từng đỉnh
     vector<int> component; // component[i] là mã nhóm của đỉnh i.
 
-    // So luong thanh phan lien thong
+    // Số lượng thành phần liên thông
     int componentCount; // Lưu số nhóm liên thông hiện có.
 
 public: // Các hàm bên ngoài có thể gọi.
 
-    // 1. Khoi tao cac thanh phan lien thong
+    // 1. Khởi tạo các thành phần liên thông
 
     Components(int n) { // Hàm khởi tạo, n là số đỉnh (ga).
         component.resize(n); // Tạo n vị trí trong mảng component.
@@ -28,28 +28,28 @@ public: // Các hàm bên ngoài có thể gọi.
     }
 
 
-    // 2. Lay nhan thanh phan lien thong cua dinh x
+    // 2. Lấy nhãn thành phần liên thông của đỉnh x
 
     int find(int x) { // Hàm lấy mã nhóm của đỉnh x.
         return component[x]; // Trả về nhãn thành phần liên thông của x.
     }
 
 
-    // 3. Kiem tra chu trinh va hop nhat thanh phan
+    // 3. Kiểm tra chu trình và hợp nhất thành phần
 
     bool unite(int u, int v) { // Kiểm tra và hợp nhất nhóm chứa u và v.
 
         int componentU = component[u]; // Lấy nhãn nhóm của đỉnh u.
         int componentV = component[v]; // Lấy nhãn nhóm của đỉnh v.
 
-        // Hai dinh cung thanh phan lien thong
-        // Them canh se tao thanh chu trinh
+        // Hai đỉnh cùng thành phần liên thông
+        // Thêm cạnh sẽ tạo thành chu trình
 
         if (componentU == componentV) { // Nếu hai đỉnh cùng nhóm thì đã có đường nối giữa chúng.
             return false; // Không chọn cạnh vì sẽ tạo chu trình.
         }
 
-        // Hop nhat thanh phan V vao thanh phan U
+        // Hợp nhất thành phần V vào thành phần U
 
         for (int i = 0; i < (int)component.size(); i++) { // Duyệt toàn bộ mảng nhãn để hợp nhất hai nhóm.
             if (component[i] == componentV) { // Nếu đỉnh đang thuộc nhóm của v.
@@ -57,7 +57,7 @@ public: // Các hàm bên ngoài có thể gọi.
             }
         }
 
-        // Giam so luong thanh phan lien thong
+        // Giảm số lượng thành phần liên thông
 
         componentCount--; // Hợp nhất hai nhóm làm số nhóm giảm đi một.
 
@@ -65,14 +65,14 @@ public: // Các hàm bên ngoài có thể gọi.
     }
 
 
-    // 4. Lay so luong thanh phan lien thong
+    // 4. Lấy số lượng thành phần liên thông
 
     int getComponentCount() { // Hàm lấy số thành phần liên thông hiện tại.
         return componentCount; // Trả về số nhóm còn lại.
     }
 
 
-    // 5. Lay danh sach cac thanh phan lien thong
+    // 5. Lấy danh sách các thành phần liên thông
 
     vector<vector<int>> getComponents() { // Hàm gom các đỉnh thành từng danh sách nhóm để hiển thị mô phỏng.
 
@@ -81,13 +81,13 @@ public: // Các hàm bên ngoài có thể gọi.
         vector<vector<int>> groups(n); // Tạo n danh sách con, mỗi danh sách ứng với một mã nhóm.
         vector<vector<int>> result; // Tạo danh sách kết quả chỉ chứa các nhóm không rỗng.
 
-        // Dua cac dinh cung nhan vao cung mot nhom
+        // Đưa các đỉnh cùng nhãn vào cùng một nhóm
 
         for (int i = 0; i < n; i++) { // Duyệt tất cả đỉnh.
             groups[component[i]].push_back(i); // Đưa chỉ số đỉnh i vào danh sách có mã nhóm component[i].
         }
 
-        // Chi lay cac nhom khong rong
+        // Chỉ lấy các nhóm không rỗng
 
         for (int i = 0; i < n; i++) { // Duyệt từng nhóm tạm.
             if (groups[i].size() != 0) { // Kiểm tra nhóm có chứa đỉnh hay không.
