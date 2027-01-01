@@ -5,20 +5,20 @@
 // 1. KHOI TAO CUA SO HUONG DAN
 // ==================================================
 
-function initializeGuide() {
+function initializeGuide() { // Hàm khởi tạo cửa sổ hướng dẫn sử dụng website.
 
-    const navigation = document.querySelector(".navigation");
+    const navigation = document.querySelector(".navigation"); // Tìm thanh điều hướng của trang web.
 
-    if (!navigation) {
+    if (!navigation) { // Nếu không tìm thấy thanh điều hướng.
 
-        console.error("Khong tim thay thanh navigation.");
+        console.error("Khong tim thay thanh navigation."); // In thông báo lỗi vào console.
 
-        return;
+        return; // Dừng hàm vì không có nơi để đặt nút hướng dẫn.
     }
 
-    if (document.getElementById("guideDialog")) {
+    if (document.getElementById("guideDialog")) { // Kiểm tra hộp thoại hướng dẫn đã tồn tại chưa.
 
-        return;
+        return; // Tránh tạo hộp thoại trùng lặp.
     }
 
 
@@ -26,31 +26,31 @@ function initializeGuide() {
     // 2. TAO NUT HUONG DAN
     // ==================================================
 
-    const guideButton = document.createElement("button");
+    const guideButton = document.createElement("button"); // Tạo nút HTML mới.
 
-    guideButton.id = "openGuide";
+    guideButton.id = "openGuide"; // Gán id cho nút hướng dẫn.
 
-    guideButton.type = "button";
+    guideButton.type = "button"; // Chỉ định đây là nút bấm thông thường.
 
-    guideButton.className = "guide-button";
+    guideButton.className = "guide-button"; // Gắn lớp CSS để định dạng nút.
 
-    guideButton.textContent = "📖 Hướng dẫn sử dụng";
+    guideButton.textContent = "📖 Hướng dẫn sử dụng"; // Đặt văn bản hiển thị trên nút.
 
-    navigation.appendChild(guideButton);
+    navigation.appendChild(guideButton); // Đưa nút vào thanh điều hướng.
 
 
     // ==================================================
     // 3. TAO DIALOG
     // ==================================================
 
-    const guideDialog = document.createElement("dialog");
+    const guideDialog = document.createElement("dialog"); // Tạo phần tử dialog để hiển thị hướng dẫn.
 
-    guideDialog.id = "guideDialog";
+    guideDialog.id = "guideDialog"; // Gán id cho hộp thoại.
 
-    guideDialog.className = "guide-dialog";
+    guideDialog.className = "guide-dialog"; // Gắn lớp CSS định dạng cửa sổ.
 
     guideDialog.setAttribute(
-        "aria-labelledby",
+        "aria-labelledby", // Liên kết hộp thoại với tiêu đề để hỗ trợ khả năng truy cập.
         "guideTitle"
     );
 
@@ -497,20 +497,20 @@ function initializeGuide() {
     // 5. THEM DIALOG VAO TRANG WEB
     // ==================================================
 
-    document.body.appendChild(guideDialog);
+    document.body.appendChild(guideDialog); // Đưa hộp thoại đã tạo vào trang web.
 
 
     // ==================================================
     // 6. SU KIEN MO HUONG DAN
     // ==================================================
 
-    guideButton.addEventListener("click", function () {
+    guideButton.addEventListener("click", function () { // Gắn sự kiện nhấp nút hướng dẫn.
 
-        if (!guideDialog.open) {
+        if (!guideDialog.open) { // Chỉ mở khi hộp thoại đang đóng.
 
-            guideDialog.showModal();
+            guideDialog.showModal(); // Hiển thị hộp thoại dạng modal.
 
-            guideDialog.scrollTop = 0;
+            guideDialog.scrollTop = 0; // Cuộn về đầu nội dung hướng dẫn.
         }
     });
 
@@ -521,17 +521,17 @@ function initializeGuide() {
 
     document
         .getElementById("closeGuide")
-        .addEventListener("click", function () {
+        .addEventListener("click", function () { // Gắn sự kiện nhấp nút đóng.
 
-            guideDialog.close();
+            guideDialog.close(); // Đóng hộp thoại.
         });
 
 
     document
         .getElementById("finishGuide")
-        .addEventListener("click", function () {
+        .addEventListener("click", function () { // Gắn sự kiện nhấp nút hoàn tất.
 
-            guideDialog.close();
+            guideDialog.close(); // Đóng hộp thoại sau khi đọc xong.
         });
 
 
@@ -539,15 +539,15 @@ function initializeGuide() {
     // 8. DONG BANG PHIM ESC
     // ==================================================
 
-    guideDialog.addEventListener("keydown", function (event) {
+    guideDialog.addEventListener("keydown", function (event) { // Theo dõi thao tác bàn phím trong cửa sổ.
 
-        if (event.key === "Escape") {
+        if (event.key === "Escape") { // Khi người dùng nhấn Escape.
 
-            event.preventDefault();
+            event.preventDefault(); // Ngăn hành vi mặc định của phím.
 
-            event.stopPropagation();
+            event.stopPropagation(); // Ngăn sự kiện tiếp tục truyền đến công cụ đồ thị.
 
-            guideDialog.close();
+            guideDialog.close(); // Đóng hộp thoại.
         }
     });
 
@@ -556,9 +556,9 @@ function initializeGuide() {
     // 9. KHOI PHUC FOCUS
     // ==================================================
 
-    guideDialog.addEventListener("close", function () {
+    guideDialog.addEventListener("close", function () { // Lắng nghe khi hộp thoại đóng.
 
-        guideButton.focus();
+        guideButton.focus(); // Đưa vùng tập trung bàn phím về nút hướng dẫn.
     });
 
 }
@@ -568,14 +568,14 @@ function initializeGuide() {
 // 10. KHOI TAO KHI TRANG WEB SAN SANG
 // ==================================================
 
-if (document.readyState === "loading") {
+if (document.readyState === "loading") { // Kiểm tra trang HTML đã được tải xong chưa.
 
     document.addEventListener(
-        "DOMContentLoaded",
-        initializeGuide
+        "DOMContentLoaded", // Chờ sự kiện HTML đã được phân tích xong.
+        initializeGuide // Gọi hàm khởi tạo hướng dẫn khi trang sẵn sàng.
     );
 
 } else {
 
-    initializeGuide();
+    initializeGuide(); // Nếu HTML đã sẵn sàng thì khởi tạo ngay.
 }
