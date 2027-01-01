@@ -1,18 +1,18 @@
-#ifndef KRUSKAL_H
-#define KRUSKAL_H
+#ifndef KRUSKAL_H // Kiểm tra để tránh nạp tệp khai báo nhiều lần.
+#define KRUSKAL_H // Đánh dấu tệp khai báo đã được nạp.
 
-#include <vector>
-using namespace std;
+#include <vector> // Nạp thư viện vector để lưu danh sách cạnh.
+using namespace std; // Sử dụng tên thuộc không gian std trực tiếp.
 
 
 // ==================================================
 // 1. CAU TRUC CANH
 // ==================================================
 
-struct Edge {
-    int u;
-    int v;
-    int weight;
+struct Edge { // Cấu trúc lưu thông tin của một tuyến đường.
+    int u; // Chỉ số ga đầu của cạnh.
+    int v; // Chỉ số ga cuối của cạnh.
+    int weight; // Chiều dài tuyến đường (km).
 };
 
 
@@ -20,10 +20,10 @@ struct Edge {
 // 2. KET QUA CAY KHUNG NHO NHAT
 // ==================================================
 
-struct MSTResult {
-    bool isConnected = false;
-    int totalWeight = 0;
-    vector<Edge> selectedEdges;
+struct MSTResult { // Cấu trúc kết quả Kruskal không lưu từng bước.
+    bool isConnected = false; // Mặc định chưa xác nhận đồ thị liên thông.
+    int totalWeight = 0; // Tổng trọng số các cạnh được chọn, ban đầu bằng 0.
+    vector<Edge> selectedEdges; // Danh sách các cạnh được chọn.
 };
 
 
@@ -31,20 +31,20 @@ struct MSTResult {
 // 3. THONG TIN MOT BUOC KRUSKAL
 // ==================================================
 
-struct KruskalStep {
-    int stepNumber = 0;
-    Edge edge;
+struct KruskalStep { // Cấu trúc lưu trạng thái sau một lần xét cạnh.
+    int stepNumber = 0; // Số thứ tự bước mô phỏng.
+    Edge edge; // Cạnh được xét ở bước này.
 
-    int componentU = 0;
-    int componentV = 0;
+    int componentU = 0; // Mã nhóm của đỉnh u trước khi hợp nhất.
+    int componentV = 0; // Mã nhóm của đỉnh v trước khi hợp nhất.
 
-    bool accepted = false;
+    bool accepted = false; // Cạnh có được chấp nhận hay không.
 
-    int totalWeight = 0;
-    int selectedCount = 0;
-    int componentCount = 0;
+    int totalWeight = 0; // Tổng trọng số tích lũy sau bước này.
+    int selectedCount = 0; // Số cạnh đã chọn sau bước này.
+    int componentCount = 0; // Số thành phần liên thông còn lại.
 
-    vector<vector<int>> components;
+    vector<vector<int>> components; // Danh sách các nhóm đỉnh sau bước này.
 };
 
 
@@ -52,13 +52,13 @@ struct KruskalStep {
 // 4. KET QUA KRUSKAL CO MO PHONG
 // ==================================================
 
-struct KruskalTraceResult {
-    bool isConnected = false;
-    int totalWeight = 0;
+struct KruskalTraceResult { // Kết quả Kruskal có thêm dữ liệu mô phỏng.
+    bool isConnected = false; // Cờ xác nhận đồ thị liên thông.
+    int totalWeight = 0; // Tổng trọng số các cạnh được chọn.
 
-    vector<Edge> selectedEdges;
-    vector<Edge> sortedEdges;
-    vector<KruskalStep> steps;
+    vector<Edge> selectedEdges; // Các cạnh được chọn vào cây hoặc rừng khung.
+    vector<Edge> sortedEdges; // Danh sách cạnh sau khi sắp xếp tăng dần.
+    vector<KruskalStep> steps; // Lưu toàn bộ các bước đã thực hiện.
 };
 
 
@@ -66,14 +66,14 @@ struct KruskalTraceResult {
 // 5. KHAI BAO HAM KRUSKAL THONG THUONG
 // ==================================================
 
-MSTResult kruskal(int n, vector<Edge> edges);
+MSTResult kruskal(int n, vector<Edge> edges); // Khai báo hàm tính MST thông thường.
 
 
 // ==================================================
 // 6. KHAI BAO HAM KRUSKAL CO MO PHONG
 // ==================================================
 
-KruskalTraceResult kruskalWithSteps(int n, vector<Edge> edges);
+KruskalTraceResult kruskalWithSteps(int n, vector<Edge> edges); // Khai báo hàm tính MST có ghi lại từng bước.
 
 
-#endif
+#endif // Kết thúc vùng bảo vệ tệp.
