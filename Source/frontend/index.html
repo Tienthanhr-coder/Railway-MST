@@ -12,17 +12,13 @@
 
     <title>Railway-MST | Railway Network Optimization</title>
 
-    <!-- Nạp kiểu trình bày chung. -->
     <link rel="stylesheet" href="style.css">
-    <!-- Nạp kiểu trình bày mô phỏng. -->
     <link rel="stylesheet" href="animation.css">
-    <!-- Nạp kiểu trình bày hộp thoại hướng dẫn. -->
     <link rel="stylesheet" href="guide.css">
 </head>
 
 <body>
 
-    <!-- Đầu trang: tên đề tài và thông tin chung. -->
     <!-- 1. HEADER -->
 
     <header class="header">
@@ -50,7 +46,6 @@
     </header>
 
 
-    <!-- Thanh điều hướng, nơi JavaScript thêm nút hướng dẫn. -->
     <!-- 2. NAVIGATION -->
 
     <nav class="navigation">
@@ -64,7 +59,6 @@
 
     <main class="workspace">
 
-        <!-- Bảng công cụ bên trái quản lý ga, tuyến và dữ liệu. -->
         <!-- 3. SIDEBAR -->
 
         <aside class="sidebar">
@@ -80,47 +74,38 @@
 
             <h2>01 / CÔNG CỤ BẢN ĐỒ</h2>
 
-            <!-- Mở tệp ảnh bản đồ. -->
             <button id="loadMap">
                 🗺️ Tải bản đồ
             </button>
             
-            <!-- Xóa ảnh nền nhưng giữ dữ liệu đồ thị. -->
             <button id="removeMap" class="danger">
                 ✕ Xóa bản đồ
             </button>
 
-            <!-- Chọn công cụ tạo ga. -->
             <button id="addStation">
                 📍 Thêm ga
             </button>
 
-            <!-- Chọn hai ga để tạo tuyến đường. -->
             <button id="addEdge">
                 🔗 Nối hai ga
             </button>
 
-            <!-- Thay đổi tên ga. -->
             <button id="renameStation">
                 ✏️ Đổi tên ga
             </button>
 
-            <!-- Kéo ga tới vị trí mới. -->
             <button id="moveStation">
                 ✥ Di chuyển ga
             </button>
 
-            <!-- Chỉnh sửa chiều dài tuyến. -->
             <button id="editEdge">
                 ✏️ Sửa trọng số
             </button>
 
-            <!-- Xóa ga và các tuyến nối ga. -->
             <button id="deleteStation" class="danger">
                 ✕ Xóa ga
             </button>
 
-            <!-- Xóa tuyến được chọn. -->
             <button id="deleteEdge" class="danger">
                 ✕ Xóa tuyến đường
             </button>
@@ -128,12 +113,10 @@
 
             <h2>02 / THUẬT TOÁN</h2>
 
-            <!-- Gửi đồ thị cho backend tính MST. -->
             <button id="runMST" class="primary">
                 Tìm cây khung nhỏ nhất
             </button>
 
-            <!-- Cuộn tới khu vực mô phỏng Kruskal. -->
             <button id="openSimulation" class="secondary">
                 ▶ Mô phỏng Kruskal
             </button>
@@ -141,17 +124,14 @@
 
             <h2>03 / QUẢN LÝ DỮ LIỆU</h2>
 
-            <!-- Nạp đồ thị từ JSON. -->
             <button id="importData">
                 📂 Import JSON
             </button>
 
-            <!-- Lưu đồ thị thành JSON. -->
             <button id="exportData">
                 💾 Export JSON
             </button>
 
-            <!-- Xóa toàn bộ đồ thị. -->
             <button id="clearMap" class="danger">
                 ✕ Xóa dữ liệu
             </button>
@@ -172,7 +152,6 @@
         </aside>
 
 
-        <!-- Nội dung chính của ứng dụng. -->
         <!-- 4. MAIN CONTENT -->
 
         <section class="content">
@@ -197,7 +176,6 @@
             </div>
 
 
-            <!-- Các thẻ hiển thị thống kê đồ thị ban đầu và MST. -->
             <!-- 5. STATISTICS -->
 
             <div class="statistics">
@@ -257,7 +235,6 @@
             </div>
 
 
-            <!-- Vùng bản đồ, Canvas vẽ các ga, tuyến và chú giải. -->
             <!-- 6. MAP -->
 
             <section id="mapSection" class="map-panel">
@@ -322,7 +299,6 @@
             </section>
 
 
-            <!-- Khu vực mô phỏng Kruskal và dữ liệu từng bước. -->
             <!-- 7. SIMULATION -->
 
             <section id="simulationPanel"
@@ -355,32 +331,26 @@
 
                 <div class="simulation-controls">
 
-                    <!-- Gửi yêu cầu tính các bước mô phỏng. -->
                     <button id="startSimulation" class="primary">
                         ▶ Bắt đầu
                     </button>
 
-                    <!-- Quay lại bước trước. -->
                     <button id="previousStep" disabled>
                         ◀ Bước trước
                     </button>
 
-                    <!-- Tiến tới bước tiếp theo. -->
                     <button id="nextStep" disabled>
                         Bước tiếp ▶
                     </button>
 
-                    <!-- Chạy tự động. -->
                     <button id="autoPlay" disabled>
                         ▶ Chạy tự động
                     </button>
 
-                    <!-- Tạm dừng. -->
                     <button id="pauseSimulation" disabled>
                         ⏸ Tạm dừng
                     </button>
 
-                    <!-- Đặt mô phỏng về bước 0. -->
                     <button id="resetSimulation" disabled>
                         ↻ Làm lại
                     </button>
@@ -388,7 +358,6 @@
                 </div>
 
 
-                <!-- Thanh trượt điều chỉnh thời gian giữa hai bước mô phỏng. -->
                 <!-- SPEED -->
 
                 <div class="speed-control">
@@ -420,7 +389,6 @@
                 </div>
 
 
-                <!-- Thanh tiến trình và số bước đã thực hiện. -->
                 <!-- PROGRESS -->
 
                 <div class="simulation-progress">
@@ -444,7 +412,6 @@
                 </div>
 
 
-                <!-- Các thông số thay đổi theo mỗi bước xét cạnh. -->
                 <!-- SIMULATION STATISTICS -->
 
                 <div class="simulation-stats">
@@ -492,7 +459,6 @@
                 </div>
 
 
-                <!-- Giải thích lý do chọn hoặc bỏ cạnh. -->
                 <!-- EXPLANATION -->
 
                 <div id="stepExplanation"
@@ -524,7 +490,6 @@
                 </div>
 
 
-                	<!-- Hiển thị các nhóm đỉnh liên thông. -->
                 	<!-- CONNECTED COMPONENTS -->
 
                 <div class="component-panel">
@@ -547,7 +512,6 @@
                 </div>
 
 
-                <!-- Bảng sắp xếp cạnh theo trọng số và trạng thái xử lý. -->
                 <!-- EDGE TABLE -->
 
                 <div class="edge-table-panel">
@@ -601,7 +565,6 @@
     </main>
 
 
-    <!-- Chân trang của ứng dụng. -->
     <!-- 9. FOOTER -->
 
     <footer>
@@ -629,7 +592,6 @@
     </footer>
 
 
-    <!-- Nạp JavaScript theo thứ tự: đồ thị chính, mô phỏng, hướng dẫn. -->
     <!-- 10. JAVASCRIPT -->
 
     <script src="script.js"></script>
