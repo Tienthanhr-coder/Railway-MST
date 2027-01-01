@@ -9,12 +9,12 @@ using namespace std; // Sử dụng trực tiếp tên trong không gian std.
 
 
 // ==================================================
-// 1. KIEM TRA DU LIEU DO THI
+// 1. KIỂM TRA DỮ LIỆU ĐỒ THỊ
 // ==================================================
 
 void validateGraph(int n, const vector<Edge>& edges) { // Hàm kiểm tra dữ liệu đầu vào; truyền danh sách cạnh bằng tham chiếu chỉ đọc.
 
-    // Kiem tra so luong dinh
+    // Kiểm tra số lượng đỉnh
 
     if (n <= 0) { // Số đỉnh phải lớn hơn 0.
         throw invalid_argument("So dinh khong hop le."); // Ném ngoại lệ nếu số đỉnh không hợp lệ.
@@ -24,7 +24,7 @@ void validateGraph(int n, const vector<Edge>& edges) { // Hàm kiểm tra dữ l
     vector<long long> edgeKeys; // Lưu mã định danh của các cạnh vô hướng.
     int edgeCount = (int)edges.size(); // Lấy số cạnh từ kích thước vector.
 
-    // Kiem tra tung canh cua do thi
+    // Kiểm tra từng cạnh của đồ thị
 
     for (int i = 0; i < edgeCount; i++) { // Duyệt từng cạnh trong danh sách.
 
@@ -32,7 +32,7 @@ void validateGraph(int n, const vector<Edge>& edges) { // Hàm kiểm tra dữ l
         int v = edges[i].v; // Lấy chỉ số đỉnh cuối.
         int weight = edges[i].weight; // Lấy chiều dài tuyến đường.
 
-        // Kiem tra chi so dinh va trong so
+        // Kiểm tra chỉ số đỉnh và trọng số
 
         if (u < 0 || u >= n || v < 0 || v >= n || u == v || weight <= 0) { // Kiểm tra chỉ số đỉnh, cạnh tự nối và trọng số không dương.
             throw invalid_argument("Canh khong hop le."); // Báo lỗi nếu có ít nhất một điều kiện không hợp lệ.
@@ -45,14 +45,14 @@ void validateGraph(int n, const vector<Edge>& edges) { // Hàm kiểm tra dữ l
 
         total = total + weight; // Cộng trọng số cạnh hiện tại vào tổng.
 
-        // Kiem tra tong trong so co vuot gioi han int
+        // Kiểm tra tổng trọng số có vượt giới hạn int
 
         if (total > INT_MAX) { // Kiểm tra tổng có vượt giới hạn kiểu int.
             throw overflow_error("Tong trong so vuot gioi han int."); // Báo lỗi tràn số trước khi thuật toán xử lý.
         }
     }
 
-    // Sap xep ma canh de phat hien canh trung lap.
+    // Sắp xếp mã cạnh để phát hiện cạnh trùng lặp.
     sort(edgeKeys.begin(), edgeKeys.end()); // Sắp xếp mã cạnh để các mã trùng nằm cạnh nhau.
     for (int i = 1; i < edgeCount; i++) { // Duyệt từ mã thứ hai đến hết danh sách.
         if (edgeKeys[i] == edgeKeys[i - 1]) { // So sánh mã hiện tại với mã ngay trước.
@@ -63,54 +63,54 @@ void validateGraph(int n, const vector<Edge>& edges) { // Hàm kiểm tra dữ l
 
 
 // ==================================================
-// 2. HAM SO SANH HAI CANH
+// 2. HÀM SO SÁNH HAI CẠNH
 // ==================================================
 
 bool compareEdges(Edge a, Edge b) { // Hàm so sánh dùng để xác định thứ tự của hai cạnh.
 
-    // So sanh trong so
+    // So sánh trọng số
 
     if (a.weight != b.weight) { // Khi hai trọng số khác nhau.
         return a.weight < b.weight; // Cạnh có trọng số nhỏ hơn được đứng trước.
     }
 
-    // Neu trong so bang nhau, so sanh dinh u
+    // Nếu trọng số bằng nhau, so sánh đỉnh u
 
     if (a.u != b.u) { // Nếu trọng số bằng nhau nhưng đỉnh u khác nhau.
         return a.u < b.u; // Ưu tiên cạnh có chỉ số u nhỏ hơn.
     }
 
-    // Neu dinh u bang nhau, so sanh dinh v
+    // Nếu đỉnh u bằng nhau, so sánh đỉnh v
 
     return a.v < b.v; // Nếu u cũng bằng nhau, ưu tiên chỉ số v nhỏ hơn để thứ tự dễ đối chiếu.
 }
 
 
 // ==================================================
-// 3. THUC HIEN THUAT TOAN KRUSKAL
+// 3. THỰC HIỆN THUẬT TOÁN KRUSKAL
 // ==================================================
 
 KruskalTraceResult runKruskal(int n, vector<Edge> edges, bool recordSteps) { // Hàm Kruskal dùng chung cho chế độ tính MST và mô phỏng.
 
-    // Buoc 1: Kiem tra du lieu do thi
+    // Bước 1: Kiểm tra dữ liệu đồ thị
 
     validateGraph(n, edges); // Kiểm tra tính hợp lệ trước khi sắp xếp và chọn cạnh.
 
     KruskalTraceResult result; // Tạo kết quả với tổng bằng 0 và danh sách cạnh rỗng.
 
 
-    // Buoc 2: Sap xep cac canh theo trong so tang dan
+    // Bước 2: Sắp xếp các cạnh theo trọng số tăng dần
 
     sort(edges.begin(), edges.end(), compareEdges); // Sắp xếp cạnh tăng dần theo hàm compareEdges.
 
-    // Luu danh sach canh da sap xep neu mo phong
+    // Lưu danh sách cạnh đã sắp xếp nếu mô phỏng
 
     if (recordSteps == true) { // Chỉ lưu danh sách đã sắp xếp khi cần mô phỏng.
         result.sortedEdges = edges; // Sao chép danh sách cạnh đã sắp xếp vào kết quả.
     }
 
 
-    // Buoc 3: Khoi tao cac thanh phan lien thong
+    // Bước 3: Khởi tạo các thành phần liên thông
 
     Components components(n); // Khởi tạo mỗi đỉnh thành một nhóm liên thông riêng.
 
@@ -118,47 +118,47 @@ KruskalTraceResult runKruskal(int n, vector<Edge> edges, bool recordSteps) { // 
     int edgeCount = (int)edges.size(); // Lấy số cạnh cần duyệt.
 
 
-    // Buoc 4: Lan luot xet cac canh
+    // Bước 4: Lần lượt xét các cạnh
 
     for (int i = 0; i < edgeCount; i++) { // Duyệt các cạnh theo thứ tự trọng số tăng dần.
 
-        // Dung khi da chon du n - 1 canh
+        // Dừng khi đã chọn đủ n - 1 cạnh
 
         if ((int)result.selectedEdges.size() == n - 1) { // Cây khung của n đỉnh cần đúng n - 1 cạnh.
             break; // Dừng xét các cạnh còn lại vì đã có đủ cạnh.
         }
 
-        // Lay canh dang xet
+        // Lấy cạnh đang xét
 
         Edge edge = edges[i]; // Lấy cạnh thứ i trong danh sách.
 
         int u = edge.u; // Xác định đỉnh đầu của cạnh.
         int v = edge.v; // Xác định đỉnh cuối của cạnh.
 
-        // Lay nhan thanh phan lien thong cua hai dinh
+        // Lấy nhãn thành phần liên thông của hai đỉnh
 
         int componentU = components.find(u); // Lấy nhãn nhóm của u trước khi hợp nhất.
         int componentV = components.find(v); // Lấy nhãn nhóm của v trước khi hợp nhất.
 
-        // Kiem tra chu trinh va hop nhat thanh phan
+        // Kiểm tra chu trình và hợp nhất thành phần
 
         bool accepted = components.unite(u, v); // Hàm unite trả về true nếu hai nhóm khác nhau và đã được hợp nhất.
 
-        // Neu canh khong tao thanh chu trinh
+        // Nếu cạnh không tạo thành chu trình
 
         if (accepted == true) { // Chỉ xử lý cạnh khi không tạo chu trình.
 
-            // Them canh vao cay khung
+            // Thêm cạnh vào cây khung
 
             result.selectedEdges.push_back(edge); // Thêm cạnh được chấp nhận vào danh sách kết quả.
 
-            // Cong trong so cua canh
+            // Cộng trọng số của cạnh
 
             result.totalWeight = result.totalWeight + edge.weight; // Cộng chiều dài cạnh vào tổng trọng số tích lũy.
         }
 
 
-        // Buoc 5: Ghi nhan trang thai cua tung buoc
+        // Bước 5: Ghi nhận trạng thái của từng bước
 
         if (recordSteps == true) { // Chỉ ghi dữ liệu chi tiết khi đang chạy chế độ mô phỏng.
 
@@ -183,14 +183,14 @@ KruskalTraceResult runKruskal(int n, vector<Edge> edges, bool recordSteps) { // 
 
             step.components = components.getComponents(); // Lưu danh sách các nhóm đỉnh hiện tại.
 
-            // Them buoc hien tai vao danh sach
+            // Thêm bước hiện tại vào danh sách
 
             result.steps.push_back(step); // Đưa dữ liệu bước vào danh sách mô phỏng.
         }
     }
 
 
-    // Buoc 6: Kiem tra tinh lien thong cua do thi
+    // Bước 6: Kiểm tra tính liên thông của đồ thị
 
     if (components.getComponentCount() == 1) { // Nếu tất cả các đỉnh đã thuộc một nhóm.
         result.isConnected = true; // Đồ thị liên thông và tồn tại cây khung.
@@ -200,19 +200,19 @@ KruskalTraceResult runKruskal(int n, vector<Edge> edges, bool recordSteps) { // 
     }
 
 
-    // Buoc 7: Tra ve ket qua
+    // Bước 7: Trả về kết quả
 
     return result; // Trả về kết quả thuật toán và dữ liệu bước nếu có.
 }
 
 
 // ==================================================
-// 4. KRUSKAL THONG THUONG
+// 4. KRUSKAL THÔNG THƯỜNG
 // ==================================================
 
 MSTResult kruskal(int n, vector<Edge> edges) { // Hàm gọi Kruskal để tính kết quả cuối cùng.
 
-    // Thuc hien Kruskal, khong ghi lai tung buoc
+    // Thực hiện Kruskal, không ghi lại từng bước
 
     KruskalTraceResult coreResult = runKruskal(n, edges, false); // Chạy hàm dùng chung với recordSteps bằng false.
 
@@ -227,12 +227,12 @@ MSTResult kruskal(int n, vector<Edge> edges) { // Hàm gọi Kruskal để tính
 
 
 // ==================================================
-// 5. KRUSKAL CO GHI LAI TUNG BUOC
+// 5. KRUSKAL CÓ GHI LẠI TỪNG BƯỚC
 // ==================================================
 
 KruskalTraceResult kruskalWithSteps(int n, vector<Edge> edges) { // Hàm chạy thuật toán với chức năng ghi từng bước.
 
-    // Thuc hien Kruskal va ghi lai tung buoc
+    // Thực hiện Kruskal và ghi lại từng bước
 
     return runKruskal(n, edges, true); // Chạy hàm dùng chung với recordSteps bằng true.
 }
