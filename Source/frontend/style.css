@@ -4,27 +4,27 @@
 ======================================== */
 
 :root {
-    --navy: #102747;
-    --navy-light: #1e3a5f;
+    --navy: #102747; /* Biến CSS dùng chung: navy. */
+    --navy-light: #1e3a5f; /* Biến CSS dùng chung: navy-light. */
 
-    --blue: #2563eb;
-    --blue-dark: #1d4ed8;
-    --blue-light: #eff6ff;
+    --blue: #2563eb; /* Biến CSS dùng chung: blue. */
+    --blue-dark: #1d4ed8; /* Biến CSS dùng chung: blue-dark. */
+    --blue-light: #eff6ff; /* Biến CSS dùng chung: blue-light. */
 
-    --green: #16a34a;
-    --green-dark: #15803d;
-    --green-light: #dcfce7;
+    --green: #16a34a; /* Biến CSS dùng chung: green. */
+    --green-dark: #15803d; /* Biến CSS dùng chung: green-dark. */
+    --green-light: #dcfce7; /* Biến CSS dùng chung: green-light. */
 
-    --red: #dc2626;
+    --red: #dc2626; /* Biến CSS dùng chung: red. */
 
-    --background: #f1f5f9;
-    --surface: #ffffff;
+    --background: #f1f5f9; /* Biến CSS dùng chung: background. */
+    --surface: #ffffff; /* Biến CSS dùng chung: surface. */
 
-    --text: #1e293b;
-    --muted: #64748b;
-    --border: #e2e8f0;
+    --text: #1e293b; /* Biến CSS dùng chung: text. */
+    --muted: #64748b; /* Biến CSS dùng chung: muted. */
+    --border: #e2e8f0; /* Biến CSS dùng chung: border. */
 
-    --radius: 14px;
+    --radius: 14px; /* Biến CSS dùng chung: radius. */
 
     --shadow:
         0 3px 12px rgba(15, 23, 42, 0.05);
@@ -36,7 +36,7 @@
 ======================================== */
 
 * {
-    box-sizing: border-box;
+    box-sizing: border-box; /* Cách tính kích thước hộp. */
 }
 
 html {
@@ -44,20 +44,20 @@ html {
 }
 
 body {
-    margin: 0;
+    margin: 0; /* Khoảng cách bên ngoài. */
 
     font-family:
         "Segoe UI",
         Arial,
         sans-serif;
 
-    background: var(--background);
+    background: var(--background); /* Màu hoặc lớp nền. */
 
-    color: var(--text);
+    color: var(--text); /* Màu chữ. */
 
-    font-size: 14px;
+    font-size: 14px; /* Cỡ chữ. */
 
-    line-height: 1.5;
+    line-height: 1.5; /* Chiều cao dòng chữ. */
 }
 
 button,
@@ -74,13 +74,13 @@ input {
 button:focus-visible,
 a:focus-visible,
 input:focus-visible {
-    outline: 3px solid #93c5fd;
+    outline: 3px solid #93c5fd; /* Viền bao ngoài. */
     outline-offset: 3px;
 }
 
 ::selection {
-    background: #bfdbfe;
-    color: var(--navy);
+    background: #bfdbfe; /* Màu hoặc lớp nền. */
+    color: var(--navy); /* Màu chữ. */
 }
 
 
@@ -96,92 +96,92 @@ input:focus-visible {
         #1e3a5f
     );
 
-    color: white;
+    color: white; /* Màu chữ. */
 
-    padding: 24px 32px;
+    padding: 24px 32px; /* Khoảng cách bên trong. */
 
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    justify-content: space-between;
+    justify-content: space-between; /* Căn phần tử theo trục chính. */
 
-    align-items: center;
+    align-items: center; /* Căn phần tử theo trục phụ. */
 
-    gap: 20px;
+    gap: 20px; /* Khoảng cách giữa các phần tử. */
 }
 
 .brand {
-    display: flex;
-    align-items: center;
-    gap: 16px;
+    display: flex; /* Chế độ bố trí phần tử. */
+    align-items: center; /* Căn phần tử theo trục phụ. */
+    gap: 16px; /* Khoảng cách giữa các phần tử. */
 }
 
 .brand-icon {
-    width: 60px;
-    height: 60px;
+    width: 60px; /* Chiều rộng. */
+    height: 60px; /* Chiều cao. */
 
-    display: flex;
-    justify-content: center;
-    align-items: center;
+    display: flex; /* Chế độ bố trí phần tử. */
+    justify-content: center; /* Căn phần tử theo trục chính. */
+    align-items: center; /* Căn phần tử theo trục phụ. */
 
-    background: #ffffff12;
+    background: #ffffff12; /* Màu hoặc lớp nền. */
 
-    border: 1px solid #ffffff26;
+    border: 1px solid #ffffff26; /* Đường viền. */
 
-    border-radius: 16px;
+    border-radius: 16px; /* Bo tròn các góc. */
 
-    font-size: 34px;
+    font-size: 34px; /* Cỡ chữ. */
 
-    flex-shrink: 0;
+    flex-shrink: 0; /* Quy định mức co lại trong flex. */
 }
 
 .header h1 {
-    margin: 0;
+    margin: 0; /* Khoảng cách bên ngoài. */
 
-    font-size: 30px;
+    font-size: 30px; /* Cỡ chữ. */
 
-    letter-spacing: 0.5px;
+    letter-spacing: 0.5px; /* Khoảng cách giữa các ký tự. */
 
-    line-height: 1.2;
+    line-height: 1.2; /* Chiều cao dòng chữ. */
 }
 
 .header h1 span {
-    color: #60a5fa;
+    color: #60a5fa; /* Màu chữ. */
 }
 
 .header p {
-    margin: 7px 0 0;
+    margin: 7px 0 0; /* Khoảng cách bên ngoài. */
 
-    color: #cbd5e1;
+    color: #cbd5e1; /* Màu chữ. */
 
-    font-size: 13px;
+    font-size: 13px; /* Cỡ chữ. */
 }
 
 .header-info {
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    align-items: center;
+    align-items: center; /* Căn phần tử theo trục phụ. */
 
-    gap: 12px;
+    gap: 12px; /* Khoảng cách giữa các phần tử. */
 }
 
 .algorithm-tag {
-    font-size: 13px;
+    font-size: 13px; /* Cỡ chữ. */
 
-    color: #cbd5e1;
+    color: #cbd5e1; /* Màu chữ. */
 }
 
 .version-tag {
-    background: #ffffff15;
+    background: #ffffff15; /* Màu hoặc lớp nền. */
 
-    border: 1px solid #ffffff25;
+    border: 1px solid #ffffff25; /* Đường viền. */
 
-    border-radius: 7px;
+    border-radius: 7px; /* Bo tròn các góc. */
 
-    padding: 5px 10px;
+    padding: 5px 10px; /* Khoảng cách bên trong. */
 
-    font-size: 12px;
+    font-size: 12px; /* Cỡ chữ. */
 
-    font-weight: 600;
+    font-weight: 600; /* Độ đậm của chữ. */
 }
 
 
@@ -190,31 +190,31 @@ input:focus-visible {
 ======================================== */
 
 .navigation {
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* Quy định việc xuống hàng của các phần tử flex. */
 
-    gap: 8px;
+    gap: 8px; /* Khoảng cách giữa các phần tử. */
 
-    padding: 10px 32px;
+    padding: 10px 32px; /* Khoảng cách bên trong. */
 
-    background: white;
+    background: white; /* Màu hoặc lớp nền. */
 
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); /* Đường viền dưới. */
 }
 
 .navigation a {
-    text-decoration: none;
+    text-decoration: none; /* Kiểu trang trí chữ. */
 
-    color: var(--muted);
+    color: var(--muted); /* Màu chữ. */
 
-    padding: 9px 15px;
+    padding: 9px 15px; /* Khoảng cách bên trong. */
 
-    border-radius: 7px;
+    border-radius: 7px; /* Bo tròn các góc. */
 
-    font-size: 13px;
+    font-size: 13px; /* Cỡ chữ. */
 
-    font-weight: 600;
+    font-weight: 600; /* Độ đậm của chữ. */
 
     transition:
         background 0.2s,
@@ -222,9 +222,9 @@ input:focus-visible {
 }
 
 .navigation a:hover {
-    background: var(--blue-light);
+    background: var(--blue-light); /* Màu hoặc lớp nền. */
 
-    color: var(--blue-dark);
+    color: var(--blue-dark); /* Màu chữ. */
 }
 
 
@@ -233,29 +233,29 @@ input:focus-visible {
 ======================================== */
 
 .workspace {
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    align-items: flex-start;
+    align-items: flex-start; /* Căn phần tử theo trục phụ. */
 
-    gap: 24px;
+    gap: 24px; /* Khoảng cách giữa các phần tử. */
 
-    padding: 24px;
+    padding: 24px; /* Khoảng cách bên trong. */
 
-    max-width: 1800px;
+    max-width: 1800px; /* Chiều rộng tối đa. */
 
-    margin: auto;
+    margin: auto; /* Khoảng cách bên ngoài. */
 }
 
 .sidebar,
 .map-panel,
 .stat-card {
-    background: var(--surface);
+    background: var(--surface); /* Màu hoặc lớp nền. */
 
-    border: 1px solid var(--border);
+    border: 1px solid var(--border); /* Đường viền. */
 
-    border-radius: var(--radius);
+    border-radius: var(--radius); /* Bo tròn các góc. */
 
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow); /* Đổ bóng cho phần tử. */
 }
 
 
@@ -264,55 +264,55 @@ input:focus-visible {
 ======================================== */
 
 .sidebar {
-    width: 265px;
+    width: 265px; /* Chiều rộng. */
 
-    flex-shrink: 0;
+    flex-shrink: 0; /* Quy định mức co lại trong flex. */
 
-    padding: 18px;
+    padding: 18px; /* Khoảng cách bên trong. */
 
-    position: sticky;
+    position: sticky; /* Cách định vị phần tử. */
 
-    top: 16px;
+    top: 16px; /* Khoảng cách tới mép trên. */
 
-    max-height: calc(100vh - 32px);
+    max-height: calc(100vh - 32px); /* Chiều cao tối đa. */
 
-    overflow-y: auto;
+    overflow-y: auto; /* Cách xử lý nội dung tràn dọc. */
 
     scrollbar-width: thin;
 }
 
 .sidebar-heading {
-    padding-bottom: 16px;
+    padding-bottom: 16px; /* Khoảng đệm phía dưới. */
 
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); /* Đường viền dưới. */
 }
 
 .sidebar-heading h3 {
-    margin: 0;
+    margin: 0; /* Khoảng cách bên ngoài. */
 
-    color: var(--navy);
+    color: var(--navy); /* Màu chữ. */
 
-    font-size: 17px;
+    font-size: 17px; /* Cỡ chữ. */
 }
 
 .sidebar-heading p {
-    margin: 5px 0 0;
+    margin: 5px 0 0; /* Khoảng cách bên ngoài. */
 
-    font-size: 12px;
+    font-size: 12px; /* Cỡ chữ. */
 
-    color: var(--muted);
+    color: var(--muted); /* Màu chữ. */
 }
 
 .sidebar h2 {
-    font-size: 11px;
+    font-size: 11px; /* Cỡ chữ. */
 
-    letter-spacing: 1px;
+    letter-spacing: 1px; /* Khoảng cách giữa các ký tự. */
 
-    color: var(--muted);
+    color: var(--muted); /* Màu chữ. */
 
-    margin: 23px 0 12px;
+    margin: 23px 0 12px; /* Khoảng cách bên ngoài. */
 
-    font-weight: 700;
+    font-weight: 700; /* Độ đậm của chữ. */
 }
 
 
@@ -321,29 +321,29 @@ input:focus-visible {
 ======================================== */
 
 button {
-    display: block;
+    display: block; /* Chế độ bố trí phần tử. */
 
-    width: 100%;
+    width: 100%; /* Chiều rộng. */
 
-    min-height: 39px;
+    min-height: 39px; /* Chiều cao tối thiểu. */
 
-    padding: 10px 12px;
+    padding: 10px 12px; /* Khoảng cách bên trong. */
 
-    margin-bottom: 7px;
+    margin-bottom: 7px; /* Khoảng cách phía dưới. */
 
-    border: 1px solid #dbe3ed;
+    border: 1px solid #dbe3ed; /* Đường viền. */
 
-    border-radius: 8px;
+    border-radius: 8px; /* Bo tròn các góc. */
 
-    background: white;
+    background: white; /* Màu hoặc lớp nền. */
 
-    color: var(--text);
+    color: var(--text); /* Màu chữ. */
 
-    cursor: pointer;
+    cursor: pointer; /* Hình dạng con trỏ. */
 
-    font-size: 13px;
+    font-size: 13px; /* Cỡ chữ. */
 
-    font-weight: 500;
+    font-weight: 500; /* Độ đậm của chữ. */
 
     transition:
         background 0.18s,
@@ -353,81 +353,81 @@ button {
 }
 
 .sidebar button {
-    text-align: left;
+    text-align: left; /* Căn vị trí nội dung chữ. */
 }
 
 button:not(:disabled):hover {
-    background: var(--blue-light);
+    background: var(--blue-light); /* Màu hoặc lớp nền. */
 
     border-color: #93c5fd;
 
-    color: var(--blue-dark);
+    color: var(--blue-dark); /* Màu chữ. */
 }
 
 button.active {
-    background: #dbeafe;
+    background: #dbeafe; /* Màu hoặc lớp nền. */
 
     border-color: var(--blue);
 
-    color: var(--blue-dark);
+    color: var(--blue-dark); /* Màu chữ. */
 
-    font-weight: 700;
+    font-weight: 700; /* Độ đậm của chữ. */
 
     box-shadow:
         inset 3px 0 0 var(--blue);
 }
 
 button.primary {
-    background: var(--blue);
+    background: var(--blue); /* Màu hoặc lớp nền. */
 
     border-color: var(--blue);
 
-    color: white;
+    color: white; /* Màu chữ. */
 
-    font-weight: 600;
+    font-weight: 600; /* Độ đậm của chữ. */
 
-    text-align: center;
+    text-align: center; /* Căn vị trí nội dung chữ. */
 }
 
 button.primary:not(:disabled):hover {
-    background: var(--blue-dark);
+    background: var(--blue-dark); /* Màu hoặc lớp nền. */
 
-    color: white;
+    color: white; /* Màu chữ. */
 
     box-shadow:
         0 3px 10px #2563eb30;
 }
 
 button.secondary {
-    background: var(--blue-light);
+    background: var(--blue-light); /* Màu hoặc lớp nền. */
 
-    color: var(--blue-dark);
+    color: var(--blue-dark); /* Màu chữ. */
 
     border-color: #bfdbfe;
 
-    text-align: center;
+    text-align: center; /* Căn vị trí nội dung chữ. */
 
-    font-weight: 600;
+    font-weight: 600; /* Độ đậm của chữ. */
 }
 
 button.danger {
-    color: var(--red);
+    color: var(--red); /* Màu chữ. */
 
     border-color: #fecaca;
 }
 
 button.danger:not(:disabled):hover {
-    background: #fef2f2;
+    background: #fef2f2; /* Màu hoặc lớp nền. */
 
     border-color: #f87171;
 
-    color: #b91c1c;
+    color: #b91c1c; /* Màu chữ. */
 }
 
 button:disabled {
-    opacity: 0.55;
+    opacity: 0.55; /* Độ trong suốt. */
 
-    cursor: not-allowed;
+    cursor: not-allowed; /* Hình dạng con trỏ. */
 }
 
 
@@ -436,57 +436,57 @@ button:disabled {
 ======================================== */
 
 .help-panel {
-    margin-top: 20px;
+    margin-top: 20px; /* Khoảng cách phía trên. */
 
-    background: var(--blue-light);
+    background: var(--blue-light); /* Màu hoặc lớp nền. */
 
-    border: 1px solid #dbeafe;
+    border: 1px solid #dbeafe; /* Đường viền. */
 
-    border-radius: 9px;
+    border-radius: 9px; /* Bo tròn các góc. */
 
-    padding: 13px;
+    padding: 13px; /* Khoảng cách bên trong. */
 
-    font-size: 12px;
+    font-size: 12px; /* Cỡ chữ. */
 
-    line-height: 1.6;
+    line-height: 1.6; /* Chiều cao dòng chữ. */
 }
 
 .help-panel strong {
-    color: var(--blue-dark);
+    color: var(--blue-dark); /* Màu chữ. */
 }
 
 .help-panel p {
-    margin: 8px 0 0;
+    margin: 8px 0 0; /* Khoảng cách bên ngoài. */
 
     overflow-wrap: anywhere;
 }
 
 .keyboard-hint {
-    margin-top: 14px;
+    margin-top: 14px; /* Khoảng cách phía trên. */
 
-    color: var(--muted);
+    color: var(--muted); /* Màu chữ. */
 
-    font-size: 11px;
+    font-size: 11px; /* Cỡ chữ. */
 
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    align-items: center;
+    align-items: center; /* Căn phần tử theo trục phụ. */
 
-    gap: 7px;
+    gap: 7px; /* Khoảng cách giữa các phần tử. */
 }
 
 kbd {
-    font-family: inherit;
+    font-family: inherit; /* Kiểu chữ. */
 
-    background: #f8fafc;
+    background: #f8fafc; /* Màu hoặc lớp nền. */
 
-    border: 1px solid #cbd5e1;
+    border: 1px solid #cbd5e1; /* Đường viền. */
 
     border-bottom-width: 2px;
 
-    border-radius: 4px;
+    border-radius: 4px; /* Bo tròn các góc. */
 
-    padding: 2px 6px;
+    padding: 2px 6px; /* Khoảng cách bên trong. */
 }
 
 
@@ -495,51 +495,51 @@ kbd {
 ======================================== */
 
 .content {
-    flex: 1;
+    flex: 1; /* Quy định khả năng co giãn của phần tử flex. */
 
-    min-width: 0;
+    min-width: 0; /* Chiều rộng tối thiểu. */
 }
 
 .page-heading {
-    margin-bottom: 22px;
+    margin-bottom: 22px; /* Khoảng cách phía dưới. */
 }
 
 .page-heading h2 {
-    margin: 5px 0;
+    margin: 5px 0; /* Khoảng cách bên ngoài. */
 
-    font-size: 26px;
+    font-size: 26px; /* Cỡ chữ. */
 
-    color: var(--navy);
+    color: var(--navy); /* Màu chữ. */
 
-    letter-spacing: -0.5px;
+    letter-spacing: -0.5px; /* Khoảng cách giữa các ký tự. */
 }
 
 .page-heading p {
-    margin: 7px 0 0;
+    margin: 7px 0 0; /* Khoảng cách bên ngoài. */
 
-    color: var(--muted);
+    color: var(--muted); /* Màu chữ. */
 
-    font-size: 13px;
+    font-size: 13px; /* Cỡ chữ. */
 }
 
 .eyebrow {
-    display: block;
+    display: block; /* Chế độ bố trí phần tử. */
 
-    color: var(--blue);
+    color: var(--blue); /* Màu chữ. */
 
-    font-size: 10px;
+    font-size: 10px; /* Cỡ chữ. */
 
-    font-weight: 700;
+    font-weight: 700; /* Độ đậm của chữ. */
 
-    letter-spacing: 1.4px;
+    letter-spacing: 1.4px; /* Khoảng cách giữa các ký tự. */
 
-    margin-bottom: 8px;
+    margin-bottom: 8px; /* Khoảng cách phía dưới. */
 }
 
 .section-title {
-    font-size: 19px;
+    font-size: 19px; /* Cỡ chữ. */
 
-    margin: 25px 0 15px;
+    margin: 25px 0 15px; /* Khoảng cách bên ngoài. */
 }
 
 
@@ -548,19 +548,19 @@ kbd {
 ======================================== */
 
 .statistics {
-    display: grid;
+    display: grid; /* Chế độ bố trí phần tử. */
 
-    grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* Số cột và kích thước cột của lưới. */
 
-    gap: 14px;
+    gap: 14px; /* Khoảng cách giữa các phần tử. */
 
-    margin-bottom: 24px;
+    margin-bottom: 24px; /* Khoảng cách phía dưới. */
 }
 
 .stat-card {
-    padding: 18px;
+    padding: 18px; /* Khoảng cách bên trong. */
 
-    min-width: 0;
+    min-width: 0; /* Chiều rộng tối thiểu. */
 
     transition:
         box-shadow 0.2s,
@@ -575,43 +575,43 @@ kbd {
 }
 
 .stat-icon {
-    display: inline-flex;
+    display: inline-flex; /* Chế độ bố trí phần tử. */
 
-    justify-content: center;
+    justify-content: center; /* Căn phần tử theo trục chính. */
 
-    align-items: center;
+    align-items: center; /* Căn phần tử theo trục phụ. */
 
-    width: 38px;
+    width: 38px; /* Chiều rộng. */
 
-    height: 38px;
+    height: 38px; /* Chiều cao. */
 
-    background: var(--blue-light);
+    background: var(--blue-light); /* Màu hoặc lớp nền. */
 
-    border-radius: 10px;
+    border-radius: 10px; /* Bo tròn các góc. */
 
-    font-size: 20px;
+    font-size: 20px; /* Cỡ chữ. */
 }
 
 .stat-icon.green-icon {
-    background: #f0fdf4;
+    background: #f0fdf4; /* Màu hoặc lớp nền. */
 }
 
 .stat-card p {
-    font-size: 12px;
+    font-size: 12px; /* Cỡ chữ. */
 
-    color: var(--muted);
+    color: var(--muted); /* Màu chữ. */
 
-    margin: 10px 0 5px;
+    margin: 10px 0 5px; /* Khoảng cách bên ngoài. */
 }
 
 .stat-card h2 {
-    color: var(--navy);
+    color: var(--navy); /* Màu chữ. */
 
-    margin: 0;
+    margin: 0; /* Khoảng cách bên ngoài. */
 
-    font-size: 26px;
+    font-size: 26px; /* Cỡ chữ. */
 
-    font-weight: 700;
+    font-weight: 700; /* Độ đậm của chữ. */
 
     font-variant-numeric: tabular-nums;
 
@@ -619,7 +619,7 @@ kbd {
 }
 
 .stat-card h2.success {
-    color: var(--green-dark);
+    color: var(--green-dark); /* Màu chữ. */
 }
 
 
@@ -628,53 +628,53 @@ kbd {
 ======================================== */
 
 .map-panel {
-    padding: 24px;
+    padding: 24px; /* Khoảng cách bên trong. */
 
     scroll-margin-top: 20px;
 }
 
 .panel-heading {
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    justify-content: space-between;
+    justify-content: space-between; /* Căn phần tử theo trục chính. */
 
-    align-items: flex-start;
+    align-items: flex-start; /* Căn phần tử theo trục phụ. */
 
-    gap: 15px;
+    gap: 15px; /* Khoảng cách giữa các phần tử. */
 
-    margin-bottom: 18px;
+    margin-bottom: 18px; /* Khoảng cách phía dưới. */
 }
 
 .map-panel h2 {
-    margin: 0;
+    margin: 0; /* Khoảng cách bên ngoài. */
 
-    font-size: 21px;
+    font-size: 21px; /* Cỡ chữ. */
 
-    color: var(--navy);
+    color: var(--navy); /* Màu chữ. */
 }
 
 .map-panel p {
-    margin: 7px 0;
+    margin: 7px 0; /* Khoảng cách bên ngoài. */
 
-    color: var(--muted);
+    color: var(--muted); /* Màu chữ. */
 
-    font-size: 13px;
+    font-size: 13px; /* Cỡ chữ. */
 }
 
 .panel-tag {
-    padding: 6px 10px;
+    padding: 6px 10px; /* Khoảng cách bên trong. */
 
-    background: #f1f5f9;
+    background: #f1f5f9; /* Màu hoặc lớp nền. */
 
-    border: 1px solid var(--border);
+    border: 1px solid var(--border); /* Đường viền. */
 
-    border-radius: 6px;
+    border-radius: 6px; /* Bo tròn các góc. */
 
-    font-size: 11px;
+    font-size: 11px; /* Cỡ chữ. */
 
-    color: var(--muted);
+    color: var(--muted); /* Màu chữ. */
 
-    white-space: nowrap;
+    white-space: nowrap; /* Quy định cách xử lý khoảng trắng và xuống dòng. */
 }
 
 
@@ -683,19 +683,19 @@ kbd {
 ======================================== */
 
 canvas {
-    display: block;
+    display: block; /* Chế độ bố trí phần tử. */
 
-    width: 100%;
+    width: 100%; /* Chiều rộng. */
 
-    height: auto;
+    height: auto; /* Chiều cao. */
 
-    border: 1px solid #cbd5e1;
+    border: 1px solid #cbd5e1; /* Đường viền. */
 
-    border-radius: 10px;
+    border-radius: 10px; /* Bo tròn các góc. */
 
     touch-action: none;
 
-    background-color: #f8fafc;
+    background-color: #f8fafc; /* Màu nền. */
 
     background-image:
 
@@ -719,55 +719,55 @@ canvas {
 ======================================== */
 
 .legend {
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* Quy định việc xuống hàng của các phần tử flex. */
 
-    gap: 12px 20px;
+    gap: 12px 20px; /* Khoảng cách giữa các phần tử. */
 
-    margin-top: 18px;
+    margin-top: 18px; /* Khoảng cách phía trên. */
 
-    padding: 13px;
+    padding: 13px; /* Khoảng cách bên trong. */
 
-    background: #f8fafc;
+    background: #f8fafc; /* Màu hoặc lớp nền. */
 
-    border: 1px solid var(--border);
+    border: 1px solid var(--border); /* Đường viền. */
 
-    border-radius: 8px;
+    border-radius: 8px; /* Bo tròn các góc. */
 
-    font-size: 11px;
+    font-size: 11px; /* Cỡ chữ. */
 
-    color: var(--muted);
+    color: var(--muted); /* Màu chữ. */
 }
 
 .legend span {
-    display: inline-flex;
+    display: inline-flex; /* Chế độ bố trí phần tử. */
 
-    align-items: center;
+    align-items: center; /* Căn phần tử theo trục phụ. */
 
-    gap: 7px;
+    gap: 7px; /* Khoảng cách giữa các phần tử. */
 }
 
 .legend-dot {
-    display: inline-block;
+    display: inline-block; /* Chế độ bố trí phần tử. */
 
-    width: 11px;
+    width: 11px; /* Chiều rộng. */
 
-    height: 11px;
+    height: 11px; /* Chiều cao. */
 
-    border-radius: 50%;
+    border-radius: 50%; /* Bo tròn các góc. */
 
-    background: var(--blue);
+    background: var(--blue); /* Màu hoặc lớp nền. */
 }
 
 .legend-line {
-    display: inline-block;
+    display: inline-block; /* Chế độ bố trí phần tử. */
 
-    width: 23px;
+    width: 23px; /* Chiều rộng. */
 
-    height: 0;
+    height: 0; /* Chiều cao. */
 
-    border-top: 3px solid #64748b;
+    border-top: 3px solid #64748b; /* Đường viền trên. */
 }
 
 .mst-line {
@@ -775,16 +775,16 @@ canvas {
 }
 
 .dashed-line {
-    border-top: 2px dashed #94a3b8;
+    border-top: 2px dashed #94a3b8; /* Đường viền trên. */
 }
 
 .rejected-line {
-    border-top: 3px dashed var(--red);
+    border-top: 3px dashed var(--red); /* Đường viền trên. */
 }
 
 
 .green {
-    color: var(--green-dark);
+    color: var(--green-dark); /* Màu chữ. */
 }
 
 
@@ -793,53 +793,53 @@ canvas {
 ======================================== */
 
 footer {
-    text-align: center;
+    text-align: center; /* Căn vị trí nội dung chữ. */
 
-    background: var(--navy);
+    background: var(--navy); /* Màu hoặc lớp nền. */
 
-    color: #94a3b8;
+    color: #94a3b8; /* Màu chữ. */
 
-    padding: 30px 20px;
+    padding: 30px 20px; /* Khoảng cách bên trong. */
 
-    margin-top: 20px;
+    margin-top: 20px; /* Khoảng cách phía trên. */
 
-    font-size: 12px;
+    font-size: 12px; /* Cỡ chữ. */
 }
 
 .footer-brand {
-    color: white;
+    color: white; /* Màu chữ. */
 
-    font-size: 18px;
+    font-size: 18px; /* Cỡ chữ. */
 
-    font-weight: 600;
+    font-weight: 600; /* Độ đậm của chữ. */
 }
 
 footer p {
-    margin: 8px 0 15px;
+    margin: 8px 0 15px; /* Khoảng cách bên ngoài. */
 }
 
 .footer-technologies {
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    justify-content: center;
+    justify-content: center; /* Căn phần tử theo trục chính. */
 
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* Quy định việc xuống hàng của các phần tử flex. */
 
-    gap: 8px;
+    gap: 8px; /* Khoảng cách giữa các phần tử. */
 }
 
 .footer-technologies span {
-    padding: 5px 10px;
+    padding: 5px 10px; /* Khoảng cách bên trong. */
 
-    border: 1px solid #ffffff25;
+    border: 1px solid #ffffff25; /* Đường viền. */
 
-    background: #ffffff08;
+    background: #ffffff08; /* Màu hoặc lớp nền. */
 
-    border-radius: 5px;
+    border-radius: 5px; /* Bo tròn các góc. */
 
-    color: #cbd5e1;
+    color: #cbd5e1; /* Màu chữ. */
 
-    font-size: 11px;
+    font-size: 11px; /* Cỡ chữ. */
 }
 
 
@@ -855,22 +855,22 @@ footer p {
     }
 
     .stat-card h2 {
-        font-size: 23px;
+        font-size: 23px; /* Cỡ chữ. */
     }
 }
 
 @media (max-width: 1100px) {
 
     .workspace {
-        gap: 16px;
+        gap: 16px; /* Khoảng cách giữa các phần tử. */
 
-        padding: 16px;
+        padding: 16px; /* Khoảng cách bên trong. */
     }
 
     .sidebar {
-        width: 225px;
+        width: 225px; /* Chiều rộng. */
 
-        padding: 15px;
+        padding: 15px; /* Khoảng cách bên trong. */
     }
 
     .statistics {
@@ -879,104 +879,104 @@ footer p {
     }
 
     .stat-card h2 {
-        font-size: 22px;
+        font-size: 22px; /* Cỡ chữ. */
     }
 
     .map-panel {
-        padding: 18px;
+        padding: 18px; /* Khoảng cách bên trong. */
     }
 }
 
 @media (max-width: 800px) {
 
     .header {
-        padding: 18px;
+        padding: 18px; /* Khoảng cách bên trong. */
     }
 
     .header h1 {
-        font-size: 24px;
+        font-size: 24px; /* Cỡ chữ. */
     }
 
     .algorithm-tag {
-        display: none;
+        display: none; /* Chế độ bố trí phần tử. */
     }
 
     .navigation {
-        padding: 8px 12px;
+        padding: 8px 12px; /* Khoảng cách bên trong. */
     }
 
     .navigation a {
-        padding: 7px 10px;
+        padding: 7px 10px; /* Khoảng cách bên trong. */
 
-        font-size: 12px;
+        font-size: 12px; /* Cỡ chữ. */
     }
 
     .workspace {
-        flex-direction: column;
+        flex-direction: column; /* Hướng sắp xếp các phần tử flex. */
     }
 
     .sidebar,
     .content {
-        width: 100%;
+        width: 100%; /* Chiều rộng. */
     }
 
     .sidebar {
-        position: static;
+        position: static; /* Cách định vị phần tử. */
 
-        max-height: none;
+        max-height: none; /* Chiều cao tối đa. */
     }
 
     .page-heading h2 {
-        font-size: 22px;
+        font-size: 22px; /* Cỡ chữ. */
     }
 }
 
 @media (max-width: 480px) {
 
     .brand-icon {
-        width: 42px;
+        width: 42px; /* Chiều rộng. */
 
-        height: 42px;
+        height: 42px; /* Chiều cao. */
 
-        font-size: 25px;
+        font-size: 25px; /* Cỡ chữ. */
     }
 
     .header {
-        gap: 10px;
+        gap: 10px; /* Khoảng cách giữa các phần tử. */
 
-        padding: 15px;
+        padding: 15px; /* Khoảng cách bên trong. */
     }
 
     .header h1 {
-        font-size: 21px;
+        font-size: 21px; /* Cỡ chữ. */
     }
 
     .header p {
-        font-size: 10px;
+        font-size: 10px; /* Cỡ chữ. */
     }
 
     .workspace {
-        padding: 12px;
+        padding: 12px; /* Khoảng cách bên trong. */
     }
 
     .statistics {
-        gap: 10px;
+        gap: 10px; /* Khoảng cách giữa các phần tử. */
     }
 
     .stat-card {
-        padding: 13px;
+        padding: 13px; /* Khoảng cách bên trong. */
     }
 
     .stat-card h2 {
-        font-size: 20px;
+        font-size: 20px; /* Cỡ chữ. */
     }
 
     .panel-heading {
-        flex-direction: column;
+        flex-direction: column; /* Hướng sắp xếp các phần tử flex. */
     }
 
     .legend {
-        gap: 10px;
+        gap: 10px; /* Khoảng cách giữa các phần tử. */
     }
 }
 
@@ -987,6 +987,6 @@ footer p {
     }
 
     * {
-        transition: none !important;
+        transition: none !important; /* Hiệu ứng chuyển đổi thuộc tính. */
     }
 }
