@@ -4,17 +4,17 @@
 ======================================== */
 
 .simulation-panel {
-    background: var(--surface);
+    background: var(--surface); /* Màu hoặc lớp nền. */
 
-    border: 1px solid var(--border);
+    border: 1px solid var(--border); /* Đường viền. */
 
-    border-radius: var(--radius);
+    border-radius: var(--radius); /* Bo tròn các góc. */
 
-    padding: 24px;
+    padding: 24px; /* Khoảng cách bên trong. */
 
-    margin-top: 24px;
+    margin-top: 24px; /* Khoảng cách phía trên. */
 
-    box-shadow: var(--shadow);
+    box-shadow: var(--shadow); /* Đổ bóng cho phần tử. */
 
     scroll-margin-top: 20px;
 }
@@ -25,65 +25,65 @@
 ======================================== */
 
 .simulation-heading {
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    justify-content: space-between;
+    justify-content: space-between; /* Căn phần tử theo trục chính. */
 
-    align-items: flex-start;
+    align-items: flex-start; /* Căn phần tử theo trục phụ. */
 
-    gap: 15px;
+    gap: 15px; /* Khoảng cách giữa các phần tử. */
 }
 
 .simulation-heading h2 {
-    margin: 0;
+    margin: 0; /* Khoảng cách bên ngoài. */
 
-    font-size: 21px;
+    font-size: 21px; /* Cỡ chữ. */
 
-    color: var(--navy);
+    color: var(--navy); /* Màu chữ. */
 }
 
 .simulation-heading p {
-    margin: 8px 0 0;
+    margin: 8px 0 0; /* Khoảng cách bên ngoài. */
 
-    color: var(--muted);
+    color: var(--muted); /* Màu chữ. */
 
-    font-size: 13px;
+    font-size: 13px; /* Cỡ chữ. */
 
-    line-height: 1.6;
+    line-height: 1.6; /* Chiều cao dòng chữ. */
 }
 
 .simulation-state {
-    padding: 7px 13px;
+    padding: 7px 13px; /* Khoảng cách bên trong. */
 
-    border-radius: 6px;
+    border-radius: 6px; /* Bo tròn các góc. */
 
-    background: #f1f5f9;
+    background: #f1f5f9; /* Màu hoặc lớp nền. */
 
-    color: var(--muted);
+    color: var(--muted); /* Màu chữ. */
 
-    font-size: 12px;
+    font-size: 12px; /* Cỡ chữ. */
 
-    font-weight: 600;
+    font-weight: 600; /* Độ đậm của chữ. */
 
-    white-space: nowrap;
+    white-space: nowrap; /* Quy định cách xử lý khoảng trắng và xuống dòng. */
 }
 
 .simulation-state.running {
-    background: #dbeafe;
+    background: #dbeafe; /* Màu hoặc lớp nền. */
 
-    color: #1d4ed8;
+    color: #1d4ed8; /* Màu chữ. */
 }
 
 .simulation-state.completed {
-    background: #dcfce7;
+    background: #dcfce7; /* Màu hoặc lớp nền. */
 
-    color: #15803d;
+    color: #15803d; /* Màu chữ. */
 }
 
 .simulation-state.failed {
-    background: #fee2e2;
+    background: #fee2e2; /* Màu hoặc lớp nền. */
 
-    color: #b91c1c;
+    color: #b91c1c; /* Màu chữ. */
 }
 
 
@@ -92,57 +92,57 @@
 ======================================== */
 
 .simulation-controls {
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* Quy định việc xuống hàng của các phần tử flex. */
 
-    gap: 9px;
+    gap: 9px; /* Khoảng cách giữa các phần tử. */
 
-    margin-top: 22px;
+    margin-top: 22px; /* Khoảng cách phía trên. */
 
-    padding: 14px;
+    padding: 14px; /* Khoảng cách bên trong. */
 
-    background: #f8fafc;
+    background: #f8fafc; /* Màu hoặc lớp nền. */
 
-    border: 1px solid var(--border);
+    border: 1px solid var(--border); /* Đường viền. */
 
-    border-radius: 10px;
+    border-radius: 10px; /* Bo tròn các góc. */
 }
 
 .simulation-controls button {
-    width: auto;
+    width: auto; /* Chiều rộng. */
 
-    flex: 1 1 120px;
+    flex: 1 1 120px; /* Quy định khả năng co giãn của phần tử flex. */
 
-    margin: 0;
+    margin: 0; /* Khoảng cách bên ngoài. */
 
-    min-height: 42px;
+    min-height: 42px; /* Chiều cao tối thiểu. */
 
-    white-space: nowrap;
+    white-space: nowrap; /* Quy định cách xử lý khoảng trắng và xuống dòng. */
 
-    font-size: 13px;
+    font-size: 13px; /* Cỡ chữ. */
 }
 
 .simulation-controls button:disabled {
-    background: #f1f5f9;
+    background: #f1f5f9; /* Màu hoặc lớp nền. */
 
-    color: #94a3b8;
+    color: #94a3b8; /* Màu chữ. */
 
     border-color: #e2e8f0;
 }
 
 #autoPlay:not(:disabled) {
-    color: #15803d;
+    color: #15803d; /* Màu chữ. */
 
-    background: #f0fdf4;
+    background: #f0fdf4; /* Màu hoặc lớp nền. */
 
     border-color: #86efac;
 }
 
 #pauseSimulation:not(:disabled) {
-    color: #92400e;
+    color: #92400e; /* Màu chữ. */
 
-    background: #fffbeb;
+    background: #fffbeb; /* Màu hoặc lớp nền. */
 
     border-color: #fcd34d;
 }
@@ -153,59 +153,59 @@
 ======================================== */
 
 .speed-control {
-    margin-top: 18px;
+    margin-top: 18px; /* Khoảng cách phía trên. */
 
-    padding: 17px;
+    padding: 17px; /* Khoảng cách bên trong. */
 
-    background: #f8fafc;
+    background: #f8fafc; /* Màu hoặc lớp nền. */
 
-    border: 1px solid var(--border);
+    border: 1px solid var(--border); /* Đường viền. */
 
-    border-radius: 10px;
+    border-radius: 10px; /* Bo tròn các góc. */
 }
 
 .speed-heading {
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    justify-content: space-between;
+    justify-content: space-between; /* Căn phần tử theo trục chính. */
 
-    align-items: center;
+    align-items: center; /* Căn phần tử theo trục phụ. */
 
-    gap: 10px;
+    gap: 10px; /* Khoảng cách giữa các phần tử. */
 
-    font-size: 13px;
+    font-size: 13px; /* Cỡ chữ. */
 }
 
 .speed-heading label {
-    font-weight: 600;
+    font-weight: 600; /* Độ đậm của chữ. */
 }
 
 .speed-heading strong {
-    color: var(--blue);
+    color: var(--blue); /* Màu chữ. */
 
     font-variant-numeric: tabular-nums;
 }
 
 #simulationSpeed {
-    display: block;
+    display: block; /* Chế độ bố trí phần tử. */
 
-    width: 100%;
+    width: 100%; /* Chiều rộng. */
 
-    margin: 16px 0 7px;
+    margin: 16px 0 7px; /* Khoảng cách bên ngoài. */
 
     accent-color: var(--blue);
 
-    cursor: pointer;
+    cursor: pointer; /* Hình dạng con trỏ. */
 }
 
 .speed-labels {
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    justify-content: space-between;
+    justify-content: space-between; /* Căn phần tử theo trục chính. */
 
-    font-size: 11px;
+    font-size: 11px; /* Cỡ chữ. */
 
-    color: var(--muted);
+    color: var(--muted); /* Màu chữ. */
 }
 
 
@@ -214,45 +214,45 @@
 ======================================== */
 
 .simulation-progress {
-    margin-top: 25px;
+    margin-top: 25px; /* Khoảng cách phía trên. */
 }
 
 .progress-heading {
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    justify-content: space-between;
+    justify-content: space-between; /* Căn phần tử theo trục chính. */
 
-    align-items: center;
+    align-items: center; /* Căn phần tử theo trục phụ. */
 
-    gap: 10px;
+    gap: 10px; /* Khoảng cách giữa các phần tử. */
 
-    font-size: 13px;
+    font-size: 13px; /* Cỡ chữ. */
 
-    margin-bottom: 10px;
+    margin-bottom: 10px; /* Khoảng cách phía dưới. */
 }
 
 #stepProgress {
-    color: var(--blue);
+    color: var(--blue); /* Màu chữ. */
 
-    font-weight: 700;
+    font-weight: 700; /* Độ đậm của chữ. */
 
     font-variant-numeric: tabular-nums;
 }
 
 .simulation-progress-track {
-    height: 10px;
+    height: 10px; /* Chiều cao. */
 
-    background: #e2e8f0;
+    background: #e2e8f0; /* Màu hoặc lớp nền. */
 
-    border-radius: 10px;
+    border-radius: 10px; /* Bo tròn các góc. */
 
-    overflow: hidden;
+    overflow: hidden; /* Cách xử lý nội dung vượt khung. */
 }
 
 .simulation-progress-bar {
-    width: 0%;
+    width: 0%; /* Chiều rộng. */
 
-    height: 100%;
+    height: 100%; /* Chiều cao. */
 
     background: linear-gradient(
         90deg,
@@ -260,9 +260,9 @@
         #60a5fa
     );
 
-    border-radius: 10px;
+    border-radius: 10px; /* Bo tròn các góc. */
 
-    transition: width 0.3s ease;
+    transition: width 0.3s ease; /* Hiệu ứng chuyển đổi thuộc tính. */
 }
 
 
@@ -271,44 +271,44 @@
 ======================================== */
 
 .simulation-stats {
-    display: grid;
+    display: grid; /* Chế độ bố trí phần tử. */
 
     grid-template-columns:
         repeat(4, minmax(0, 1fr));
 
-    gap: 12px;
+    gap: 12px; /* Khoảng cách giữa các phần tử. */
 
-    margin-top: 22px;
+    margin-top: 22px; /* Khoảng cách phía trên. */
 }
 
 .simulation-stat {
-    padding: 17px;
+    padding: 17px; /* Khoảng cách bên trong. */
 
-    background: #f8fafc;
+    background: #f8fafc; /* Màu hoặc lớp nền. */
 
-    border: 1px solid var(--border);
+    border: 1px solid var(--border); /* Đường viền. */
 
-    border-radius: 10px;
+    border-radius: 10px; /* Bo tròn các góc. */
 
-    min-width: 0;
+    min-width: 0; /* Chiều rộng tối thiểu. */
 }
 
 .simulation-stat span {
-    display: block;
+    display: block; /* Chế độ bố trí phần tử. */
 
-    color: var(--muted);
+    color: var(--muted); /* Màu chữ. */
 
-    font-size: 12px;
+    font-size: 12px; /* Cỡ chữ. */
 }
 
 .simulation-stat strong {
-    display: block;
+    display: block; /* Chế độ bố trí phần tử. */
 
-    margin-top: 9px;
+    margin-top: 9px; /* Khoảng cách phía trên. */
 
-    font-size: 25px;
+    font-size: 25px; /* Cỡ chữ. */
 
-    color: var(--navy);
+    color: var(--navy); /* Màu chữ. */
 
     font-variant-numeric: tabular-nums;
 
@@ -316,11 +316,11 @@
 }
 
 #simulationWeight {
-    color: var(--green-dark);
+    color: var(--green-dark); /* Màu chữ. */
 }
 
 #simulationRejected {
-    color: var(--red);
+    color: var(--red); /* Màu chữ. */
 }
 
 
@@ -329,51 +329,51 @@
 ======================================== */
 
 .step-explanation {
-    margin-top: 22px;
+    margin-top: 22px; /* Khoảng cách phía trên. */
 
-    padding: 19px;
+    padding: 19px; /* Khoảng cách bên trong. */
 
-    border-radius: 9px;
+    border-radius: 9px; /* Bo tròn các góc. */
 
-    border-left: 4px solid var(--blue);
+    border-left: 4px solid var(--blue); /* Đường viền trái. */
 
-    background: var(--blue-light);
+    background: var(--blue-light); /* Màu hoặc lớp nền. */
 }
 
 .step-explanation h3 {
-    margin: 0 0 10px;
+    margin: 0 0 10px; /* Khoảng cách bên ngoài. */
 
-    font-size: 16px;
+    font-size: 16px; /* Cỡ chữ. */
 
-    color: var(--blue-dark);
+    color: var(--blue-dark); /* Màu chữ. */
 }
 
 .step-explanation p {
-    margin: 0;
+    margin: 0; /* Khoảng cách bên ngoài. */
 
-    font-size: 13px;
+    font-size: 13px; /* Cỡ chữ. */
 
-    line-height: 1.8;
+    line-height: 1.8; /* Chiều cao dòng chữ. */
 }
 
 .step-explanation.accepted {
-    background: #f0fdf4;
+    background: #f0fdf4; /* Màu hoặc lớp nền. */
 
     border-left-color: var(--green);
 }
 
 .step-explanation.accepted h3 {
-    color: var(--green-dark);
+    color: var(--green-dark); /* Màu chữ. */
 }
 
 .step-explanation.rejected {
-    background: #fef2f2;
+    background: #fef2f2; /* Màu hoặc lớp nền. */
 
     border-left-color: var(--red);
 }
 
 .step-explanation.rejected h3 {
-    color: #b91c1c;
+    color: #b91c1c; /* Màu chữ. */
 }
 
 
@@ -382,31 +382,31 @@
 ======================================== */
 
 .component-information {
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* Quy định việc xuống hàng của các phần tử flex. */
 
-    gap: 12px;
+    gap: 12px; /* Khoảng cách giữa các phần tử. */
 
-    margin-top: 16px;
+    margin-top: 16px; /* Khoảng cách phía trên. */
 }
 
 .component-information span {
-    background: white;
+    background: white; /* Màu hoặc lớp nền. */
 
-    border: 1px solid #0000000d;
+    border: 1px solid #0000000d; /* Đường viền. */
 
-    padding: 8px 14px;
+    padding: 8px 14px; /* Khoảng cách bên trong. */
 
-    border-radius: 6px;
+    border-radius: 6px; /* Bo tròn các góc. */
 
-    font-size: 13px;
+    font-size: 13px; /* Cỡ chữ. */
 }
 
 .component-information strong {
-    margin-left: 5px;
+    margin-left: 5px; /* Khoảng cách bên trái. */
 
-    color: var(--navy);
+    color: var(--navy); /* Màu chữ. */
 
     font-variant-numeric: tabular-nums;
 }
@@ -417,98 +417,98 @@
 ======================================== */
 
 .component-panel {
-    margin-top: 28px;
+    margin-top: 28px; /* Khoảng cách phía trên. */
 }
 
 .component-panel h3 {
-    margin: 0;
+    margin: 0; /* Khoảng cách bên ngoài. */
 
-    font-size: 16px;
+    font-size: 16px; /* Cỡ chữ. */
 
-    color: var(--navy);
+    color: var(--navy); /* Màu chữ. */
 }
 
 .section-description {
-    margin: 7px 0 14px;
+    margin: 7px 0 14px; /* Khoảng cách bên ngoài. */
 
-    color: var(--muted);
+    color: var(--muted); /* Màu chữ. */
 
-    font-size: 12px;
+    font-size: 12px; /* Cỡ chữ. */
 }
 
 .component-groups {
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* Quy định việc xuống hàng của các phần tử flex. */
 
-    align-items: flex-start;
+    align-items: flex-start; /* Căn phần tử theo trục phụ. */
 
-    gap: 12px;
+    gap: 12px; /* Khoảng cách giữa các phần tử. */
 
-    min-height: 90px;
+    min-height: 90px; /* Chiều cao tối thiểu. */
 
-    padding: 18px;
+    padding: 18px; /* Khoảng cách bên trong. */
 
-    background: #f8fafc;
+    background: #f8fafc; /* Màu hoặc lớp nền. */
 
-    border: 1px solid var(--border);
+    border: 1px solid var(--border); /* Đường viền. */
 
-    border-radius: 10px;
+    border-radius: 10px; /* Bo tròn các góc. */
 }
 
 .component-group {
-    display: flex;
+    display: flex; /* Chế độ bố trí phần tử. */
 
-    flex-wrap: wrap;
+    flex-wrap: wrap; /* Quy định việc xuống hàng của các phần tử flex. */
 
-    align-items: center;
+    align-items: center; /* Căn phần tử theo trục phụ. */
 
-    gap: 8px;
+    gap: 8px; /* Khoảng cách giữa các phần tử. */
 
-    padding: 10px;
+    padding: 10px; /* Khoảng cách bên trong. */
 
-    border: 1px solid #93c5fd;
+    border: 1px solid #93c5fd; /* Đường viền. */
 
-    background: #eff6ff;
+    background: #eff6ff; /* Màu hoặc lớp nền. */
 
-    border-radius: 8px;
+    border-radius: 8px; /* Bo tròn các góc. */
 
-    max-width: 100%;
+    max-width: 100%; /* Chiều rộng tối đa. */
 }
 
 .component-group.merged {
-    background: #f0fdf4;
+    background: #f0fdf4; /* Màu hoặc lớp nền. */
 
     border-color: #86efac;
 }
 
 .component-node {
-    display: inline-flex;
+    display: inline-flex; /* Chế độ bố trí phần tử. */
 
-    justify-content: center;
+    justify-content: center; /* Căn phần tử theo trục chính. */
 
-    align-items: center;
+    align-items: center; /* Căn phần tử theo trục phụ. */
 
-    width: 35px;
+    width: 35px; /* Chiều rộng. */
 
-    height: 35px;
+    height: 35px; /* Chiều cao. */
 
-    border-radius: 50%;
+    border-radius: 50%; /* Bo tròn các góc. */
 
-    background: var(--blue);
+    background: var(--blue); /* Màu hoặc lớp nền. */
 
-    color: white;
+    color: white; /* Màu chữ. */
 
-    font-size: 13px;
+    font-size: 13px; /* Cỡ chữ. */
 
-    font-weight: 700;
+    font-weight: 700; /* Độ đậm của chữ. */
 
     box-shadow:
         0 2px 4px #2563eb20;
 }
 
 .component-group.merged .component-node {
-    background: var(--green);
+    background: var(--green); /* Màu hoặc lớp nền. */
 
     box-shadow:
         0 2px 4px #16a34a20;
@@ -520,70 +520,70 @@
 ======================================== */
 
 .edge-table-panel {
-    margin-top: 28px;
+    margin-top: 28px; /* Khoảng cách phía trên. */
 }
 
 .edge-table-panel h3 {
-    margin: 0;
+    margin: 0; /* Khoảng cách bên ngoài. */
 
-    font-size: 16px;
+    font-size: 16px; /* Cỡ chữ. */
 
-    color: var(--navy);
+    color: var(--navy); /* Màu chữ. */
 }
 
 .edge-table-panel p {
-    margin: 7px 0 14px;
+    margin: 7px 0 14px; /* Khoảng cách bên ngoài. */
 
-    font-size: 12px;
+    font-size: 12px; /* Cỡ chữ. */
 
-    color: var(--muted);
+    color: var(--muted); /* Màu chữ. */
 }
 
 .edge-table-wrapper {
-    max-height: 400px;
+    max-height: 400px; /* Chiều cao tối đa. */
 
-    overflow: auto;
+    overflow: auto; /* Cách xử lý nội dung vượt khung. */
 
-    border: 1px solid var(--border);
+    border: 1px solid var(--border); /* Đường viền. */
 
-    border-radius: 10px;
+    border-radius: 10px; /* Bo tròn các góc. */
 
     scrollbar-width: thin;
 }
 
 .edge-table {
-    width: 100%;
+    width: 100%; /* Chiều rộng. */
 
-    min-width: 480px;
+    min-width: 480px; /* Chiều rộng tối thiểu. */
 
-    border-collapse: collapse;
+    border-collapse: collapse; /* Quy tắc gộp đường viền bảng. */
 
-    font-size: 13px;
+    font-size: 13px; /* Cỡ chữ. */
 }
 
 .edge-table th,
 .edge-table td {
-    padding: 13px;
+    padding: 13px; /* Khoảng cách bên trong. */
 
-    text-align: left;
+    text-align: left; /* Căn vị trí nội dung chữ. */
 
-    border-bottom: 1px solid var(--border);
+    border-bottom: 1px solid var(--border); /* Đường viền dưới. */
 }
 
 .edge-table th {
-    position: sticky;
+    position: sticky; /* Cách định vị phần tử. */
 
-    top: 0;
+    top: 0; /* Khoảng cách tới mép trên. */
 
-    background: var(--navy);
+    background: var(--navy); /* Màu hoặc lớp nền. */
 
-    color: white;
+    color: white; /* Màu chữ. */
 
-    white-space: nowrap;
+    white-space: nowrap; /* Quy định cách xử lý khoảng trắng và xuống dòng. */
 
-    font-weight: 600;
+    font-weight: 600; /* Độ đậm của chữ. */
 
-    z-index: 1;
+    z-index: 1; /* Thứ tự xếp lớp. */
 }
 
 .edge-table td {
@@ -592,62 +592,62 @@
 
 .edge-table th:first-child,
 .edge-table td:first-child {
-    text-align: center;
+    text-align: center; /* Căn vị trí nội dung chữ. */
 
-    width: 55px;
+    width: 55px; /* Chiều rộng. */
 }
 
 .edge-table td:nth-child(4) {
-    white-space: nowrap;
+    white-space: nowrap; /* Quy định cách xử lý khoảng trắng và xuống dòng. */
 
     font-variant-numeric: tabular-nums;
 }
 
 .edge-table tbody tr:last-child td {
-    border-bottom: none;
+    border-bottom: none; /* Đường viền dưới. */
 }
 
 .edge-table tbody tr:not([class]):hover {
-    background: #f8fafc;
+    background: #f8fafc; /* Màu hoặc lớp nền. */
 }
 
 .edge-table tr.edge-accepted {
-    background: #dcfce7;
+    background: #dcfce7; /* Màu hoặc lớp nền. */
 
-    color: #15803d;
+    color: #15803d; /* Màu chữ. */
 }
 
 .edge-table tr.edge-rejected {
-    background: #fee2e2;
+    background: #fee2e2; /* Màu hoặc lớp nền. */
 
-    color: #b91c1c;
+    color: #b91c1c; /* Màu chữ. */
 }
 
 
 .edge-table tr.edge-skipped {
-    background: #f1f5f9;
+    background: #f1f5f9; /* Màu hoặc lớp nền. */
 
-    color: #64748b;
+    color: #64748b; /* Màu chữ. */
 }
 
 .empty-message {
-    color: #64748b;
+    color: #64748b; /* Màu chữ. */
 
-    text-align: center;
+    text-align: center; /* Căn vị trí nội dung chữ. */
 
-    font-size: 13px;
+    font-size: 13px; /* Cỡ chữ. */
 }
 
 .component-groups > .empty-message {
-    width: 100%;
+    width: 100%; /* Chiều rộng. */
 
-    margin: auto;
+    margin: auto; /* Khoảng cách bên ngoài. */
 }
 
 .edge-table td.empty-message {
-    text-align: center;
+    text-align: center; /* Căn vị trí nội dung chữ. */
 
-    padding: 28px;
+    padding: 28px; /* Khoảng cách bên trong. */
 }
 
 
@@ -656,7 +656,7 @@
 ======================================== */
 
 .legend-rejected {
-    color: var(--red);
+    color: var(--red); /* Màu chữ. */
 }
 
 
@@ -668,7 +668,7 @@
 @media (max-width: 1100px) {
 
     .simulation-panel {
-        padding: 18px;
+        padding: 18px; /* Khoảng cách bên trong. */
     }
 
     .simulation-stats {
@@ -680,38 +680,38 @@
 @media (max-width: 600px) {
 
     .simulation-heading {
-        flex-direction: column;
+        flex-direction: column; /* Hướng sắp xếp các phần tử flex. */
     }
 
     .simulation-controls {
-        padding: 10px;
+        padding: 10px; /* Khoảng cách bên trong. */
     }
 
     .simulation-controls button {
-        flex: 1 1 42%;
+        flex: 1 1 42%; /* Quy định khả năng co giãn của phần tử flex. */
     }
 
     .simulation-stat {
-        padding: 12px;
+        padding: 12px; /* Khoảng cách bên trong. */
     }
 
     .simulation-stat strong {
-        font-size: 21px;
+        font-size: 21px; /* Cỡ chữ. */
     }
 
     .edge-table th,
     .edge-table td {
-        padding: 10px;
+        padding: 10px; /* Khoảng cách bên trong. */
     }
 
     .simulation-heading h2 {
-        font-size: 19px;
+        font-size: 19px; /* Cỡ chữ. */
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
 
     .simulation-progress-bar {
-        transition: none;
+        transition: none; /* Hiệu ứng chuyển đổi thuộc tính. */
     }
 }
