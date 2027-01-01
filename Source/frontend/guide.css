@@ -4,27 +4,27 @@
 ======================================== */
 
 .guide-button {
-    width: auto; /* Chiều rộng. */
+    width: auto;
 
-    margin: 0; /* Khoảng cách bên ngoài. */
+    margin: 0;
 
-    padding: 8px 15px; /* Khoảng cách bên trong. */
+    padding: 8px 15px;
 
-    background: #eff6ff; /* Màu hoặc lớp nền. */
+    background: #eff6ff;
 
-    color: #1d4ed8; /* Màu chữ. */
+    color: #1d4ed8;
 
-    border: 1px solid #bfdbfe; /* Đường viền. */
+    border: 1px solid #bfdbfe;
 
-    border-radius: 8px; /* Bo tròn các góc. */
+    border-radius: 8px;
 
-    font-size: 13px; /* Cỡ chữ. */
+    font-size: 13px;
 
-    font-weight: 600; /* Độ đậm của chữ. */
+    font-weight: 600;
 }
 
 .guide-button:hover {
-    background: #dbeafe; /* Màu hoặc lớp nền. */
+    background: #dbeafe;
 }
 
 
@@ -33,27 +33,27 @@
 ======================================== */
 
 .guide-dialog {
-    width: min(760px, calc(100% - 32px)); /* Chiều rộng. */
+    width: min(760px, calc(100% - 32px));
 
-    max-height: 90vh; /* Chiều cao tối đa. */
+    max-height: 90vh;
 
-    padding: 0; /* Khoảng cách bên trong. */
+    padding: 0;
 
-    border: none; /* Đường viền. */
+    border: none;
 
-    border-radius: 16px; /* Bo tròn các góc. */
+    border-radius: 16px;
 
-    background: white; /* Màu hoặc lớp nền. */
+    background: white;
 
-    color: #1e293b; /* Màu chữ. */
+    color: #1e293b;
 
-    box-shadow: 0 20px 60px #00000040; /* Đổ bóng cho phần tử. */
+    box-shadow: 0 20px 60px #00000040;
 
-    overflow: auto; /* Cách xử lý nội dung vượt khung. */
+    overflow: auto;
 }
 
 .guide-dialog::backdrop {
-    background: rgba(15, 23, 42, 0.65); /* Màu hoặc lớp nền. */
+    background: rgba(15, 23, 42, 0.65);
 
     backdrop-filter: blur(3px);
 }
@@ -64,55 +64,55 @@
 ======================================== */
 
 .guide-header {
-    display: flex; /* Chế độ bố trí phần tử. */
+    display: flex;
 
-    justify-content: space-between; /* Căn phần tử theo trục chính. */
+    justify-content: space-between;
 
-    align-items: center; /* Căn phần tử theo trục phụ. */
+    align-items: center;
 
-    gap: 15px; /* Khoảng cách giữa các phần tử. */
+    gap: 15px;
 
-    padding: 22px; /* Khoảng cách bên trong. */
+    padding: 22px;
 
-    background: #102747; /* Màu hoặc lớp nền. */
+    background: #102747;
 
-    color: white; /* Màu chữ. */
+    color: white;
 }
 
 .guide-header h2 {
-    margin: 0; /* Khoảng cách bên ngoài. */
+    margin: 0;
 
-    font-size: 21px; /* Cỡ chữ. */
+    font-size: 21px;
 }
 
 .guide-header p {
-    margin: 6px 0 0; /* Khoảng cách bên ngoài. */
+    margin: 6px 0 0;
 
-    font-size: 12px; /* Cỡ chữ. */
+    font-size: 12px;
 
-    color: #cbd5e1; /* Màu chữ. */
+    color: #cbd5e1;
 }
 
 .guide-close {
-    width: 36px; /* Chiều rộng. */
+    width: 36px;
 
-    height: 36px; /* Chiều cao. */
+    height: 36px;
 
-    min-height: 36px; /* Chiều cao tối thiểu. */
+    min-height: 36px;
 
-    margin: 0; /* Khoảng cách bên ngoài. */
+    margin: 0;
 
-    padding: 0; /* Khoảng cách bên trong. */
+    padding: 0;
 
-    flex-shrink: 0; /* Quy định mức co lại trong flex. */
+    flex-shrink: 0;
 
-    background: #ffffff15; /* Màu hoặc lớp nền. */
+    background: #ffffff15;
 
-    color: white; /* Màu chữ. */
+    color: white;
 
-    border: 1px solid #ffffff30; /* Đường viền. */
+    border: 1px solid #ffffff30;
 
-    font-size: 22px; /* Cỡ chữ. */
+    font-size: 22px;
 }
 
 
@@ -121,85 +121,85 @@
 ======================================== */
 
 .guide-content {
-    padding: 24px; /* Khoảng cách bên trong. */
+    padding: 24px;
 }
 
 .guide-intro {
-    margin: 0 0 22px; /* Khoảng cách bên ngoài. */
+    margin: 0 0 22px;
 
-    color: #64748b; /* Màu chữ. */
+    color: #64748b;
 
-    line-height: 1.7; /* Chiều cao dòng chữ. */
+    line-height: 1.7;
 
-    font-size: 14px; /* Cỡ chữ. */
+    font-size: 14px;
 }
 
 .guide-section-title {
-    margin: 25px 0 15px; /* Khoảng cách bên ngoài. */
+    margin: 25px 0 15px;
 
-    color: #102747; /* Màu chữ. */
+    color: #102747;
 
-    font-size: 17px; /* Cỡ chữ. */
+    font-size: 17px;
 }
 
 .guide-step {
-    display: flex; /* Chế độ bố trí phần tử. */
+    display: flex;
 
-    align-items: flex-start; /* Căn phần tử theo trục phụ. */
+    align-items: flex-start;
 
-    gap: 15px; /* Khoảng cách giữa các phần tử. */
+    gap: 15px;
 
-    padding: 15px 0; /* Khoảng cách bên trong. */
+    padding: 15px 0;
 
-    border-bottom: 1px solid #e2e8f0; /* Đường viền dưới. */
+    border-bottom: 1px solid #e2e8f0;
 }
 
 .guide-step-number {
-    display: flex; /* Chế độ bố trí phần tử. */
+    display: flex;
 
-    justify-content: center; /* Căn phần tử theo trục chính. */
+    justify-content: center;
 
-    align-items: center; /* Căn phần tử theo trục phụ. */
+    align-items: center;
 
-    width: 42px; /* Chiều rộng. */
+    width: 42px;
 
-    height: 42px; /* Chiều cao. */
+    height: 42px;
 
-    flex-shrink: 0; /* Quy định mức co lại trong flex. */
+    flex-shrink: 0;
 
-    border-radius: 10px; /* Bo tròn các góc. */
+    border-radius: 10px;
 
-    background: #eff6ff; /* Màu hoặc lớp nền. */
+    background: #eff6ff;
 
-    color: #2563eb; /* Màu chữ. */
+    color: #2563eb;
 
-    font-size: 16px; /* Cỡ chữ. */
+    font-size: 16px;
 
-    font-weight: bold; /* Độ đậm của chữ. */
+    font-weight: bold;
 }
 
 .guide-step-content {
-    flex: 1; /* Quy định khả năng co giãn của phần tử flex. */
+    flex: 1;
 
-    min-width: 0; /* Chiều rộng tối thiểu. */
+    min-width: 0;
 }
 
 .guide-step-content h3 {
-    margin: 0 0 6px; /* Khoảng cách bên ngoài. */
+    margin: 0 0 6px;
 
-    font-size: 15px; /* Cỡ chữ. */
+    font-size: 15px;
 
-    color: #102747; /* Màu chữ. */
+    color: #102747;
 }
 
 .guide-step-content p {
-    margin: 0; /* Khoảng cách bên ngoài. */
+    margin: 0;
 
-    color: #64748b; /* Màu chữ. */
+    color: #64748b;
 
-    font-size: 13px; /* Cỡ chữ. */
+    font-size: 13px;
 
-    line-height: 1.7; /* Chiều cao dòng chữ. */
+    line-height: 1.7;
 }
 
 
@@ -208,61 +208,61 @@
 ======================================== */
 
 .guide-table {
-    width: 100%; /* Chiều rộng. */
+    width: 100%;
 
-    border-collapse: collapse; /* Quy tắc gộp đường viền bảng. */
+    border-collapse: collapse;
 
-    font-size: 13px; /* Cỡ chữ. */
+    font-size: 13px;
 }
 
 .guide-table th,
 .guide-table td {
-    padding: 12px; /* Khoảng cách bên trong. */
+    padding: 12px;
 
-    text-align: left; /* Căn vị trí nội dung chữ. */
+    text-align: left;
 
-    border: 1px solid #e2e8f0; /* Đường viền. */
+    border: 1px solid #e2e8f0;
 }
 
 .guide-table th {
-    background: #102747; /* Màu hoặc lớp nền. */
+    background: #102747;
 
-    color: white; /* Màu chữ. */
+    color: white;
 }
 
 .guide-table tbody tr:nth-child(even) {
-    background: #f8fafc; /* Màu hoặc lớp nền. */
+    background: #f8fafc;
 }
 
 .guide-color {
-    display: inline-block; /* Chế độ bố trí phần tử. */
+    display: inline-block;
 
-    width: 22px; /* Chiều rộng. */
+    width: 22px;
 
-    height: 5px; /* Chiều cao. */
+    height: 5px;
 
-    margin-right: 7px; /* Khoảng cách bên phải. */
+    margin-right: 7px;
 
-    border-radius: 3px; /* Bo tròn các góc. */
+    border-radius: 3px;
 
-    vertical-align: middle; /* Căn chỉnh theo chiều dọc. */
+    vertical-align: middle;
 }
 
 .guide-blue {
-    background: #2563eb; /* Màu hoặc lớp nền. */
+    background: #2563eb;
 }
 
 .guide-green {
-    background: #16a34a; /* Màu hoặc lớp nền. */
+    background: #16a34a;
 }
 
 .guide-red {
-    background: #dc2626; /* Màu hoặc lớp nền. */
+    background: #dc2626;
 }
 
 
 .guide-gray {
-    background: #94a3b8; /* Màu hoặc lớp nền. */
+    background: #94a3b8;
 }
 
 
@@ -271,19 +271,19 @@
 ======================================== */
 
 .guide-note {
-    margin-top: 22px; /* Khoảng cách phía trên. */
+    margin-top: 22px;
 
-    padding: 15px; /* Khoảng cách bên trong. */
+    padding: 15px;
 
-    background: #eff6ff; /* Màu hoặc lớp nền. */
+    background: #eff6ff;
 
-    border-left: 4px solid #2563eb; /* Đường viền trái. */
+    border-left: 4px solid #2563eb;
 
-    border-radius: 8px; /* Bo tròn các góc. */
+    border-radius: 8px;
 
-    font-size: 13px; /* Cỡ chữ. */
+    font-size: 13px;
 
-    line-height: 1.7; /* Chiều cao dòng chữ. */
+    line-height: 1.7;
 }
 
 
@@ -292,15 +292,15 @@
 ======================================== */
 
 .guide-footer {
-    padding: 18px 24px; /* Khoảng cách bên trong. */
+    padding: 18px 24px;
 
-    border-top: 1px solid #e2e8f0; /* Đường viền trên. */
+    border-top: 1px solid #e2e8f0;
 
-    background: #f8fafc; /* Màu hoặc lớp nền. */
+    background: #f8fafc;
 }
 
 .guide-footer button {
-    margin: 0; /* Khoảng cách bên ngoài. */
+    margin: 0;
 }
 
 
@@ -311,23 +311,23 @@
 @media (max-width: 600px) {
 
     .guide-content {
-        padding: 16px; /* Khoảng cách bên trong. */
+        padding: 16px;
     }
 
     .guide-header {
-        padding: 16px; /* Khoảng cách bên trong. */
+        padding: 16px;
     }
 
     .guide-header h2 {
-        font-size: 18px; /* Cỡ chữ. */
+        font-size: 18px;
     }
 
     .guide-table th,
     .guide-table td {
-        padding: 8px; /* Khoảng cách bên trong. */
+        padding: 8px;
     }
 
     .guide-step {
-        gap: 10px; /* Khoảng cách giữa các phần tử. */
+        gap: 10px;
     }
 }
