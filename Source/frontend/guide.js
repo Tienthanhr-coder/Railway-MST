@@ -5,20 +5,20 @@
 // 1. KHOI TAO CUA SO HUONG DAN
 // ==================================================
 
-function initializeGuide() { // Hàm khởi tạo cửa sổ hướng dẫn sử dụng website.
+function initializeGuide() {
 
-    const navigation = document.querySelector(".navigation"); // Tìm thanh điều hướng của trang web.
+    const navigation = document.querySelector(".navigation");
 
-    if (!navigation) { // Nếu không tìm thấy thanh điều hướng.
+    if (!navigation) {
 
-        console.error("Khong tim thay thanh navigation."); // In thông báo lỗi vào console.
+        console.error("Khong tim thay thanh navigation.");
 
-        return; // Dừng hàm vì không có nơi để đặt nút hướng dẫn.
+        return;
     }
 
-    if (document.getElementById("guideDialog")) { // Kiểm tra hộp thoại hướng dẫn đã tồn tại chưa.
+    if (document.getElementById("guideDialog")) {
 
-        return; // Tránh tạo hộp thoại trùng lặp.
+        return;
     }
 
 
@@ -26,31 +26,31 @@ function initializeGuide() { // Hàm khởi tạo cửa sổ hướng dẫn sử
     // 2. TAO NUT HUONG DAN
     // ==================================================
 
-    const guideButton = document.createElement("button"); // Tạo nút HTML mới.
+    const guideButton = document.createElement("button");
 
-    guideButton.id = "openGuide"; // Gán id cho nút hướng dẫn.
+    guideButton.id = "openGuide";
 
-    guideButton.type = "button"; // Chỉ định đây là nút bấm thông thường.
+    guideButton.type = "button";
 
-    guideButton.className = "guide-button"; // Gắn lớp CSS để định dạng nút.
+    guideButton.className = "guide-button";
 
-    guideButton.textContent = "📖 Hướng dẫn sử dụng"; // Đặt văn bản hiển thị trên nút.
+    guideButton.textContent = "📖 Hướng dẫn sử dụng";
 
-    navigation.appendChild(guideButton); // Đưa nút vào thanh điều hướng.
+    navigation.appendChild(guideButton);
 
 
     // ==================================================
     // 3. TAO DIALOG
     // ==================================================
 
-    const guideDialog = document.createElement("dialog"); // Tạo phần tử dialog để hiển thị hướng dẫn.
+    const guideDialog = document.createElement("dialog");
 
-    guideDialog.id = "guideDialog"; // Gán id cho hộp thoại.
+    guideDialog.id = "guideDialog";
 
-    guideDialog.className = "guide-dialog"; // Gắn lớp CSS định dạng cửa sổ.
+    guideDialog.className = "guide-dialog";
 
     guideDialog.setAttribute(
-        "aria-labelledby", // Liên kết hộp thoại với tiêu đề để hỗ trợ khả năng truy cập.
+        "aria-labelledby",
         "guideTitle"
     );
 
@@ -497,20 +497,20 @@ function initializeGuide() { // Hàm khởi tạo cửa sổ hướng dẫn sử
     // 5. THEM DIALOG VAO TRANG WEB
     // ==================================================
 
-    document.body.appendChild(guideDialog); // Đưa hộp thoại đã tạo vào trang web.
+    document.body.appendChild(guideDialog);
 
 
     // ==================================================
     // 6. SU KIEN MO HUONG DAN
     // ==================================================
 
-    guideButton.addEventListener("click", function () { // Gắn sự kiện nhấp nút hướng dẫn.
+    guideButton.addEventListener("click", function () {
 
-        if (!guideDialog.open) { // Chỉ mở khi hộp thoại đang đóng.
+        if (!guideDialog.open) {
 
-            guideDialog.showModal(); // Hiển thị hộp thoại dạng modal.
+            guideDialog.showModal();
 
-            guideDialog.scrollTop = 0; // Cuộn về đầu nội dung hướng dẫn.
+            guideDialog.scrollTop = 0;
         }
     });
 
@@ -521,17 +521,17 @@ function initializeGuide() { // Hàm khởi tạo cửa sổ hướng dẫn sử
 
     document
         .getElementById("closeGuide")
-        .addEventListener("click", function () { // Gắn sự kiện nhấp nút đóng.
+        .addEventListener("click", function () {
 
-            guideDialog.close(); // Đóng hộp thoại.
+            guideDialog.close();
         });
 
 
     document
         .getElementById("finishGuide")
-        .addEventListener("click", function () { // Gắn sự kiện nhấp nút hoàn tất.
+        .addEventListener("click", function () {
 
-            guideDialog.close(); // Đóng hộp thoại sau khi đọc xong.
+            guideDialog.close();
         });
 
 
@@ -539,15 +539,15 @@ function initializeGuide() { // Hàm khởi tạo cửa sổ hướng dẫn sử
     // 8. DONG BANG PHIM ESC
     // ==================================================
 
-    guideDialog.addEventListener("keydown", function (event) { // Theo dõi thao tác bàn phím trong cửa sổ.
+    guideDialog.addEventListener("keydown", function (event) {
 
-        if (event.key === "Escape") { // Khi người dùng nhấn Escape.
+        if (event.key === "Escape") {
 
-            event.preventDefault(); // Ngăn hành vi mặc định của phím.
+            event.preventDefault();
 
-            event.stopPropagation(); // Ngăn sự kiện tiếp tục truyền đến công cụ đồ thị.
+            event.stopPropagation();
 
-            guideDialog.close(); // Đóng hộp thoại.
+            guideDialog.close();
         }
     });
 
@@ -556,9 +556,9 @@ function initializeGuide() { // Hàm khởi tạo cửa sổ hướng dẫn sử
     // 9. KHOI PHUC FOCUS
     // ==================================================
 
-    guideDialog.addEventListener("close", function () { // Lắng nghe khi hộp thoại đóng.
+    guideDialog.addEventListener("close", function () {
 
-        guideButton.focus(); // Đưa vùng tập trung bàn phím về nút hướng dẫn.
+        guideButton.focus();
     });
 
 }
@@ -568,14 +568,14 @@ function initializeGuide() { // Hàm khởi tạo cửa sổ hướng dẫn sử
 // 10. KHOI TAO KHI TRANG WEB SAN SANG
 // ==================================================
 
-if (document.readyState === "loading") { // Kiểm tra trang HTML đã được tải xong chưa.
+if (document.readyState === "loading") {
 
     document.addEventListener(
-        "DOMContentLoaded", // Chờ sự kiện HTML đã được phân tích xong.
-        initializeGuide // Gọi hàm khởi tạo hướng dẫn khi trang sẵn sàng.
+        "DOMContentLoaded",
+        initializeGuide
     );
 
 } else {
 
-    initializeGuide(); // Nếu HTML đã sẵn sàng thì khởi tạo ngay.
+    initializeGuide();
 }
