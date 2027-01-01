@@ -2,39 +2,39 @@
 // 1. KHOI TAO DU LIEU
 // ==================================================
 
-function $(id) { // Hàm viết tắt để tìm phần tử HTML theo id.
-    return document.getElementById(id); // Trả về phần tử trùng id được truyền vào.
+function $(id) {
+    return document.getElementById(id);
 }
 
-const canvas = $('graphCanvas'); // Lấy vùng Canvas dùng để vẽ đồ thị.
-const ctx = canvas.getContext('2d'); // Lấy công cụ vẽ 2D của Canvas.
+const canvas = $('graphCanvas');
+const ctx = canvas.getContext('2d');
 
-const MAX = 2147483647; // Giới hạn số nguyên int của backend C++.
+const MAX = 2147483647;
 
-let stations = []; // Danh sách nhà ga (đỉnh của đồ thị).
-let edges = []; // Danh sách tuyến đường (cạnh của đồ thị).
-let mstEdges = []; // Danh sách cạnh được Kruskal chọn.
+let stations = [];
+let edges = [];
+let mstEdges = [];
 
-let mapImage = null; // Ảnh bản đồ nền, ban đầu chưa có.
-let mapBounds = null; // Vị trí và kích thước ảnh bản đồ trên Canvas.
+let mapImage = null;
+let mapBounds = null;
 
-let mode = 'none'; // Công cụ hiện tại; none nghĩa là chưa chọn.
-let selectedStation = null; // Lưu ga thứ nhất khi nối hai ga.
-let drag = null; // Lưu thông tin thao tác kéo ga.
+let mode = 'none';
+let selectedStation = null;
+let drag = null;
 
-let mstCalculated = false; // Cho biết đã tính được cây khung nhỏ nhất hay chưa.
-let isCalculating = false; // Ngăn người dùng gửi nhiều yêu cầu tính MST cùng lúc.
+let mstCalculated = false;
+let isCalculating = false;
 
-let graphVersion = 0; // Phiên bản cấu trúc đồ thị, dùng để nhận biết kết quả cũ.
-let dataVersion = 0; // Phiên bản dữ liệu, dùng để nhận biết dữ liệu đã thay đổi.
-let loadVersion = 0; // Phiên bản thao tác nạp, tránh áp dụng kết quả nạp cũ.
+let graphVersion = 0;
+let dataVersion = 0;
+let loadVersion = 0;
 
 
 // ==================================================
 // 2. HUONG DAN SU DUNG CONG CU
 // ==================================================
 
-const messages = { // Đối tượng lưu hướng dẫn ứng với từng công cụ.
+const messages = {
 
     none: 'Chọn công cụ để bắt đầu.',
 
@@ -53,11 +53,11 @@ const messages = { // Đối tượng lưu hướng dẫn ứng với từng cô
     deleteEdge: 'Nhấp vào tuyến hoặc trọng số cần xóa.'
 };
 
-const toolKeys = Object.keys(messages); // Lấy danh sách tên tất cả công cụ.
+const toolKeys = Object.keys(messages);
 
-function status(text) { // Hàm hiển thị hướng dẫn hoặc trạng thái.
+function status(text) {
 
-    $('toolStatus').textContent = text; // Đặt nội dung chữ của bảng trạng thái.
+    $('toolStatus').textContent = text;
 }
 
 
@@ -65,47 +65,47 @@ function status(text) { // Hàm hiển thị hướng dẫn hoặc trạng thái
 // 3. QUAN LY TRANG THAI CONG CU
 // ==================================================
 
-function setMode(value) { // Hàm chuyển sang một công cụ khác.
+function setMode(value) {
 
-    drag = null; // Hủy thao tác kéo đang thực hiện.
+    drag = null;
 
-    mode = value; // Gán tên công cụ mới.
+    mode = value;
 
-    selectedStation = null; // Bỏ lựa chọn ga cũ.
+    selectedStation = null;
 
-    for (let i = 0; i < toolKeys.length; i++) { // Duyệt từng công cụ để cập nhật trạng thái nút.
-        const key = toolKeys[i]; // Lấy tên công cụ thứ i.
+    for (let i = 0; i < toolKeys.length; i++) {
+        const key = toolKeys[i];
 
-        if (key !== 'none') { // Bỏ qua trạng thái none vì không có nút tương ứng.
+        if (key !== 'none') {
 
             $(key).classList.toggle(
-                'active', // Tên lớp CSS dùng để làm nổi bật nút.
-                key === mode // Chỉ bật lớp active khi nút ứng với công cụ hiện tại.
+                'active',
+                key === mode
             );
         }
     }
 
-    if (mode === 'moveStation') { // Khi chọn công cụ di chuyển ga.
-        canvas.style.cursor = 'grab'; // Hiển thị con trỏ hình bàn tay để kéo ga.
+    if (mode === 'moveStation') {
+        canvas.style.cursor = 'grab';
     } else if (mode === 'addStation') {
-        canvas.style.cursor = 'crosshair'; // Hiển thị con trỏ chữ thập để đặt ga.
+        canvas.style.cursor = 'crosshair';
     } else if (mode === 'none') {
-        canvas.style.cursor = 'default'; // Trả con trỏ về trạng thái mặc định.
+        canvas.style.cursor = 'default';
     } else {
         canvas.style.cursor = 'pointer';
     }
 
-    status(messages[mode]); // Hiển thị thông báo hướng dẫn của công cụ đã chọn.
+    status(messages[mode]);
 
-    drawGraph(); // Vẽ lại đồ thị sau khi thay đổi công cụ.
+    drawGraph();
 }
 
-for (let i = 0; i < toolKeys.length; i++) { // Duyệt danh sách các công cụ.
+for (let i = 0; i < toolKeys.length; i++) {
         const key = toolKeys[i];
 
     if (key !== 'none') {
 
-        $(key).onclick = function () { setMode(key); }; // Gắn sự kiện nhấp nút để chuyển công cụ.
+        $(key).onclick = function () { setMode(key); };
     }
 }
 
@@ -114,57 +114,57 @@ for (let i = 0; i < toolKeys.length; i++) { // Duyệt danh sách các công c�
 // 4. CAP NHAT KET QUA VA THONG KE
 // ==================================================
 
-function resetMST() { // Hàm xóa kết quả MST cũ khi đồ thị thay đổi.
+function resetMST() {
 
-    mstEdges = []; // Làm rỗng danh sách cạnh MST.
+    mstEdges = [];
 
-    mstCalculated = false; // Đánh dấu chưa có kết quả tính MST.
+    mstCalculated = false;
 
-    graphVersion++; // Tăng phiên bản cấu trúc đồ thị.
+    graphVersion++;
 
-    dataVersion++; // Tăng phiên bản dữ liệu.
+    dataVersion++;
 
-    $('totalWeight').textContent = '0 km'; // Đặt tổng chiều dài MST về 0 trên giao diện.
+    $('totalWeight').textContent = '0 km';
 
-    $('mstEdgeCount').textContent = '—'; // Chưa có số cạnh MST để hiển thị.
+    $('mstEdgeCount').textContent = '—';
 }
 
 
-function updateStatistics() { // Hàm cập nhật các thẻ thống kê.
+function updateStatistics() {
 
-    $('stationCount').textContent = stations.length; // Hiển thị số ga hiện tại.
+    $('stationCount').textContent = stations.length;
 
-    $('edgeCount').textContent = edges.length; // Hiển thị số tuyến đường hiện tại.
+    $('edgeCount').textContent = edges.length;
 
-    let originalWeight = 0; // Khởi tạo tổng chiều dài các tuyến ban đầu.
+    let originalWeight = 0;
 
-    for (let i = 0; i < edges.length; i++) { // Duyệt tất cả các cạnh.
+    for (let i = 0; i < edges.length; i++) {
 
-        originalWeight += edges[i].weight; // Cộng trọng số từng cạnh vào tổng.
+        originalWeight += edges[i].weight;
     }
 
     $('originalWeight').textContent =
-        originalWeight + ' km'; // Hiển thị tổng chiều dài ban đầu theo km.
+        originalWeight + ' km';
 
-    if (mstCalculated) { // Nếu đã chạy thành công thuật toán.
+    if (mstCalculated) {
 
         $('mstEdgeCount').textContent =
-            mstEdges.length; // Hiển thị số cạnh được chọn trong MST.
+            mstEdges.length;
 
     } else {
 
-        $('mstEdgeCount').textContent = '—'; // Hiển thị dấu gạch nếu chưa tính MST.
+        $('mstEdgeCount').textContent = '—';
     }
 }
 
 
-function changed() { // Hàm dùng khi thêm, xóa hoặc sửa cấu trúc đồ thị.
+function changed() {
 
-    resetMST(); // Bỏ kết quả MST không còn phù hợp.
+    resetMST();
 
-    updateStatistics(); // Tính lại các thông số thống kê.
+    updateStatistics();
 
-    drawGraph(); // Vẽ đồ thị mới.
+    drawGraph();
 }
 
 
@@ -175,7 +175,7 @@ function changed() { // Hàm dùng khi thêm, xóa hoặc sửa cấu trúc đ�
 // 5. XU LY TEN GA
 // ==================================================
 
-function nameOf(name, id) { // Chuẩn hóa tên ga; nếu tên rỗng thì dùng tên mặc định.
+function nameOf(name, id) {
 
     return typeof name === 'string' && name.trim()
 
@@ -189,29 +189,29 @@ function nameOf(name, id) { // Chuẩn hóa tên ga; nếu tên rỗng thì dùn
 // 6. TINH KICH THUOC BAN DO
 // ==================================================
 
-function boundsFor(image) { // Tính kích thước và vị trí ảnh nền để vừa Canvas.
+function boundsFor(image) {
 
-    if (!image) { // Nếu chưa có ảnh bản đồ.
+    if (!image) {
 
-        return null; // Không có giới hạn ảnh cần tính.
+        return null;
     }
 
-    const scale = Math.min( // Chọn hệ số thu phóng nhỏ nhất để ảnh vừa cả hai chiều.
+    const scale = Math.min(
 
-        canvas.width / image.width, // Tỉ lệ chiều rộng Canvas so với ảnh.
+        canvas.width / image.width,
 
-        canvas.height / image.height // Tỉ lệ chiều cao Canvas so với ảnh.
+        canvas.height / image.height
     );
 
-    const width = image.width * scale; // Tính chiều rộng ảnh sau khi thu phóng.
+    const width = image.width * scale;
 
-    const height = image.height * scale; // Tính chiều cao ảnh sau khi thu phóng.
+    const height = image.height * scale;
 
     return {
 
-        x: (canvas.width - width) / 2, // Căn ảnh vào giữa theo chiều ngang.
+        x: (canvas.width - width) / 2,
 
-        y: (canvas.height - height) / 2, // Căn ảnh vào giữa theo chiều dọc.
+        y: (canvas.height - height) / 2,
 
         width,
 
@@ -224,9 +224,9 @@ function boundsFor(image) { // Tính kích thước và vị trí ảnh nền đ
 // 7. KIEM TRA VI TRI TRONG BAN DO
 // ==================================================
 
-function inside(x, y, b = mapBounds) { // Kiểm tra vị trí có nằm trong vùng bản đồ hay không.
+function inside(x, y, b = mapBounds) {
 
-    b = b || { // Nếu không có ảnh thì dùng toàn bộ vùng Canvas.
+    b = b || {
 
         x: 0,
 
@@ -239,13 +239,13 @@ function inside(x, y, b = mapBounds) { // Kiểm tra vị trí có nằm trong v
 
     return (
 
-        x >= b.x - 0.001 && // Kiểm tra giới hạn trái, cho phép sai số rất nhỏ.
+        x >= b.x - 0.001 &&
 
-        y >= b.y - 0.001 && // Kiểm tra giới hạn trên.
+        y >= b.y - 0.001 &&
 
-        x <= b.x + b.width + 0.001 && // Kiểm tra giới hạn phải.
+        x <= b.x + b.width + 0.001 &&
 
-        y <= b.y + b.height + 0.001 // Kiểm tra giới hạn dưới.
+        y <= b.y + b.height + 0.001
     );
 }
 
@@ -254,17 +254,17 @@ function inside(x, y, b = mapBounds) { // Kiểm tra vị trí có nằm trong v
 // 8. LAY TOA DO CHUOT
 // ==================================================
 
-function point(ev) { // Chuyển tọa độ con trỏ từ màn hình sang Canvas.
+function point(ev) {
 
-    const r = canvas.getBoundingClientRect(); // Lấy vị trí và kích thước hiển thị Canvas.
+    const r = canvas.getBoundingClientRect();
 
     return {
 
         x: (ev.clientX - r.left - canvas.clientLeft)
-            * canvas.width / canvas.clientWidth, // Quy đổi hoành độ theo tỉ lệ kích thước Canvas.
+            * canvas.width / canvas.clientWidth,
 
         y: (ev.clientY - r.top - canvas.clientTop)
-            * canvas.height / canvas.clientHeight // Quy đổi tung độ theo tỉ lệ kích thước Canvas.
+            * canvas.height / canvas.clientHeight
     };
 }
 
@@ -273,24 +273,24 @@ function point(ev) { // Chuyển tọa độ con trỏ từ màn hình sang Canv
 // 9. TIM GA TAI VI TRI CHUOT
 // ==================================================
 
-function findStation(p) { // Tìm ga gần vị trí con trỏ.
-    for (let i = 0; i < stations.length; i++) { // Duyệt lần lượt từng ga.
-        const s = stations[i];
-        if (Math.hypot(s.x - p.x, s.y - p.y) <= 18) { // Tính khoảng cách từ con trỏ tới ga, ngưỡng chọn 18 pixel.
-            return s; // Trả về ga tìm được.
-        }
-    }
-    return null; // Không có ga nào gần điểm nhấp.
-}
-
-function tooClose(p, except = null) { // Kiểm tra vị trí đặt ga có quá gần ga khác hay không.
+function findStation(p) {
     for (let i = 0; i < stations.length; i++) {
         const s = stations[i];
-        if (s !== except && Math.hypot(s.x - p.x, s.y - p.y) < 36) { // Bỏ qua ga đang di chuyển và kiểm tra khoảng cách 36 pixel.
-            return true; // Có ga khác quá gần.
+        if (Math.hypot(s.x - p.x, s.y - p.y) <= 18) {
+            return s;
         }
     }
-    return false; // Vị trí không bị trùng hoặc quá gần.
+    return null;
+}
+
+function tooClose(p, except = null) {
+    for (let i = 0; i < stations.length; i++) {
+        const s = stations[i];
+        if (s !== except && Math.hypot(s.x - p.x, s.y - p.y) < 36) {
+            return true;
+        }
+    }
+    return false;
 }
 
 
@@ -298,7 +298,7 @@ function tooClose(p, except = null) { // Kiểm tra vị trí đặt ga có quá
 // 10. KIEM TRA CANH VA TRONG SO
 // ==================================================
 
-function sameEdge(a, b) { // So sánh hai cạnh vô hướng, không phụ thuộc thứ tự đầu mút.
+function sameEdge(a, b) {
 
     return (
 
@@ -310,15 +310,15 @@ function sameEdge(a, b) { // So sánh hai cạnh vô hướng, không phụ thu�
     );
 }
 
-function totalInput() { // Hàm tính tổng trọng số tất cả cạnh hiện tại.
+function totalInput() {
     let sum = 0;
-    for (let i = 0; i < edges.length; i++) { // Duyệt danh sách tuyến đường.
+    for (let i = 0; i < edges.length; i++) {
         sum += edges[i].weight;
     }
-    return sum; // Trả về tổng trọng số ban đầu.
+    return sum;
 }
 
-function askWeight(message, old = 0) { // Hiển thị hộp nhập trọng số và kiểm tra dữ liệu nhập.
+function askWeight(message, old = 0) {
 
     const input = prompt(
 
@@ -327,20 +327,20 @@ function askWeight(message, old = 0) { // Hiển thị hộp nhập trọng số
         old ? String(old) : ''
     );
 
-    if (input === null) { // Nếu người dùng nhấn Hủy.
+    if (input === null) {
 
-        return null; // Không cập nhật trọng số.
+        return null;
     }
 
-    const w = Number(input); // Chuyển chuỗi nhập thành số.
+    const w = Number(input);
 
     if (
 
-        !Number.isSafeInteger(w) || // Yêu cầu số nguyên an toàn trong JavaScript.
+        !Number.isSafeInteger(w) ||
 
-        w <= 0 || // Trọng số phải lớn hơn 0.
+        w <= 0 ||
 
-        totalInput() - old + w > MAX // Tổng sau khi thay trọng số cũ bằng mới phải nằm trong giới hạn int.
+        totalInput() - old + w > MAX
     ) {
 
         alert(
@@ -353,7 +353,7 @@ function askWeight(message, old = 0) { // Hiển thị hộp nhập trọng số
         return null;
     }
 
-    return w; // Trả về trọng số hợp lệ.
+    return w;
 }
 
 
@@ -361,13 +361,13 @@ function askWeight(message, old = 0) { // Hiển thị hộp nhập trọng số
 // 11. TINH KHOANG CACH TU DIEM DEN CANH
 // ==================================================
 
-function segmentDistance(p, a, b) { // Tính khoảng cách ngắn nhất từ điểm p tới đoạn thẳng a-b.
+function segmentDistance(p, a, b) {
 
-    const dx = b.x - a.x; // Độ chênh hoành độ giữa hai đầu đoạn.
+    const dx = b.x - a.x;
 
-    const dy = b.y - a.y; // Độ chênh tung độ giữa hai đầu đoạn.
+    const dy = b.y - a.y;
 
-    const t = Math.max( // Tính tham số hình chiếu và giới hạn trong đoạn từ 0 tới 1.
+    const t = Math.max(
 
         0,
 
@@ -385,7 +385,7 @@ function segmentDistance(p, a, b) { // Tính khoảng cách ngắn nhất từ �
         )
     );
 
-    return Math.hypot( // Tính khoảng cách Euclid từ p tới điểm gần nhất trên đoạn thẳng.
+    return Math.hypot(
 
         p.x - a.x - t * dx,
 
@@ -398,23 +398,23 @@ function segmentDistance(p, a, b) { // Tính khoảng cách ngắn nhất từ �
 // 12. TINH VI TRI NHAN TRONG SO
 // ==================================================
 
-function edgeLabel(e) { // Tính vị trí hiển thị nhãn trọng số của cạnh.
+function edgeLabel(e) {
 
-    const a = stations[e.u]; // Lấy ga đầu cạnh.
+    const a = stations[e.u];
 
-    const b = stations[e.v]; // Lấy ga cuối cạnh.
+    const b = stations[e.v];
 
-    const dx = b.x - a.x; // Tính chênh lệch tọa độ x.
+    const dx = b.x - a.x;
 
-    const dy = b.y - a.y; // Tính chênh lệch tọa độ y.
+    const dy = b.y - a.y;
 
-    const len = Math.hypot(dx, dy) || 1; // Tính độ dài đoạn; dùng 1 nếu bằng 0 để tránh chia cho 0.
+    const len = Math.hypot(dx, dy) || 1;
 
-    ctx.font = 'bold 14px Arial'; // Chọn phông chữ để đo nhãn.
+    ctx.font = 'bold 14px Arial';
 
-    const text = e.weight + ' km'; // Tạo nội dung nhãn theo km.
+    const text = e.weight + ' km';
 
-    const w = ctx.measureText(text).width + 12; // Đo độ rộng nhãn và cộng khoảng đệm.
+    const w = ctx.measureText(text).width + 12;
 
     return {
 
@@ -426,7 +426,7 @@ function edgeLabel(e) { // Tính vị trí hiển thị nhãn trọng số của
 
                 canvas.width - w / 2,
 
-                (a.x + b.x) / 2 - dy / len * 17 // Đặt nhãn gần trung điểm và lệch vuông góc với cạnh.
+                (a.x + b.x) / 2 - dy / len * 17
             )
         ),
 
@@ -438,7 +438,7 @@ function edgeLabel(e) { // Tính vị trí hiển thị nhãn trọng số của
 
                 canvas.height - 11,
 
-                (a.y + b.y) / 2 + dx / len * 17 // Tính tọa độ y tương ứng của nhãn.
+                (a.y + b.y) / 2 + dx / len * 17
             )
         ),
 
@@ -453,11 +453,11 @@ function edgeLabel(e) { // Tính vị trí hiển thị nhãn trọng số của
 // 13. TIM TUYEN DUONG DUOC CHON
 // ==================================================
 
-function findEdge(p) { // Tìm tuyến đường gần vị trí nhấp chuột.
+function findEdge(p) {
 
     // Uu tien tim theo nhan trong so
 
-    for (let i = edges.length - 1; i >= 0; i--) { // Duyệt từ cuối để ưu tiên nhãn của cạnh được vẽ sau.
+    for (let i = edges.length - 1; i >= 0; i--) {
 
         const l = edgeLabel(edges[i]);
 
@@ -468,7 +468,7 @@ function findEdge(p) { // Tìm tuyến đường gần vị trí nhấp chuột.
             Math.abs(p.y - l.y) <= 11
         ) {
 
-            return edges[i]; // Trả về cạnh nếu người dùng nhấp vào nhãn.
+            return edges[i];
         }
     }
 
@@ -478,7 +478,7 @@ function findEdge(p) { // Tìm tuyến đường gần vị trí nhấp chuột.
 
     let d = 12;
 
-    for (let i = 0; i < edges.length; i++) { // Duyệt tất cả cạnh để tìm đoạn thẳng gần con trỏ nhất.
+    for (let i = 0; i < edges.length; i++) {
         const e = edges[i];
 
         const v = segmentDistance(
@@ -498,7 +498,7 @@ function findEdge(p) { // Tìm tuyến đường gần vị trí nhấp chuột.
         }
     }
 
-    return best; // Trả về cạnh phù hợp hoặc null.
+    return best;
 }
 
 
@@ -506,7 +506,7 @@ function findEdge(p) { // Tìm tuyến đường gần vị trí nhấp chuột.
 // 14. XOA GA VA CAP NHAT ID
 // ==================================================
 
-function deleteStation(s) { // Xóa một ga và các cạnh liên quan.
+function deleteStation(s) {
 
     if (!confirm(
 
@@ -518,41 +518,41 @@ function deleteStation(s) { // Xóa một ga và các cạnh liên quan.
         return;
     }
 
-    const id = s.id; // Lấy id của ga cần xóa.
+    const id = s.id;
 
     // Xoa tat ca canh noi voi ga
 
-    const remainingEdges = []; // Danh sách cạnh sẽ giữ lại.
-    for (let i = 0; i < edges.length; i++) { // Duyệt từng tuyến đường trước khi xóa.
+    const remainingEdges = [];
+    for (let i = 0; i < edges.length; i++) {
         const e = edges[i];
-        if (e.u === id || e.v === id) { // Nếu cạnh có đầu mút là ga bị xóa.
-            continue; // Bỏ qua cạnh đó, không đưa vào danh sách mới.
+        if (e.u === id || e.v === id) {
+            continue;
         }
-        let u = e.u; // Lấy chỉ số đỉnh đầu.
-        let v = e.v; // Lấy chỉ số đỉnh cuối.
-        if (u > id) { // Nếu chỉ số u đứng sau ga bị xóa.
-            u--; // Giảm chỉ số u để phù hợp với mảng ga mới.
+        let u = e.u;
+        let v = e.v;
+        if (u > id) {
+            u--;
         }
-        if (v > id) { // Nếu chỉ số v đứng sau ga bị xóa.
-            v--; // Giảm chỉ số v tương tự.
+        if (v > id) {
+            v--;
         }
-        remainingEdges.push({u: u, v: v, weight: e.weight}); // Lưu cạnh không bị xóa với id đã cập nhật.
+        remainingEdges.push({u: u, v: v, weight: e.weight});
     }
-    edges = remainingEdges; // Thay danh sách cạnh bằng danh sách còn lại.
+    edges = remainingEdges;
 
     // Xoa ga khoi danh sach
 
-    stations.splice(id, 1); // Xóa một phần tử tại vị trí id trong mảng ga.
+    stations.splice(id, 1);
 
     // Danh lai ID
 
-    for (let i = 0; i < stations.length; i++) { // Duyệt các ga còn lại.
-        stations[i].id = i; // Gán lại id bằng chỉ số của ga trong mảng JavaScript.
+    for (let i = 0; i < stations.length; i++) {
+        stations[i].id = i;
     }
 
-    selectedStation = null; // Bỏ lựa chọn ga cũ.
+    selectedStation = null;
 
-    changed(); // Xóa MST cũ, cập nhật thống kê và vẽ lại.
+    changed();
 
     status('Đã xóa ga và cập nhật ID.');
 }
@@ -562,7 +562,7 @@ function deleteStation(s) { // Xóa một ga và các cạnh liên quan.
 // 15. XU LY NHAP CHUOT TREN CANVAS
 // ==================================================
 
-canvas.addEventListener('click', function (ev) { // Xử lý nhấp chuột lên vùng đồ thị.
+canvas.addEventListener('click', function (ev) {
 
     if (
 
@@ -571,19 +571,19 @@ canvas.addEventListener('click', function (ev) { // Xử lý nhấp chuột lên
         mode === 'moveStation'
     ) {
 
-        return; // Dừng nếu chưa chọn công cụ hoặc đang ở chế độ kéo ga.
+        return;
     }
 
-    const p = point(ev); // Chuyển vị trí nhấp sang tọa độ Canvas.
+    const p = point(ev);
 
-    const s = findStation(p); // Tìm ga tại vị trí vừa nhấp.
+    const s = findStation(p);
 
 
     // THEM GA
 
-    if (mode === 'addStation') { // Xử lý riêng công cụ Thêm ga.
+    if (mode === 'addStation') {
 
-        if (!inside(p.x, p.y) || tooClose(p)) { // Không cho đặt ga ngoài vùng bản đồ hoặc quá gần ga khác.
+        if (!inside(p.x, p.y) || tooClose(p)) {
 
             status(
 
@@ -593,7 +593,7 @@ canvas.addEventListener('click', function (ev) { // Xử lý nhấp chuột lên
             return;
         }
 
-        const id = stations.length; // Dùng số ga hiện có làm id mới.
+        const id = stations.length;
 
         const input = prompt(
 
@@ -602,22 +602,22 @@ canvas.addEventListener('click', function (ev) { // Xử lý nhấp chuột lên
             'Ga ' + id
         );
 
-        if (input === null) { // Nếu hủy hộp nhập tên thì không thêm ga.
+        if (input === null) {
 
             return;
         }
 
-        stations.push({ // Thêm đối tượng ga mới vào danh sách.
+        stations.push({
 
             id,
 
-            name: nameOf(input, id), // Chuẩn hóa tên ga.
+            name: nameOf(input, id),
 
-            x: p.x, // Lưu tọa độ ngang của ga.
-            y: p.y // Lưu tọa độ dọc của ga.
+            x: p.x,
+            y: p.y
         });
 
-        changed(); // Cập nhật đồ thị và thống kê.
+        changed();
 
         status('Đã thêm ga.');
     }
@@ -625,7 +625,7 @@ canvas.addEventListener('click', function (ev) { // Xử lý nhấp chuột lên
 
     // DOI TEN GA
 
-    else if (mode === 'renameStation' && s) { // Xử lý đổi tên khi nhấp đúng một ga.
+    else if (mode === 'renameStation' && s) {
 
         const input = prompt(
 
@@ -636,11 +636,11 @@ canvas.addEventListener('click', function (ev) { // Xử lý nhấp chuột lên
 
         if (input !== null) {
 
-            s.name = nameOf(input, s.id); // Gán tên mới đã chuẩn hóa.
+            s.name = nameOf(input, s.id);
 
-            dataVersion++; // Tăng phiên bản dữ liệu vì tên ga thay đổi.
+            dataVersion++;
 
-            drawGraph(); // Vẽ lại tên ga mới trên Canvas.
+            drawGraph();
 
             status('Đã đổi tên ga.');
         }
@@ -649,35 +649,35 @@ canvas.addEventListener('click', function (ev) { // Xử lý nhấp chuột lên
 
     // XOA GA
 
-    else if (mode === 'deleteStation' && s) { // Xử lý công cụ xóa ga.
+    else if (mode === 'deleteStation' && s) {
 
-        deleteStation(s); // Gọi hàm xóa ga cùng các tuyến liên quan.
+        deleteStation(s);
     }
 
 
     // NOI HAI GA
 
-    else if (mode === 'addEdge' && s) { // Xử lý công cụ nối hai ga.
+    else if (mode === 'addEdge' && s) {
 
-        if (!selectedStation) { // Nếu chưa chọn ga đầu.
+        if (!selectedStation) {
 
-            selectedStation = s; // Lưu ga vừa nhấp làm đầu mút thứ nhất.
+            selectedStation = s;
 
             status('Chọn ga thứ hai.');
 
             drawGraph();
 
-            return; // Chờ người dùng chọn ga thứ hai.
+            return;
         }
 
-        let duplicate = false; // Biến đánh dấu phát hiện cạnh trùng.
-        for (let i = 0; i < edges.length; i++) { // Duyệt các cạnh hiện có.
-            if (sameEdge(edges[i], {u: s.id, v: selectedStation.id})) { // So sánh cặp đầu mút theo nguyên tắc đồ thị vô hướng.
-                duplicate = true; // Đánh dấu đã tồn tại tuyến này.
-                break; // Dừng tìm khi đã phát hiện cạnh trùng.
+        let duplicate = false;
+        for (let i = 0; i < edges.length; i++) {
+            if (sameEdge(edges[i], {u: s.id, v: selectedStation.id})) {
+                duplicate = true;
+                break;
             }
         }
-        if (s === selectedStation || duplicate) { // Không cho nối ga với chính nó hoặc thêm tuyến trùng.
+        if (s === selectedStation || duplicate) {
 
             alert(
 
@@ -689,7 +689,7 @@ canvas.addEventListener('click', function (ev) { // Xử lý nhấp chuột lên
             return;
         }
 
-        const w = askWeight( // Yêu cầu nhập chiều dài tuyến nối hai ga.
+        const w = askWeight(
 
             'Chiều dài từ ' +
 
@@ -702,20 +702,20 @@ canvas.addEventListener('click', function (ev) { // Xử lý nhấp chuột lên
             ' (km):'
         );
 
-        if (w !== null) { // Chỉ thêm cạnh nếu trọng số hợp lệ và không bị hủy.
+        if (w !== null) {
 
-            edges.push({ // Thêm tuyến đường mới vào mảng cạnh.
+            edges.push({
 
-                u: selectedStation.id, // Lưu id ga đầu.
+                u: selectedStation.id,
 
-                v: s.id, // Lưu id ga cuối.
+                v: s.id,
 
-                weight: w // Lưu chiều dài vừa nhập.
+                weight: w
             });
 
-            selectedStation = null; // Bỏ lựa chọn ga đầu để bắt đầu tuyến mới.
+            selectedStation = null;
 
-            changed(); // Cập nhật dữ liệu và làm mất hiệu lực kết quả MST cũ.
+            changed();
 
             status('Đã tạo tuyến. Chọn ga thứ nhất.');
         }
@@ -731,7 +731,7 @@ canvas.addEventListener('click', function (ev) { // Xử lý nhấp chuột lên
         mode === 'deleteEdge'
     ) {
 
-        if (s) { // Không chọn tuyến nếu nhấp trúng ga.
+        if (s) {
 
             status(
 
@@ -743,9 +743,9 @@ canvas.addEventListener('click', function (ev) { // Xử lý nhấp chuột lên
             return;
         }
 
-        const e = findEdge(p); // Tìm tuyến dựa trên vị trí con trỏ.
+        const e = findEdge(p);
 
-        if (!e) { // Nếu không tìm thấy tuyến.
+        if (!e) {
 
             status('Không tìm thấy tuyến tại vị trí này.');
 
@@ -755,7 +755,7 @@ canvas.addEventListener('click', function (ev) { // Xử lý nhấp chuột lên
 
         // SUA TRONG SO
 
-        if (mode === 'editEdge') { // Nếu chế độ hiện tại là sửa trọng số.
+        if (mode === 'editEdge') {
 
             const w = askWeight(
 
@@ -770,11 +770,11 @@ canvas.addEventListener('click', function (ev) { // Xử lý nhấp chuột lên
                 e.weight
             );
 
-            if (w !== null) { // Chỉ cập nhật khi người dùng nhập hợp lệ.
+            if (w !== null) {
 
-                e.weight = w; // Thay trọng số cũ bằng giá trị mới.
+                e.weight = w;
 
-                changed(); // Cập nhật kết quả và đồ thị.
+                changed();
 
                 status('Đã sửa trọng số.');
             }
@@ -796,14 +796,14 @@ canvas.addEventListener('click', function (ev) { // Xử lý nhấp chuột lên
             ' (' + e.weight + ' km)?'
         )) {
 
-            for (let i = 0; i < edges.length; i++) { // Duyệt mảng cạnh để tìm chính đối tượng cần xóa.
-                if (edges[i] === e) { // Nếu cạnh đang duyệt trùng đối tượng được chọn.
-                    edges.splice(i, 1); // Xóa một phần tử tại vị trí i.
-                    break; // Dừng vòng lặp vì đã xóa xong.
+            for (let i = 0; i < edges.length; i++) {
+                if (edges[i] === e) {
+                    edges.splice(i, 1);
+                    break;
                 }
             }
 
-            changed(); // Cập nhật đồ thị sau khi xóa cạnh.
+            changed();
 
             status('Đã xóa tuyến.');
         }
@@ -815,7 +815,7 @@ canvas.addEventListener('click', function (ev) { // Xử lý nhấp chuột lên
 // 16. BAT DAU KEO THA GA
 // ==================================================
 
-canvas.addEventListener('pointerdown', function (ev) { // Sự kiện bắt đầu kéo ga bằng con trỏ.
+canvas.addEventListener('pointerdown', function (ev) {
 
     if (
 
@@ -857,7 +857,7 @@ canvas.addEventListener('pointerdown', function (ev) { // Sự kiện bắt đ�
 // 17. DI CHUYEN GA
 // ==================================================
 
-canvas.addEventListener('pointermove', function (ev) { // Sự kiện di chuyển con trỏ trong khi kéo ga.
+canvas.addEventListener('pointermove', function (ev) {
 
     if (
 
@@ -909,7 +909,7 @@ canvas.addEventListener('pointermove', function (ev) { // Sự kiện di chuyể
         )
     };
 
-    if (!tooClose(next, drag.s)) { // Chỉ cập nhật vị trí nếu không quá gần ga khác.
+    if (!tooClose(next, drag.s)) {
 
         drag.s.x = next.x;
         drag.s.y = next.y;
@@ -925,7 +925,7 @@ canvas.addEventListener('pointermove', function (ev) { // Sự kiện di chuyể
 // 18. KET THUC KEO THA
 // ==================================================
 
-function endDrag(ev) { // Hàm kết thúc thao tác kéo.
+function endDrag(ev) {
 
     if (drag && drag.id === ev.pointerId) {
 
@@ -952,10 +952,10 @@ const pointerEndEvents = [
     'lostpointercapture'
 
 ];
-for (let i = 0; i < pointerEndEvents.length; i++) { // Duyệt các loại sự kiện có thể kết thúc thao tác kéo.
+for (let i = 0; i < pointerEndEvents.length; i++) {
     const event = pointerEndEvents[i];
 
-    canvas.addEventListener(event, endDrag); // Gắn cùng hàm endDrag cho từng sự kiện.
+    canvas.addEventListener(event, endDrag);
 }
 
 
@@ -963,9 +963,9 @@ for (let i = 0; i < pointerEndEvents.length; i++) { // Duyệt các loại sự 
 // 19. HUY CONG CU BANG ESC
 // ==================================================
 
-document.addEventListener('keydown', function (ev) { // Lắng nghe phím bấm trên trang.
+document.addEventListener('keydown', function (ev) {
 
-    if (ev.key === 'Escape') { // Nếu người dùng nhấn Escape.
+    if (ev.key === 'Escape') {
 
         setMode('none');
     }
@@ -976,14 +976,14 @@ document.addEventListener('keydown', function (ev) { // Lắng nghe phím bấm 
 // 20. KIEM TRA CANH THUOC MST
 // ==================================================
 
-function isMSTEdge(e) { // Kiểm tra một cạnh có thuộc kết quả MST không.
-    for (let i = 0; i < mstEdges.length; i++) { // Duyệt các cạnh MST đã chọn.
+function isMSTEdge(e) {
+    for (let i = 0; i < mstEdges.length; i++) {
         const v = mstEdges[i];
-        if (sameEdge(v, e) && v.weight === e.weight) { // So sánh cả hai đầu mút và trọng số.
-            return true; // Cạnh thuộc MST.
+        if (sameEdge(v, e) && v.weight === e.weight) {
+            return true;
         }
     }
-    return false; // Không tìm thấy cạnh trong MST.
+    return false;
 }
 
 
@@ -991,7 +991,7 @@ function isMSTEdge(e) { // Kiểm tra một cạnh có thuộc kết quả MST k
 // 21. VE TOAN BO DO THI
 // ==================================================
 
-function drawGraph() { // Hàm vẽ lại toàn bộ mạng lưới đường sắt.
+function drawGraph() {
 
     ctx.clearRect(
 
@@ -1007,7 +1007,7 @@ function drawGraph() { // Hàm vẽ lại toàn bộ mạng lưới đường s�
 
     // VE ANH BAN DO
 
-    if (mapImage) { // Nếu có ảnh bản đồ thì vẽ ảnh nền.
+    if (mapImage) {
 
         ctx.drawImage(
 
@@ -1026,7 +1026,7 @@ function drawGraph() { // Hàm vẽ lại toàn bộ mạng lưới đường s�
 
     // VE CAC TUYEN DUONG
 
-    for (let i = 0; i < edges.length; i++) { // Duyệt danh sách cạnh để vẽ tuyến.
+    for (let i = 0; i < edges.length; i++) {
         const e = edges[i];
 
         const a = stations[e.u];
@@ -1041,7 +1041,7 @@ function drawGraph() { // Hàm vẽ lại toàn bộ mạng lưới đường s�
 
         ctx.lineTo(b.x, b.y);
 
-        if (selected) { // Nếu cạnh được chọn vào MST.
+        if (selected) {
             ctx.strokeStyle = '#16a34a';
             ctx.lineWidth = 5;
         } else if (mstCalculated) {
@@ -1069,7 +1069,7 @@ function drawGraph() { // Hàm vẽ lại toàn bộ mạng lưới đường s�
 
     // VE TRONG SO
 
-    for (let i = 0; i < edges.length; i++) { // Duyệt cạnh để vẽ các nhãn trọng số.
+    for (let i = 0; i < edges.length; i++) {
         const e = edges[i];
 
         const l = edgeLabel(e);
@@ -1118,7 +1118,7 @@ function drawGraph() { // Hàm vẽ lại toàn bộ mạng lưới đường s�
 
     // VE CAC GA
 
-    for (let i = 0; i < stations.length; i++) { // Duyệt các ga để vẽ điểm biểu diễn ga.
+    for (let i = 0; i < stations.length; i++) {
         const s = stations[i];
 
         ctx.beginPath();
@@ -1173,7 +1173,7 @@ function drawGraph() { // Hàm vẽ lại toàn bộ mạng lưới đường s�
 
     // VE TEN GA
 
-    for (let i = 0; i < stations.length; i++) { // Duyệt ga để hiển thị tên.
+    for (let i = 0; i < stations.length; i++) {
         const s = stations[i];
 
         ctx.font = 'bold 14px Arial';
@@ -1239,69 +1239,69 @@ function drawGraph() { // Hàm vẽ lại toàn bộ mạng lưới đường s�
 // 22. CHAY THUAT TOAN KRUSKAL
 // ==================================================
 
-$('runMST').onclick = async function () { // Sự kiện nhấn nút Tìm cây khung nhỏ nhất.
+$('runMST').onclick = async function () {
 
-    if (isCalculating) { // Nếu một yêu cầu đang được xử lý thì không gửi thêm.
+    if (isCalculating) {
 
         return;
     }
 
-    if (!stations.length) { // Kiểm tra đã có ít nhất một ga chưa.
+    if (!stations.length) {
 
         alert('Vui lòng thêm ga.');
 
         return;
     }
 
-    if (edges.length < stations.length - 1) { // Nếu số cạnh ít hơn n - 1 thì không thể có MST.
+    if (edges.length < stations.length - 1) {
 
         alert('Không đủ tuyến để tạo cây khung.');
 
         return;
     }
 
-    if (totalInput() > MAX) { // Kiểm tra tổng trọng số nằm trong giới hạn int.
+    if (totalInput() > MAX) {
 
         alert('Tổng trọng số vượt giới hạn.');
 
         return;
     }
 
-    const version = graphVersion; // Ghi lại phiên bản đồ thị trước khi gửi yêu cầu.
+    const version = graphVersion;
 
-    isCalculating = true; // Đánh dấu đang tính MST để chống nhấp lặp.
+    isCalculating = true;
 
-    $('runMST').disabled = true; // Tạm khóa nút tính MST.
+    $('runMST').disabled = true;
 
     status('Đang chạy Kruskal...');
 
     try {
 
-        const response = await fetch('/mst', { // Gửi yêu cầu bất đồng bộ đến API C++.
+        const response = await fetch('/mst', {
 
-            method: 'POST', // Dùng phương thức HTTP POST để gửi dữ liệu.
+            method: 'POST',
 
             headers: {
 
-                'Content-Type': 'application/json' // Khai báo dữ liệu HTTP request có dạng JSON.
+                'Content-Type': 'application/json'
             },
 
-            body: JSON.stringify({ // Chuyển đối tượng JavaScript thành chuỗi JSON.
+            body: JSON.stringify({
 
-                n: stations.length, // Gửi số đỉnh.
+                n: stations.length,
 
-                edges // Gửi danh sách cạnh.
+                edges
             })
         });
 
-        const result = await response.json(); // Đọc kết quả trả về thành đối tượng JavaScript.
+        const result = await response.json();
 
-        if (version !== graphVersion) { // Nếu đồ thị đã thay đổi trong thời gian chờ thì bỏ kết quả cũ.
+        if (version !== graphVersion) {
 
             return;
         }
 
-        if (!response.ok) { // Kiểm tra mã HTTP phản hồi thành công hay không.
+        if (!response.ok) {
 
             throw Error(
 
@@ -1309,30 +1309,30 @@ $('runMST').onclick = async function () { // Sự kiện nhấn nút Tìm cây k
             );
         }
 
-        if (!result.isConnected) { // Nếu server báo đồ thị không liên thông.
+        if (!result.isConnected) {
 
-            resetMST(); // Xóa kết quả MST cũ.
+            resetMST();
 
-            drawGraph(); // Vẽ đồ thị không tô màu MST.
+            drawGraph();
 
             status('Đồ thị không liên thông.');
 
-            alert('Không tồn tại MST.'); // Thông báo không tồn tại MST.
+            alert('Không tồn tại MST.');
 
             return;
         }
 
-        mstEdges = result.selectedEdges; // Lấy danh sách cạnh MST do C++ trả về.
+        mstEdges = result.selectedEdges;
 
         
-        mstCalculated = true; // Đánh dấu đã có kết quả hợp lệ.
+        mstCalculated = true;
 
-        $('totalWeight').textContent = result.totalWeight + ' km'; // Hiển thị tổng chiều dài MST.
+        $('totalWeight').textContent = result.totalWeight + ' km';
 
-        updateStatistics(); // Cập nhật các thông số kết quả.
+        updateStatistics();
 
 
-        setMode('none'); // Thoát công cụ và vẽ lại đồ thị.
+        setMode('none');
 
         status(
 
@@ -1347,11 +1347,11 @@ $('runMST').onclick = async function () { // Sự kiện nhấn nút Tìm cây k
             ' km.'
         );
 
-    } catch (e) { // Xử lý lỗi xảy ra trong quá trình gọi server.
+    } catch (e) {
 
-        if (version === graphVersion) { // Chỉ xử lý lỗi nếu vẫn là phiên bản đồ thị đã gửi.
+        if (version === graphVersion) {
 
-            resetMST(); // Xóa kết quả không hợp lệ.
+            resetMST();
 
             drawGraph();
 
@@ -1360,11 +1360,11 @@ $('runMST').onclick = async function () { // Sự kiện nhấn nút Tìm cây k
             alert(e.message);
         }
 
-    } finally { // Khối luôn chạy sau khi yêu cầu kết thúc, kể cả lỗi.
+    } finally {
 
-        isCalculating = false; // Đánh dấu đã kết thúc tính MST.
+        isCalculating = false;
 
-        $('runMST').disabled = false; // Mở lại nút tìm MST.
+        $('runMST').disabled = false;
     }
 };
 
@@ -1373,7 +1373,7 @@ $('runMST').onclick = async function () { // Sự kiện nhấn nút Tìm cây k
 // 23. TAO DOI TUONG CHON FILE
 // ==================================================
 
-function fileInput(accept) { // Tạo thành phần chọn tệp với định dạng cho phép.
+function fileInput(accept) {
 
     const input = document.createElement('input');
 
@@ -1403,11 +1403,11 @@ const jsonInput = fileInput(
 // 24. DOC FILE ANH
 // ==================================================
 
-function readImage(file) { // Đọc tệp ảnh thành dữ liệu dạng URL.
+function readImage(file) {
 
     return new Promise(function (resolve, reject) {
 
-        const r = new FileReader(); // FileReader cho phép đọc tệp người dùng đã chọn.
+        const r = new FileReader();
 
         r.onload = function () { resolve(r.result); };
 
@@ -1417,11 +1417,11 @@ function readImage(file) { // Đọc tệp ảnh thành dữ liệu dạng URL.
     });
 }
 
-function loadImage(src) { // Tải ảnh từ nguồn dữ liệu để có kích thước thực.
+function loadImage(src) {
 
     return new Promise(function (resolve, reject) {
 
-        const image = new Image(); // Tạo đối tượng ảnh trong trình duyệt.
+        const image = new Image();
 
         image.onload = function () { resolve(image); };
 
@@ -1471,7 +1471,7 @@ mapInput.onchange = async function () {
             throw Error('Chọn PNG, JPG hoặc WebP.');
         }
 
-        const image = await loadImage( // Chờ kết quả tải ảnh trước khi xử lý bản đồ.
+        const image = await loadImage(
 
             await readImage(file)
         );
@@ -1529,12 +1529,12 @@ mapInput.onchange = async function () {
 
 $('removeMap').onclick = function () {
 
-    if (mapImage === null) { // Nếu không có ảnh nền thì không cần xóa.
+    if (mapImage === null) {
         status('Chưa có ảnh bản đồ.');
         return;
     }
 
-    if (!confirm('Xóa ảnh bản đồ và giữ lại đồ thị?')) { // Hỏi xác nhận xóa ảnh nhưng vẫn giữ đồ thị.
+    if (!confirm('Xóa ảnh bản đồ và giữ lại đồ thị?')) {
         return;
     }
 
@@ -1609,7 +1609,7 @@ $('exportData').onclick = function () {
 
         new Blob(
 
-            [JSON.stringify(data, null, 4)], // Chuyển dữ liệu dự án sang JSON có thụt lề 4 dấu cách.
+            [JSON.stringify(data, null, 4)],
 
             { type: 'application/json' }
         )
@@ -1629,7 +1629,7 @@ $('exportData').onclick = function () {
 
     setTimeout(
 
-        function () { URL.revokeObjectURL(url); }, // Giải phóng URL tạm sau khi tải tệp.
+        function () { URL.revokeObjectURL(url); },
 
         1000
     );
@@ -1640,26 +1640,26 @@ $('exportData').onclick = function () {
 // 28. KIEM TRA FILE JSON
 // ==================================================
 
-function validateProject(d) { // Kiểm tra JSON dự án trước khi nhập vào chương trình.
+function validateProject(d) {
 
     if (
 
         !d ||
 
-        d.version !== 1 || // Kiểm tra phiên bản định dạng lưu.
+        d.version !== 1 ||
 
-        d.projectName !== 'Railway-MST' || // Kiểm tra đúng tên dự án.
+        d.projectName !== 'Railway-MST' ||
 
-        d.canvasWidth !== canvas.width || // Chiều rộng Canvas phải tương thích.
+        d.canvasWidth !== canvas.width ||
 
-        d.canvasHeight !== canvas.height || // Chiều cao Canvas phải tương thích.
+        d.canvasHeight !== canvas.height ||
 
-        !Array.isArray(d.stations) || // Danh sách ga phải là mảng.
+        !Array.isArray(d.stations) ||
 
-        !Array.isArray(d.edges) // Danh sách tuyến phải là mảng.
+        !Array.isArray(d.edges)
     ) {
 
-        throw Error('Định dạng JSON không tương thích.'); // Báo lỗi nếu sai định dạng.
+        throw Error('Định dạng JSON không tương thích.');
     }
 
     if (
@@ -1679,13 +1679,13 @@ function validateProject(d) { // Kiểm tra JSON dự án trước khi nhập v�
     }
 
 
-    if (d.stations.length > 10000 || d.edges.length > 100000) { // Kiểm tra giới hạn số ga, số tuyến.
+    if (d.stations.length > 10000 || d.edges.length > 100000) {
         throw Error('Đồ thị vượt giới hạn xử lý.');
     }
 
     // KIEM TRA CAC GA
 
-    for (let i = 0; i < d.stations.length; i++) { // Duyệt từng ga để kiểm tra dữ liệu.
+    for (let i = 0; i < d.stations.length; i++) {
 
         const s = d.stations[i];
 
@@ -1693,11 +1693,11 @@ function validateProject(d) { // Kiểm tra JSON dự án trước khi nhập v�
 
             !s ||
 
-            s.id !== i || // Kiểm tra id đúng vị trí chỉ số trong mảng.
+            s.id !== i ||
 
-            !Number.isFinite(s.x) || // Hoành độ phải là số hữu hạn.
+            !Number.isFinite(s.x) ||
 
-            !Number.isFinite(s.y) || // Tung độ phải là số hữu hạn.
+            !Number.isFinite(s.y) ||
 
             s.x < 0 ||
 
@@ -1714,11 +1714,11 @@ function validateProject(d) { // Kiểm tra JSON dự án trước khi nhập v�
 
 
     // KIEM TRA CAC GA CO BI CHONG LAN KHONG
-    for (let i = 0; i < d.stations.length; i++) { // Duyệt các ga làm ga thứ nhất của cặp.
-        for (let j = i + 1; j < d.stations.length; j++) { // Duyệt các ga còn lại để tránh kiểm tra một cặp hai lần.
+    for (let i = 0; i < d.stations.length; i++) {
+        for (let j = i + 1; j < d.stations.length; j++) {
             const a = d.stations[i];
             const b = d.stations[j];
-            if (Math.hypot(a.x - b.x, a.y - b.y) < 36) { // Nếu hai ga cách nhau dưới 36 pixel thì không hợp lệ.
+            if (Math.hypot(a.x - b.x, a.y - b.y) < 36) {
                 throw Error('Hai ga quá gần hoặc trùng vị trí.');
             }
         }
@@ -1727,34 +1727,34 @@ function validateProject(d) { // Kiểm tra JSON dự án trước khi nhập v�
     // KIEM TRA CAC TUYEN DUONG
 
     // Dùng Set để kiểm tra cạnh trùng nhanh, tránh hai vòng for trên nhiều cạnh.
-    const keys = new Set(); // Dùng Set lưu mã tuyến đã gặp để phát hiện trùng nhanh.
+    const keys = new Set();
 
-    let total = 0; // Khởi tạo tổng trọng số tệp nhập.
+    let total = 0;
 
-    for (let i = 0; i < d.edges.length; i++) { // Kiểm tra từng cạnh trong danh sách.
+    for (let i = 0; i < d.edges.length; i++) {
         const e = d.edges[i];
 
         if (
 
             !e ||
 
-            !Number.isInteger(e.u) || // Chỉ số ga đầu phải là số nguyên.
+            !Number.isInteger(e.u) ||
 
-            !Number.isInteger(e.v) || // Chỉ số ga cuối phải là số nguyên.
+            !Number.isInteger(e.v) ||
 
             e.u < 0 ||
 
             e.v < 0 ||
 
-            e.u >= d.stations.length || // Ga đầu không được vượt số ga.
+            e.u >= d.stations.length ||
 
-            e.v >= d.stations.length || // Ga cuối không được vượt số ga.
+            e.v >= d.stations.length ||
 
-            e.u === e.v || // Không được nối một ga với chính nó.
+            e.u === e.v ||
 
-            !Number.isSafeInteger(e.weight) || // Trọng số phải là số nguyên an toàn.
+            !Number.isSafeInteger(e.weight) ||
 
-            e.weight <= 0 // Chiều dài phải dương.
+            e.weight <= 0
         ) {
 
             throw Error('Tuyến không hợp lệ.');
@@ -1766,18 +1766,18 @@ function validateProject(d) { // Kiểm tra JSON dự án trước khi nhập v�
 
             '-' +
 
-            Math.max(e.u, e.v); // Tạo mã cặp đầu mút theo thứ tự tăng dần, không phụ thuộc hướng.
+            Math.max(e.u, e.v);
 
-        if (keys.has(key)) { // Kiểm tra mã tuyến đã có trong Set hay chưa.
+        if (keys.has(key)) {
 
             throw Error('Tuyến trùng lặp.');
         }
 
-        keys.add(key); // Ghi nhận mã tuyến mới.
+        keys.add(key);
 
-        total += e.weight; // Cộng trọng số vào tổng.
+        total += e.weight;
 
-        if (total > MAX) { // Báo lỗi nếu tổng vượt giới hạn backend.
+        if (total > MAX) {
 
             throw Error('Tổng trọng số vượt giới hạn.');
         }
@@ -1811,7 +1811,7 @@ jsonInput.onchange = async function () {
 
     try {
 
-        const d = JSON.parse(await file.text()); // Đọc nội dung tệp rồi phân tích thành JSON.
+        const d = JSON.parse(await file.text());
 
         validateProject(d);
 
@@ -1833,9 +1833,9 @@ jsonInput.onchange = async function () {
             return;
         }
 
-        for (let i = 0; i < d.stations.length; i++) { // Duyệt các ga để kiểm tra vị trí trên ảnh nền.
+        for (let i = 0; i < d.stations.length; i++) {
             const s = d.stations[i];
-            if (!inside(s.x, s.y, b)) { // Kiểm tra ga có nằm trong phạm vi bản đồ không.
+            if (!inside(s.x, s.y, b)) {
                 throw Error('Có ga nằm ngoài bản đồ.');
             }
         }
@@ -1851,14 +1851,14 @@ jsonInput.onchange = async function () {
         }
 
         stations = [];
-        for (let i = 0; i < d.stations.length; i++) { // Duyệt dữ liệu các ga hợp lệ.
+        for (let i = 0; i < d.stations.length; i++) {
             const s = d.stations[i];
-            stations.push({id: s.id, name: nameOf(s.name, s.id), x: s.x, y: s.y}); // Khôi phục các ga vào mảng đang sử dụng.
+            stations.push({id: s.id, name: nameOf(s.name, s.id), x: s.x, y: s.y});
         }
         edges = [];
-        for (let i = 0; i < d.edges.length; i++) { // Duyệt dữ liệu các tuyến hợp lệ.
+        for (let i = 0; i < d.edges.length; i++) {
             const e = d.edges[i];
-            edges.push({u: e.u, v: e.v, weight: e.weight}); // Khôi phục các cạnh vào mảng đang sử dụng.
+            edges.push({u: e.u, v: e.v, weight: e.weight});
         }
 
         mapImage = image;
