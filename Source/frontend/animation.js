@@ -1,74 +1,74 @@
-"use strict"; // Bật chế độ kiểm tra nghiêm ngặt của JavaScript.
+"use strict";
 
 // ==================================================
 // 1. KHOI TAO DU LIEU MO PHONG
 // ==================================================
 
-let simulationData = null; // Dữ liệu mô phỏng nhận được từ backend C++.
-let simulationStep = 0; // Số bước đã hiển thị; 0 là trạng thái ban đầu.
-let simulationTimer = null; // Mã bộ hẹn giờ chạy mô phỏng tự động.
-let simulationLoading = false; // Cờ cho biết đang chờ phản hồi từ server.
-let simulationRequestId = 0; // Mã yêu cầu dùng để bỏ qua phản hồi cũ.
-let simulationGraphKey = null; // Lưu phiên bản cấu trúc đồ thị khi bắt đầu mô phỏng.
+let simulationData = null;
+let simulationStep = 0;
+let simulationTimer = null;
+let simulationLoading = false;
+let simulationRequestId = 0;
+let simulationGraphKey = null;
 
 
 // ==================================================
 // 2. LAY CAC THANH PHAN HTML
 // ==================================================
 
-const simUI = { // Đối tượng lưu các thành phần HTML của bảng mô phỏng.
+const simUI = {
 
-    panel: $("simulationPanel"), // Khu vực chứa toàn bộ phần mô phỏng.
-    state: $("simulationState"), // Nhãn trạng thái mô phỏng.
+    panel: $("simulationPanel"),
+    state: $("simulationState"),
 
-    start: $("startSimulation"), // Nút bắt đầu.
-    previous: $("previousStep"), // Nút quay lại bước trước.
-    next: $("nextStep"), // Nút chuyển sang bước tiếp theo.
-    auto: $("autoPlay"), // Nút chạy tự động.
-    pause: $("pauseSimulation"), // Nút tạm dừng.
-    reset: $("resetSimulation"), // Nút làm lại từ đầu.
+    start: $("startSimulation"),
+    previous: $("previousStep"),
+    next: $("nextStep"),
+    auto: $("autoPlay"),
+    pause: $("pauseSimulation"),
+    reset: $("resetSimulation"),
 
-    speed: $("simulationSpeed"), // Thanh chỉnh tốc độ.
-    speedValue: $("speedValue"), // Nhãn hiển thị thời gian mỗi bước.
+    speed: $("simulationSpeed"),
+    speedValue: $("speedValue"),
 
-    progress: $("stepProgress"), // Nhãn số bước hiện tại.
-    progressBar: $("simulationProgressBar"), // Thanh tiến trình.
+    progress: $("stepProgress"),
+    progressBar: $("simulationProgressBar"),
 
-    selected: $("simulationSelected"), // Vùng hiển thị số cạnh được chọn.
-    weight: $("simulationWeight"), // Vùng hiển thị tổng trọng số tích lũy.
-    components: $("simulationComponents"), // Vùng hiển thị số thành phần liên thông.
-    rejected: $("simulationRejected"), // Vùng hiển thị số cạnh bị loại.
+    selected: $("simulationSelected"),
+    weight: $("simulationWeight"),
+    components: $("simulationComponents"),
+    rejected: $("simulationRejected"),
 
-    explanation: $("stepExplanation"), // Hộp giải thích bước hiện tại.
-    title: $("stepTitle"), // Tiêu đề giải thích.
-    description: $("stepDescription"), // Nội dung giải thích.
+    explanation: $("stepExplanation"),
+    title: $("stepTitle"),
+    description: $("stepDescription"),
 
-    componentU: $("componentUValue"), // Vùng hiển thị tên ga đầu.
-    componentV: $("componentVValue"), // Vùng hiển thị tên ga cuối.
+    componentU: $("componentUValue"),
+    componentV: $("componentVValue"),
 
-    groups: $("componentGroups"), // Khu vực hiển thị các nhóm đỉnh.
-    table: $("sortedEdgesBody") // Phần thân bảng cạnh đã sắp xếp.
+    groups: $("componentGroups"),
+    table: $("sortedEdgesBody")
 };
 
 // ==================================================
 // 3. LAY TEN GA
 // ==================================================
 
-function simulationStationName(id) { // Lấy tên của một ga theo chỉ số.
+function simulationStationName(id) {
     // ID luôn trùng với chỉ số trong mảng stations.
-    if (id >= 0 && id < stations.length && stations[id].id === id) { // Kiểm tra chỉ số ga còn hợp lệ.
-        return stations[id].name || "Ga " + id; // Trả tên ga, nếu chưa có tên thì trả tên mặc định.
+    if (id >= 0 && id < stations.length && stations[id].id === id) {
+        return stations[id].name || "Ga " + id;
     }
-    return "Ga " + id; // Dùng tên mặc định khi không tìm thấy ga.
+    return "Ga " + id;
 }
 
 // ==================================================
 // 4. NHAN DIEN DO THI HIEN TAI
 // ==================================================
 
-function getSimulationGraphKey() { // Lấy mã phiên bản đồ thị để phát hiện dữ liệu đã thay đổi.
+function getSimulationGraphKey() {
     // graphVersion tăng mỗi khi thay đổi đỉnh, cạnh hoặc trọng số.
-    return graphVersion; // Trả về phiên bản cấu trúc đồ thị.
+    return graphVersion;
 }
 
 
@@ -76,7 +76,7 @@ function getSimulationGraphKey() { // Lấy mã phiên bản đồ thị để p
 // 5. SO SANH HAI CANH
 // ==================================================
 
-function simulationSameEdge(a, b) { // So sánh hai cạnh mô phỏng, gồm đầu mút và trọng số.
+function simulationSameEdge(a, b) {
 
     return sameEdge(a, b) &&
         a.weight === b.weight;
@@ -86,14 +86,14 @@ function simulationSameEdge(a, b) { // So sánh hai cạnh mô phỏng, gồm đ
 // 6. CAP NHAT TRANG THAI MO PHONG
 // ==================================================
 
-function setSimulationState(message, className = "") { // Hàm cập nhật nhãn trạng thái.
+function setSimulationState(message, className = "") {
 
-    simUI.state.textContent = message; // Gán nội dung thông báo.
+    simUI.state.textContent = message;
 
     simUI.state.className = "simulation-state";
 
-    if (className) { // Nếu có lớp CSS biểu diễn trạng thái.
-        simUI.state.classList.add(className); // Gắn lớp CSS để hiển thị màu trạng thái.
+    if (className) {
+        simUI.state.classList.add(className);
     }
 }
 
@@ -102,7 +102,7 @@ function setSimulationState(message, className = "") { // Hàm cập nhật nhã
 // 7. CAP NHAT CAC NUT DIEU KHIEN
 // ==================================================
 
-function updateSimulationButtons() { // Cập nhật việc bật hoặc tắt từng nút điều khiển.
+function updateSimulationButtons() {
 
     const hasData = simulationData !== null;
 
@@ -111,17 +111,17 @@ function updateSimulationButtons() { // Cập nhật việc bật hoặc tắt t
     const finished = hasData &&
         simulationStep >= simulationData.stepCount;
 
-    simUI.start.disabled = simulationLoading || playing; // Khóa nút bắt đầu khi đang tải hoặc đang chạy tự động.
+    simUI.start.disabled = simulationLoading || playing;
 
-    simUI.previous.disabled = simulationLoading || !hasData || simulationStep === 0 || playing; // Khóa bước trước nếu chưa có dữ liệu, ở bước 0 hoặc đang chạy.
+    simUI.previous.disabled = simulationLoading || !hasData || simulationStep === 0 || playing;
 
-    simUI.next.disabled = simulationLoading || !hasData || finished || playing; // Khóa bước tiếp nếu đã hoàn thành hoặc đang chạy.
+    simUI.next.disabled = simulationLoading || !hasData || finished || playing;
 
-    simUI.auto.disabled = simulationLoading || !hasData || finished || playing; // Khóa chạy tự động nếu không còn bước nào hoặc đang tải.
+    simUI.auto.disabled = simulationLoading || !hasData || finished || playing;
 
-    simUI.pause.disabled = !playing; // Chỉ bật tạm dừng khi đang chạy tự động.
+    simUI.pause.disabled = !playing;
 
-    simUI.reset.disabled = !hasData || simulationLoading; // Chỉ có thể làm lại khi có dữ liệu và không đang tải.
+    simUI.reset.disabled = !hasData || simulationLoading;
 }
 
 
@@ -129,9 +129,9 @@ function updateSimulationButtons() { // Cập nhật việc bật hoặc tắt t
 // 8. DUNG CHAY TU DONG
 // ==================================================
 
-function stopSimulationTimer() { // Hàm dừng bộ hẹn giờ chạy tự động.
+function stopSimulationTimer() {
 
-    if (simulationTimer !== null) { // Nếu bộ hẹn giờ đang hoạt động.
+    if (simulationTimer !== null) {
 
         clearInterval(simulationTimer);
 
@@ -144,7 +144,7 @@ function stopSimulationTimer() { // Hàm dừng bộ hẹn giờ chạy tự đ�
 // 9. XOA DU LIEU MO PHONG
 // ==================================================
 
-function clearSimulation(message = "") { // Xóa các biến và trạng thái mô phỏng hiện tại.
+function clearSimulation(message = "") {
 
     stopSimulationTimer();
 
@@ -158,17 +158,17 @@ function clearSimulation(message = "") { // Xóa các biến và trạng thái m
 
     simulationLoading = false;
 
-    simUI.progress.textContent = "Bước 0/0"; // Đưa thông tin tiến trình về bước 0.
+    simUI.progress.textContent = "Bước 0/0";
 
     simUI.progressBar.style.width = "0%";
 
-    simUI.selected.textContent = "0/0"; // Đặt số cạnh được chọn về 0.
+    simUI.selected.textContent = "0/0";
 
-    simUI.weight.textContent = "0 km"; // Đặt tổng trọng số về 0 km.
+    simUI.weight.textContent = "0 km";
 
-    simUI.components.textContent = "0"; // Đặt số nhóm về 0 khi chưa có dữ liệu.
+    simUI.components.textContent = "0";
 
-    simUI.rejected.textContent = "0"; // Đặt số cạnh loại bỏ về 0.
+    simUI.rejected.textContent = "0";
 
     simUI.componentU.textContent = "—";
 
@@ -221,19 +221,19 @@ function clearSimulation(message = "") { // Xóa các biến và trạng thái m
 // 10. KIEM TRA DO THI CO THAY DOI KHONG
 // ==================================================
 
-function checkSimulationGraph() { // Kiểm tra đồ thị có còn giống lúc bắt đầu mô phỏng.
+function checkSimulationGraph() {
 
-    if (simulationGraphKey !== null && simulationGraphKey !== getSimulationGraphKey()) { // So sánh phiên bản đồ thị hiện tại với phiên bản đã lưu.
+    if (simulationGraphKey !== null && simulationGraphKey !== getSimulationGraphKey()) {
 
         clearSimulation(
             "Đồ thị đã thay đổi. " +
             "Vui lòng bắt đầu mô phỏng lại."
         );
 
-        return false; // Trả về false nếu cấu trúc đồ thị thay đổi.
+        return false;
     }
 
-    return true; // Trả về true nếu dữ liệu vẫn phù hợp.
+    return true;
 }
 
 
@@ -241,7 +241,7 @@ function checkSimulationGraph() { // Kiểm tra đồ thị có còn giống lú
 // 11. KIEM TRA DU LIEU TRA VE TU BACKEND
 // ==================================================
 
-function validateSimulationResult(result) { // Kiểm tra cấu trúc dữ liệu mà backend trả về.
+function validateSimulationResult(result) {
 
     if (
 
@@ -272,10 +272,10 @@ function validateSimulationResult(result) { // Kiểm tra cấu trúc dữ liệ
         );
     }
 
-    for (let i = 0; i < result.steps.length; i++) { // Duyệt các bước trong dữ liệu nhận được.
+    for (let i = 0; i < result.steps.length; i++) {
         const step = result.steps[i];
 
-        if (!step || !step.edge || typeof step.accepted !== "boolean" || !Array.isArray(step.components)) { // Kiểm tra từng bước có cạnh, trạng thái và các nhóm liên thông.
+        if (!step || !step.edge || typeof step.accepted !== "boolean" || !Array.isArray(step.components)) {
             throw new Error(
                 "Dữ liệu bước mô phỏng không hợp lệ."
             );
@@ -287,83 +287,83 @@ function validateSimulationResult(result) { // Kiểm tra cấu trúc dữ liệ
 // 12. BAT DAU MO PHONG KRUSKAL
 // ==================================================
 
-async function startKruskalSimulation() { // Hàm bất đồng bộ gửi yêu cầu bắt đầu mô phỏng.
+async function startKruskalSimulation() {
 
-    if (simulationLoading) { // Ngăn gửi yêu cầu mới nếu đang tải.
+    if (simulationLoading) {
         return;
     }
 
-    if (stations.length === 0) { // Cần có ít nhất một nhà ga.
+    if (stations.length === 0) {
         alert("Vui lòng thêm ít nhất một ga.");
 
         return;
     }
 
-    if (stations.length > 200 || edges.length > 2000) { // Giới hạn kích thước đồ thị mô phỏng.
+    if (stations.length > 200 || edges.length > 2000) {
 
         alert("Chế độ mô phỏng chỉ hỗ trợ " + "tối đa 200 ga và 2000 tuyến đường.");
 
         return;
     }
 
-    if (totalInput() > MAX) { // Kiểm tra tổng trọng số không vượt giới hạn int.
+    if (totalInput() > MAX) {
         alert("Tổng trọng số vượt giới hạn.");
 
         return;
     }
 
-    clearSimulation(); // Xóa mô phỏng cũ để bắt đầu lại.
+    clearSimulation();
 
     // Su dung dung ham cua script.js hien tai
 
-    setMode("none"); // Hủy công cụ đang sử dụng trên đồ thị gốc.
+    setMode("none");
 
-    const requestId = ++simulationRequestId; // Tạo mã yêu cầu mới để phân biệt với phản hồi cũ.
+    const requestId = ++simulationRequestId;
 
-    simulationGraphKey = getSimulationGraphKey(); // Lưu phiên bản của đồ thị đang mô phỏng.
+    simulationGraphKey = getSimulationGraphKey();
 
-    simulationLoading = true; // Đánh dấu đang tải dữ liệu.
+    simulationLoading = true;
     setSimulationState("Đang xử lý...","running");
 
-    updateSimulationButtons(); // Cập nhật các nút điều khiển.
+    updateSimulationButtons();
 
     try {
 
-        const response = await fetch( // Gọi API backend và chờ kết quả.
+        const response = await fetch(
 
-            "/mst/steps", // Địa chỉ API trả về dữ liệu từng bước Kruskal.
+            "/mst/steps",
 
             {
 
-                method: "POST", // Phương thức gửi dữ liệu HTTP POST.
+                method: "POST",
 
                 headers: {
 
-                    "Content-Type": "application/json" // Khai báo dữ liệu gửi đi dạng JSON.
+                    "Content-Type": "application/json"
                 },
 
-                body: JSON.stringify({ // Chuyển dữ liệu đồ thị thành chuỗi JSON.
+                body: JSON.stringify({
 
-                    n: stations.length, // Gửi số đỉnh.
+                    n: stations.length,
 
-                    edges: edges // Gửi danh sách các cạnh.
+                    edges: edges
                 })
             }
         );
 
-        const result = await response.json(); // Phân tích JSON trả về từ server thành đối tượng JavaScript.
+        const result = await response.json();
 
-        if (requestId !== simulationRequestId) { // Bỏ phản hồi nếu đã có yêu cầu mô phỏng mới.
-
-            return;
-        }
-
-        if (!checkSimulationGraph()) { // Dừng nếu cấu trúc đồ thị vừa thay đổi.
+        if (requestId !== simulationRequestId) {
 
             return;
         }
 
-        if (!response.ok) { // Kiểm tra yêu cầu HTTP có thành công không.
+        if (!checkSimulationGraph()) {
+
+            return;
+        }
+
+        if (!response.ok) {
 
             throw new Error(
 
@@ -373,29 +373,29 @@ async function startKruskalSimulation() { // Hàm bất đồng bộ gửi yêu 
             );
         }
 
-        validateSimulationResult(result); // Kiểm tra tính hợp lệ của kết quả nhận được.
+        validateSimulationResult(result);
 
-        simulationData = result; // Lưu toàn bộ kết quả vào biến mô phỏng.
+        simulationData = result;
 
-        simulationStep = 0; // Bắt đầu tại bước 0, trước khi xét bất kỳ cạnh nào.
+        simulationStep = 0;
 
-        simulationLoading = false; // Kết thúc trạng thái chờ server.
+        simulationLoading = false;
 
-        renderSimulation(); // Cập nhật giao diện mô phỏng ban đầu.
+        renderSimulation();
 
         console.log(
             "Kruskal simulation:",
             simulationData
         );
 
-    } catch (error) { // Xử lý ngoại lệ khi gọi server hoặc đọc dữ liệu.
+    } catch (error) {
 
-        if (requestId !== simulationRequestId) { // Bỏ lỗi từ yêu cầu mô phỏng cũ.
+        if (requestId !== simulationRequestId) {
 
             return;
         }
 
-        clearSimulation(error.message); // Xóa dữ liệu và hiển thị thông báo lỗi.
+        clearSimulation(error.message);
 
         setSimulationState(
             "Có lỗi",
@@ -404,21 +404,21 @@ async function startKruskalSimulation() { // Hàm bất đồng bộ gửi yêu 
 
         // Khoi phuc do thi neu mo phong gap loi
 
-        originalDrawGraph(); // Khôi phục hình vẽ đồ thị thông thường.
+        originalDrawGraph();
 
-        console.error(error); // Ghi lỗi vào console trình duyệt để theo dõi.
+        console.error(error);
 
         alert(
             "Không thể mô phỏng: " +
             error.message
         );
 
-    } finally { // Khối luôn thực hiện dù thành công hay lỗi.
+    } finally {
 
-        if (requestId === simulationRequestId) { // Chỉ thay đổi trạng thái nếu đây vẫn là yêu cầu đang hoạt động.
+        if (requestId === simulationRequestId) {
             simulationLoading = false;
 
-            updateSimulationButtons(); // Cập nhật lại các nút điều khiển.
+            updateSimulationButtons();
         }
     }
 }
@@ -427,10 +427,10 @@ async function startKruskalSimulation() { // Hàm bất đồng bộ gửi yêu 
 // 13. LAY BUOC MO PHONG HIEN TAI
 // ==================================================
 
-function getCurrentSimulationStep() { // Lấy dữ liệu ở bước mô phỏng hiện tại.
+function getCurrentSimulationStep() {
 
-    if (simulationData === null || simulationStep === 0) { // Nếu chưa có dữ liệu hoặc chưa xét cạnh nào.
-        return null; // Trả về null vì đang ở trạng thái ban đầu.
+    if (simulationData === null || simulationStep === 0) {
+        return null;
     }
 
     return simulationData.steps[
@@ -443,29 +443,29 @@ function getCurrentSimulationStep() { // Lấy dữ liệu ở bước mô phỏ
 // 14. HIEN THI CAC THANH PHAN LIEN THONG
 // ==================================================
 
-function renderSimulationGroups(components) { // Vẽ các nhóm đỉnh liên thông trên giao diện.
+function renderSimulationGroups(components) {
 
     simUI.groups.replaceChildren();
 
-    for (let i = 0; i < components.length; i++) { // Duyệt từng thành phần liên thông.
+    for (let i = 0; i < components.length; i++) {
         const component = components[i];
 
         const group = document.createElement("div");
 
         group.className = "component-group";
 
-        if (component.length > 1) { // Nếu nhóm đã chứa nhiều hơn một đỉnh.
-            group.classList.add("merged"); // Thêm kiểu hiển thị dành cho nhóm đã hợp nhất.
+        if (component.length > 1) {
+            group.classList.add("merged");
         }
 
-        for (let j = 0; j < component.length; j++) { // Duyệt từng đỉnh trong nhóm.
+        for (let j = 0; j < component.length; j++) {
             const vertex = component[j];
 
             const node = document.createElement("span");
 
             node.className = "component-node";
 
-            node.textContent = vertex; // Hiển thị chỉ số đỉnh.
+            node.textContent = vertex;
 
             node.title = simulationStationName(vertex);
 
@@ -481,11 +481,11 @@ function renderSimulationGroups(components) { // Vẽ các nhóm đỉnh liên t
 // 15. TAO O DU LIEU TRONG BANG
 // ==================================================
 
-function appendSimulationCell(row, value) { // Hàm tạo một ô mới trong bảng kết quả.
+function appendSimulationCell(row, value) {
 
     const cell = document.createElement("td");
 
-    cell.textContent = value; // Gán giá trị văn bản cho ô, không chèn HTML.
+    cell.textContent = value;
 
     row.appendChild(cell);
 }
@@ -495,74 +495,74 @@ function appendSimulationCell(row, value) { // Hàm tạo một ô mới trong b
 // 16. HIEN THI DANH SACH CANH DA SAP XEP
 // ==================================================
 
-function renderSimulationTable() { // Cập nhật bảng các cạnh theo thứ tự trọng số.
+function renderSimulationTable() {
 
-    simUI.table.replaceChildren(); // Xóa các dòng kết quả đã hiển thị trước đó.
+    simUI.table.replaceChildren();
 
-    const finished = simulationStep >= simulationData.stepCount; // Kiểm tra xem đã đến bước cuối chưa.
+    const finished = simulationStep >= simulationData.stepCount;
 
-    for (let index = 0; index < simulationData.sortedEdges.length; index++) { // Duyệt tất cả cạnh đã sắp xếp.
-        const edge = simulationData.sortedEdges[index]; // Lấy cạnh tại vị trí index.
+    for (let index = 0; index < simulationData.sortedEdges.length; index++) {
+        const edge = simulationData.sortedEdges[index];
 
-            const row = document.createElement("tr"); // Tạo một hàng HTML mới.
+            const row = document.createElement("tr");
 
-            let edgeStatus = "Đang chờ"; // Mặc định cạnh chưa được xử lý.
+            let edgeStatus = "Đang chờ";
 
-            if (index < simulationStep) { // Nếu cạnh nằm trong các bước đã thực hiện.
+            if (index < simulationStep) {
 
-                const step = simulationData.steps[index]; // Lấy dữ liệu lần xét cạnh tương ứng.
+                const step = simulationData.steps[index];
 
-                if (step.accepted) { // Nếu cạnh đã được Kruskal chọn.
+                if (step.accepted) {
 
-                    edgeStatus = "Chấp nhận"; // Gán trạng thái chấp nhận.
+                    edgeStatus = "Chấp nhận";
 
-                    row.className = "edge-accepted"; // Dùng lớp CSS hiển thị cạnh được chọn.
+                    row.className = "edge-accepted";
 
                 } else {
 
-                    edgeStatus = "Loại bỏ - Chu trình"; // Ghi lý do loại bỏ là tạo chu trình.
+                    edgeStatus = "Loại bỏ - Chu trình";
 
-                    row.className = "edge-rejected"; // Dùng lớp CSS dành cho cạnh bị loại.
+                    row.className = "edge-rejected";
                 }
 
-            } else if (finished) { // Nếu đã kết thúc nhưng cạnh chưa được xét.
+            } else if (finished) {
 
-                edgeStatus = "Không cần xét"; // Đánh dấu các cạnh không cần xét sau khi hoàn thành.
+                edgeStatus = "Không cần xét";
 
                 row.className = "edge-skipped";
 
-            } else if (index === simulationStep) { // Nếu cạnh nằm ở bước kế tiếp.
+            } else if (index === simulationStep) {
 
-                edgeStatus = "Tiếp theo"; // Hiển thị trạng thái tiếp theo, không dùng màu cam.
+                edgeStatus = "Tiếp theo";
 
             }
 
             appendSimulationCell(
                 row,
-                index + 1 // Hiển thị số thứ tự hàng bắt đầu từ 1.
+                index + 1
             );
 
             appendSimulationCell(
                 row,
-                simulationStationName(edge.u) // Chuyển chỉ số ga đầu thành tên ga.
+                simulationStationName(edge.u)
             );
 
             appendSimulationCell(
                 row,
-                simulationStationName(edge.v) // Chuyển chỉ số ga cuối thành tên ga.
+                simulationStationName(edge.v)
             );
 
             appendSimulationCell(
                 row,
-                edge.weight + " km" // Hiển thị chiều dài theo km.
+                edge.weight + " km"
             );
 
             appendSimulationCell(
                 row,
-                edgeStatus // Hiển thị trạng thái cạnh.
+                edgeStatus
             );
 
-            simUI.table.appendChild(row); // Thêm hàng vừa xây dựng vào bảng.
+            simUI.table.appendChild(row);
     }
 }
 
@@ -571,13 +571,13 @@ function renderSimulationTable() { // Cập nhật bảng các cạnh theo thứ
 // ==================================================
 
 
-function renderStepExplanation() { // Hàm hiển thị lời giải thích ở bước hiện tại.
+function renderStepExplanation() {
 
     const step = getCurrentSimulationStep();
 
     simUI.explanation.className = "step-explanation";
 
-    if (step === null) { // Nếu chưa xét cạnh, giải thích trạng thái khởi tạo.
+    if (step === null) {
 
         simUI.title.textContent = "Khởi tạo thuật toán Kruskal";
 
@@ -601,15 +601,15 @@ function renderStepExplanation() { // Hàm hiển thị lời giải thích ở 
 
     // Kiem tra trang thai cua canh
 
-    if (step.accepted) { // Nếu cạnh được backend chấp nhận.
-        simUI.explanation.classList.add("accepted"); // Đổi hộp giải thích sang trạng thái chấp nhận.
+    if (step.accepted) {
+        simUI.explanation.classList.add("accepted");
 
         simUI.title.textContent = "Chấp nhận tuyến đường " + nameU + " – " + nameV + " (" + edge.weight + " km)";
 
         simUI.description.textContent = "Hai ga thuộc hai thành phần liên thông khác nhau. Tuyến đường được chọn vì không tạo thành chu trình.";
 
     } else {
-        simUI.explanation.classList.add("rejected"); // Đổi hộp giải thích sang trạng thái loại bỏ.
+        simUI.explanation.classList.add("rejected");
 
         simUI.title.textContent = "Loại bỏ tuyến đường " + nameU + " – " + nameV + " (" + edge.weight + " km)";
 
@@ -621,7 +621,7 @@ function renderStepExplanation() { // Hàm hiển thị lời giải thích ở 
 // 18. VE ANH BAN DO GOC
 // ==================================================
 
-function drawSimulationMap() { // Vẽ ảnh bản đồ gốc trong chế độ mô phỏng.
+function drawSimulationMap() {
 
     if (mapImage && mapBounds) {
 
@@ -645,7 +645,7 @@ function drawSimulationMap() { // Vẽ ảnh bản đồ gốc trong chế độ
 // 19. VE GA DUONG SAT
 // ==================================================
 
-function drawSimulationStation(station) { // Vẽ hình tròn đại diện cho ga.
+function drawSimulationStation(station) {
 
     ctx.save();
 
@@ -680,7 +680,7 @@ function drawSimulationStation(station) { // Vẽ hình tròn đại diện cho 
 // 20. VE TEN GA
 // ==================================================
 
-function drawSimulationStationLabel(station) { // Vẽ tên của ga trên Canvas.
+function drawSimulationStationLabel(station) {
 
     ctx.save();
 
@@ -711,13 +711,13 @@ function drawSimulationStationLabel(station) { // Vẽ tên của ga trên Canva
 // 21. VE TUYEN DUONG MO PHONG
 // ==================================================
 
-function drawSimulationEdge(edge, color, width, dashed) { // Vẽ cạnh với màu sắc, độ rộng và kiểu nét được truyền vào.
+function drawSimulationEdge(edge, color, width, dashed) {
 
     const u = stations[edge.u];
 
     const v = stations[edge.v];
 
-    if (!u || !v) { // Bỏ qua cạnh nếu không tìm thấy đủ hai đầu mút.
+    if (!u || !v) {
         return;
     }
 
@@ -744,7 +744,7 @@ function drawSimulationEdge(edge, color, width, dashed) { // Vẽ cạnh với m
 // 22. VE TRONG SO CANH
 // ==================================================
 
-function drawSimulationWeight(edge, color) { // Vẽ trọng số của tuyến đường.
+function drawSimulationWeight(edge, color) {
 
     ctx.save();
 
@@ -773,11 +773,11 @@ function drawSimulationWeight(edge, color) { // Vẽ trọng số của tuyến 
 // 23. XAC DINH MAU SAC CUA CANH
 // ==================================================
 
-function getSimulationEdgeStyle(edge) { // Xác định kiểu hiển thị cạnh theo kết quả tại bước hiện tại.
+function getSimulationEdgeStyle(edge) {
 
     let processed = null;
-    for (let i = 0; i < simulationStep; i++) { // Duyệt những bước mà người dùng đã xem.
-        if (simulationSameEdge(simulationData.steps[i].edge, edge)) { // So sánh cạnh của bước đó với cạnh cần vẽ.
+    for (let i = 0; i < simulationStep; i++) {
+        if (simulationSameEdge(simulationData.steps[i].edge, edge)) {
             processed = simulationData.steps[i];
             break;
         }
@@ -785,40 +785,40 @@ function getSimulationEdgeStyle(edge) { // Xác định kiểu hiển thị cạ
 
     // Canh da duoc xet
 
-    if (processed) { // Nếu đã tìm thấy bước xử lý cạnh.
+    if (processed) {
 
         // Canh duoc chap nhan
 
-        if (processed.accepted) { // Nếu cạnh được chấp nhận.
-            return {color: "#16a34a", width: 5, dashed: false}; // Dùng nét liền màu xanh cho cạnh trong cây khung.
+        if (processed.accepted) {
+            return {color: "#16a34a", width: 5, dashed: false};
         }
 
         // Canh bi loai vi tao chu trinh
 
-        return {color: "#dc2626",width: 4, dashed: true}; // Dùng nét đứt đỏ cho cạnh bị loại vì tạo chu trình.
+        return {color: "#dc2626",width: 4, dashed: true};
     }
 
     // Thuat toan da ket thuc
 
     const finished = simulationStep >= simulationData.stepCount;
 
-    if (finished) { // Nếu mô phỏng đã kết thúc.
-        return {color: "#94a3b8", width: 2, dashed: true}; // Dùng nét đứt xám cho cạnh chưa cần xét.
+    if (finished) {
+        return {color: "#94a3b8", width: 2, dashed: true};
     }
 
 
     // Canh dang cho
 
-    return {color: "#64748b", width: 2, dashed: false}; // Dùng nét xám liền cho các tuyến ban đầu chưa được xử lý.
+    return {color: "#64748b", width: 2, dashed: false};
 }
 
 // ==================================================
 // 24. VE TOAN BO DO THI MO PHONG
 // ==================================================
 
-function drawSimulationGraph() { // Vẽ lại toàn bộ đồ thị theo trạng thái mô phỏng.
+function drawSimulationGraph() {
 
-    if (simulationData === null) { // Nếu không có dữ liệu mô phỏng.
+    if (simulationData === null) {
         return;
     }
 
@@ -837,17 +837,17 @@ function drawSimulationGraph() { // Vẽ lại toàn bộ đồ thị theo trạ
         // Tinh mau va kieu net mot lan cho moi canh.
         const edgeStyles = [];
         // Ve cac tuyen duong
-        for (let i = 0; i < edges.length; i++) { // Duyệt từng cạnh để tính kiểu hiển thị.
+        for (let i = 0; i < edges.length; i++) {
             const edge = edges[i];
             const style = getSimulationEdgeStyle(edge);
-            edgeStyles.push(style); // Lưu kiểu hiển thị của cạnh để dùng khi vẽ nhãn.
+            edgeStyles.push(style);
 
             drawSimulationEdge(edge, style.color, style.width, style.dashed);
         }
 
         // Ve trong so cac tuyen
 
-        for (let i = 0; i < edges.length; i++) { // Duyệt cạnh để hiển thị trọng số.
+        for (let i = 0; i < edges.length; i++) {
             const edge = edges[i];
             const style = edgeStyles[i];
 
@@ -856,14 +856,14 @@ function drawSimulationGraph() { // Vẽ lại toàn bộ đồ thị theo trạ
 
         // Ve cac ga
 
-        for (let i = 0; i < stations.length; i++) { // Duyệt các ga để vẽ các điểm.
+        for (let i = 0; i < stations.length; i++) {
             const station = stations[i];
             drawSimulationStation(station);
         }
 
         // Ve ten ga
 
-        for (let i = 0; i < stations.length; i++) { // Duyệt các ga để vẽ tên.
+        for (let i = 0; i < stations.length; i++) {
             const station = stations[i];
             drawSimulationStationLabel(station);
         }
@@ -877,98 +877,98 @@ function drawSimulationGraph() { // Vẽ lại toàn bộ đồ thị theo trạ
 // 25. CAP NHAT TOAN BO GIAO DIEN MO PHONG
 // ==================================================
 
-function renderSimulation() { // Cập nhật tiến trình, thống kê, giải thích và hình vẽ mô phỏng.
+function renderSimulation() {
 
-    if (simulationData === null) { // Không cập nhật nếu chưa có dữ liệu.
+    if (simulationData === null) {
         return;
     }
 
-    if (!checkSimulationGraph()) { // Kiểm tra phiên bản đồ thị trước khi hiển thị kết quả.
+    if (!checkSimulationGraph()) {
         originalDrawGraph();
 
         return;
     }
 
-    const step = getCurrentSimulationStep(); // Lấy dữ liệu bước hiện tại.
+    const step = getCurrentSimulationStep();
 
-    const totalSteps = simulationData.stepCount; // Lấy tổng số bước thuật toán đã thực hiện.
+    const totalSteps = simulationData.stepCount;
 
-    const requiredEdges = simulationData.vertexCount - 1; // Số cạnh cần thiết của MST là n - 1.
+    const requiredEdges = simulationData.vertexCount - 1;
 
-    const finished = simulationStep >= totalSteps; // Kiểm tra đã hiển thị hết các bước hay chưa.
+    const finished = simulationStep >= totalSteps;
 
-    const selectedCount = step ? step.selectedCount : 0; // Lấy số cạnh đã chọn; ở bước 0 là 0.
+    const selectedCount = step ? step.selectedCount : 0;
 
-    const totalWeight = step ? step.totalWeight : 0; // Lấy tổng trọng số hiện tại; ở bước 0 là 0.
+    const totalWeight = step ? step.totalWeight : 0;
 
-    const components = step ? step.components : simulationData.initialComponents; // Lấy các nhóm sau bước hiện tại hoặc nhóm ban đầu.
+    const components = step ? step.components : simulationData.initialComponents;
 
-    let rejectedCount = 0; // Khởi tạo bộ đếm các cạnh bị loại.
-    for (let i = 0; i < simulationStep; i++) { // Duyệt các bước đã hiển thị.
-        if (!simulationData.steps[i].accepted) { // Kiểm tra cạnh ở bước này có bị loại không.
-            rejectedCount++; // Tăng số cạnh bị loại thêm một.
+    let rejectedCount = 0;
+    for (let i = 0; i < simulationStep; i++) {
+        if (!simulationData.steps[i].accepted) {
+            rejectedCount++;
         }
     }
 
     // Tien trinh
 
-    simUI.progress.textContent = "Bước " + simulationStep + "/" + totalSteps; // Hiển thị số bước hiện tại trên tổng số bước.
+    simUI.progress.textContent = "Bước " + simulationStep + "/" + totalSteps;
 
-    const progressPercent = totalSteps === 0 ? 100 : simulationStep / totalSteps * 100; // Tính phần trăm tiến trình; nếu không có bước thì hoàn thành 100%.
+    const progressPercent = totalSteps === 0 ? 100 : simulationStep / totalSteps * 100;
 
-    simUI.progressBar.style.width = progressPercent + "%"; // Cập nhật độ dài thanh tiến trình.
+    simUI.progressBar.style.width = progressPercent + "%";
 
     // Thong ke
 
-    simUI.selected.textContent = selectedCount + "/" + requiredEdges; // Hiển thị số cạnh hiện tại trên số cạnh cần thiết.
+    simUI.selected.textContent = selectedCount + "/" + requiredEdges;
 
-    simUI.weight.textContent = totalWeight + " km"; // Hiển thị tổng trọng số tích lũy theo km.
+    simUI.weight.textContent = totalWeight + " km";
 
-    simUI.components.textContent = components.length; // Hiển thị số thành phần liên thông còn lại.
+    simUI.components.textContent = components.length;
 
-    simUI.rejected.textContent = rejectedCount; // Hiển thị số cạnh bị loại.
+    simUI.rejected.textContent = rejectedCount;
 
     // Cap nhat thanh phan lien thong va bang du lieu
 
-    renderSimulationGroups(components); // Vẽ danh sách nhóm đỉnh.
+    renderSimulationGroups(components);
 
-    renderSimulationTable(); // Cập nhật bảng các cạnh.
+    renderSimulationTable();
 
-    renderStepExplanation(); // Hiển thị lý do chọn hoặc loại cạnh.
+    renderStepExplanation();
 
     // Ve lai do thi
 
-    drawSimulationGraph(); // Vẽ đồ thị tương ứng với bước đang xem.
+    drawSimulationGraph();
 
     // Kiem tra trang thai ket thuc
 
-    if (finished) { // Nếu đã hiển thị hết các bước.
+    if (finished) {
 
-        stopSimulationTimer(); // Dừng bộ hẹn giờ để không chạy quá bước cuối.
+        stopSimulationTimer();
 
-        if (simulationData.isConnected) { // Nếu đồ thị liên thông.
+        if (simulationData.isConnected) {
 
-            setSimulationState("Hoàn thành", "completed"); // Hiển thị trạng thái hoàn thành tìm MST.
+            setSimulationState("Hoàn thành", "completed");
 
-            simUI.description.textContent += " Thuật toán kết thúc. " + "MST có tổng trọng số " + simulationData.totalWeight + " km."; // Bổ sung tổng chiều dài cây khung nhỏ nhất vào lời giải thích.
+            simUI.description.textContent += " Thuật toán kết thúc. " + "MST có tổng trọng số " + simulationData.totalWeight + " km.";
 
         } else {
 
-            setSimulationState( "Không liên thông", "failed"); // Nếu không liên thông thì hiển thị trạng thái thất bại.
+            setSimulationState( "Không liên thông", "failed");
 
-            simUI.description.textContent += " Đồ thị không liên thông. " + "Không tồn tại cây khung nhỏ nhất. " + "Kết quả hiện tại là rừng khung nhỏ nhất."; // Giải thích kết quả chỉ là rừng khung, không tồn tại MST toàn đồ thị.
+            simUI.description.textContent += " Đồ thị không liên thông. " + "Không tồn tại cây khung nhỏ nhất. " + "Kết quả hiện tại là rừng khung nhỏ nhất.";
         }
 
     } else if (simulationTimer !== null) {
 
-        setSimulationState( "Đang chạy tự động", "running"); // Hiển thị trạng thái đang chạy tự động.
+        setSimulationState( "Đang chạy tự động", "running");
 
     } else {
 
-        setSimulationState(simulationStep === 0 ? "Sẵn sàng" : "Đang mô phỏng", "running"); // Hiển thị trạng thái sẵn sàng hoặc đang mô phỏng thủ công.
+        setSimulationState(simulationStep === 0 ? "Sẵn sàng" : "Đang mô phỏng", "running");
     }
 
-    updateSimulationButtons(); // Cập nhật trạng thái các nút.
+    updateSimulationButtons();
 }
 
 
@@ -976,15 +976,15 @@ function renderSimulation() { // Cập nhật tiến trình, thống kê, giải
 // 26. BUOC TIEP THEO
 // ==================================================
 
-function nextSimulationStep() { // Hàm chuyển sang bước kế tiếp.
+function nextSimulationStep() {
 
-    if (simulationData === null || !checkSimulationGraph()) { // Không thực hiện nếu chưa có dữ liệu hoặc đồ thị đã thay đổi.
+    if (simulationData === null || !checkSimulationGraph()) {
         originalDrawGraph();
 
         return;
     }
 
-    if (simulationStep < simulationData.stepCount) { // Chỉ chuyển bước nếu chưa tới bước cuối.
+    if (simulationStep < simulationData.stepCount) {
         simulationStep++;
 
         renderSimulation();
@@ -995,7 +995,7 @@ function nextSimulationStep() { // Hàm chuyển sang bước kế tiếp.
 // 27. QUAY LAI BUOC TRUOC
 // ==================================================
 
-function previousSimulationStep() { // Hàm quay lại bước trước.
+function previousSimulationStep() {
 
     if (simulationData === null || !checkSimulationGraph()) {
         originalDrawGraph();
@@ -1005,7 +1005,7 @@ function previousSimulationStep() { // Hàm quay lại bước trước.
 
     stopSimulationTimer();
 
-    if (simulationStep > 0) { // Chỉ giảm bước nếu số bước lớn hơn 0.
+    if (simulationStep > 0) {
         simulationStep--;
 
         renderSimulation();
@@ -1016,7 +1016,7 @@ function previousSimulationStep() { // Hàm quay lại bước trước.
 // 28. CHAY TU DONG
 // ==================================================
 
-function autoPlaySimulation() { // Hàm chạy tự động theo tốc độ đã chọn.
+function autoPlaySimulation() {
 
     if (simulationData === null || !checkSimulationGraph()) {
         originalDrawGraph();
@@ -1024,7 +1024,7 @@ function autoPlaySimulation() { // Hàm chạy tự động theo tốc độ đ�
         return;
     }
 
-    if (simulationStep >= simulationData.stepCount) { // Không chạy tiếp khi đã hoàn thành.
+    if (simulationStep >= simulationData.stepCount) {
         return;
     }
 
@@ -1043,7 +1043,7 @@ function autoPlaySimulation() { // Hàm chạy tự động theo tốc độ đ�
 // 29. TAM DUNG MO PHONG
 // ==================================================
 
-function pauseKruskalSimulation() { // Hàm tạm dừng mô phỏng tự động.
+function pauseKruskalSimulation() {
 
     stopSimulationTimer();
 
@@ -1056,7 +1056,7 @@ function pauseKruskalSimulation() { // Hàm tạm dừng mô phỏng tự độn
 // 30. LAM LAI TU DAU
 // ==================================================
 
-function resetKruskalSimulation() { // Hàm đưa mô phỏng trở về trạng thái ban đầu.
+function resetKruskalSimulation() {
 
     if (simulationData === null || !checkSimulationGraph()) {
         originalDrawGraph();
@@ -1075,53 +1075,53 @@ function resetKruskalSimulation() { // Hàm đưa mô phỏng trở về trạng
 // 31. THAY DOI TOC DO MO PHONG
 // ==================================================
 
-function updateSimulationSpeed() { // Hàm cập nhật tốc độ chạy tự động.
+function updateSimulationSpeed() {
 
     const delay = Number(simUI.speed.value);
 
-    simUI.speedValue.textContent = (delay / 1000).toFixed(1) + " giây/bước"; // Chuyển mili giây sang giây để hiển thị.
+    simUI.speedValue.textContent = (delay / 1000).toFixed(1) + " giây/bước";
 
-    if (simulationTimer !== null) { // Nếu đang chạy tự động thì cập nhật bộ hẹn giờ.
+    if (simulationTimer !== null) {
         autoPlaySimulation();
     }
 }
 
-simUI.speed.addEventListener("input",updateSimulationSpeed); // Lắng nghe thay đổi thanh tốc độ.
+simUI.speed.addEventListener("input",updateSimulationSpeed);
 
 
 // ==================================================
 // 32. DANG KY CAC NUT DIEU KHIEN
 // ==================================================
 
-simUI.start.addEventListener("click", startKruskalSimulation); // Gắn nút bắt đầu với hàm gọi API mô phỏng.
+simUI.start.addEventListener("click", startKruskalSimulation);
 
-simUI.next.addEventListener("click", nextSimulationStep); // Gắn nút bước tiếp theo với hàm tăng bước.
+simUI.next.addEventListener("click", nextSimulationStep);
 
-simUI.previous.addEventListener("click", previousSimulationStep); // Gắn nút bước trước với hàm giảm bước.
+simUI.previous.addEventListener("click", previousSimulationStep);
 
-simUI.auto.addEventListener("click", autoPlaySimulation); // Gắn nút chạy tự động với hàm tự động.
+simUI.auto.addEventListener("click", autoPlaySimulation);
 
-simUI.pause.addEventListener("click", pauseKruskalSimulation); // Gắn nút tạm dừng với hàm dừng.
+simUI.pause.addEventListener("click", pauseKruskalSimulation);
 
-simUI.reset.addEventListener("click", resetKruskalSimulation); // Gắn nút làm lại với hàm đặt về bước đầu.
+simUI.reset.addEventListener("click", resetKruskalSimulation);
 
 // ==================================================
 // 33. MO KHU VUC MO PHONG
 // ==================================================
 
-$("openSimulation").addEventListener("click", function () {simUI.panel.scrollIntoView({behavior: "smooth", block: "start"});}); // Khi mở mô phỏng, cuộn trang đến bảng mô phỏng.
+$("openSimulation").addEventListener("click", function () {simUI.panel.scrollIntoView({behavior: "smooth", block: "start"});});
 
 // ==================================================
 // 34. KET NOI VOI HAM VE DO THI GOC
 // ==================================================
 
-const originalDrawGraph = drawGraph; // Lưu hàm vẽ đồ thị gốc trước khi bổ sung chế độ mô phỏng.
+const originalDrawGraph = drawGraph;
 
 drawGraph = function () {
 
     // Neu do thi thay doi thi huy mo phong
 
-    if (!checkSimulationGraph()) { // Kiểm tra đồ thị có thay đổi hay không.
+    if (!checkSimulationGraph()) {
         originalDrawGraph();
 
         return;
@@ -1129,7 +1129,7 @@ drawGraph = function () {
 
     // Neu dang mo phong thi ve theo buoc hien tai
 
-    if (simulationData !== null) { // Nếu đang có dữ liệu mô phỏng thì dùng hình vẽ mô phỏng.
+    if (simulationData !== null) {
         drawSimulationGraph();
 
         return;
@@ -1144,9 +1144,9 @@ drawGraph = function () {
 // 35. THOAT CHE DO MO PHONG
 // ==================================================
 
-function exitKruskalSimulation() { // Hàm thoát khỏi chế độ mô phỏng.
+function exitKruskalSimulation() {
 
-    if (simulationData !== null || simulationLoading) { // Xóa mô phỏng khi đang có dữ liệu hoặc đang tải.
+    if (simulationData !== null || simulationLoading) {
         clearSimulation("Đã thoát chế độ mô phỏng.");
 
         originalDrawGraph();
@@ -1157,15 +1157,15 @@ function exitKruskalSimulation() { // Hàm thoát khỏi chế độ mô phỏng
 // 36. THOAT MO PHONG KHI CHON CONG CU KHAC
 // ==================================================
 
-const simulationExitTools = ["loadMap", "removeMap", "addStation", "addEdge", "renameStation", "moveStation", "editEdge", "deleteStation", "deleteEdge", "clearMap", "importData", "runMST"]; // Danh sách nút công cụ cần thoát mô phỏng khi được chọn.
+const simulationExitTools = ["loadMap", "removeMap", "addStation", "addEdge", "renameStation", "moveStation", "editEdge", "deleteStation", "deleteEdge", "clearMap", "importData", "runMST"];
 
-for (let i = 0; i < simulationExitTools.length; i++) { // Duyệt từng công cụ.
+for (let i = 0; i < simulationExitTools.length; i++) {
     const toolId = simulationExitTools[i];
 
     const tool = $(toolId);
 
     if (tool) {
-        tool.addEventListener("click", exitKruskalSimulation,true); // Gắn sự kiện thoát mô phỏng trước sự kiện xử lý nút.
+        tool.addEventListener("click", exitKruskalSimulation,true);
     }
 }
 
@@ -1173,7 +1173,7 @@ for (let i = 0; i < simulationExitTools.length; i++) { // Duyệt từng công c
 // 37. THOAT MO PHONG BANG PHIM ESC
 // ==================================================
 
-document.addEventListener("keydown", function (event) {if (event.key === "Escape") {exitKruskalSimulation();}}); // Thoát mô phỏng khi người dùng nhấn Escape.
+document.addEventListener("keydown", function (event) {if (event.key === "Escape") {exitKruskalSimulation();}});
 
 // ==================================================
 // 38. KHOI TAO GIAO DIEN
