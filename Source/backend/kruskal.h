@@ -6,7 +6,7 @@ using namespace std; // Sử dụng tên thuộc không gian std trực tiếp.
 
 
 // ==================================================
-// 1. CAU TRUC CANH
+// 1. CẤU TRÚC CẠNH
 // ==================================================
 
 struct Edge { // Cấu trúc lưu thông tin của một tuyến đường.
@@ -17,7 +17,7 @@ struct Edge { // Cấu trúc lưu thông tin của một tuyến đường.
 
 
 // ==================================================
-// 2. KET QUA CAY KHUNG NHO NHAT
+// 2. KẾT QUẢ CÂY KHUNG NHỎ NHẤT
 // ==================================================
 
 struct MSTResult { // Cấu trúc kết quả Kruskal không lưu từng bước.
@@ -28,7 +28,7 @@ struct MSTResult { // Cấu trúc kết quả Kruskal không lưu từng bước
 
 
 // ==================================================
-// 3. THONG TIN MOT BUOC KRUSKAL
+// 3. THÔNG TIN MỘT BƯỚC KRUSKAL
 // ==================================================
 
 struct KruskalStep { // Cấu trúc lưu trạng thái sau một lần xét cạnh.
@@ -49,7 +49,7 @@ struct KruskalStep { // Cấu trúc lưu trạng thái sau một lần xét cạ
 
 
 // ==================================================
-// 4. KET QUA KRUSKAL CO MO PHONG
+// 4. KẾT QUẢ KRUSKAL CÓ MÔ PHỎNG
 // ==================================================
 
 struct KruskalTraceResult { // Kết quả Kruskal có thêm dữ liệu mô phỏng.
@@ -63,14 +63,14 @@ struct KruskalTraceResult { // Kết quả Kruskal có thêm dữ liệu mô ph�
 
 
 // ==================================================
-// 5. KHAI BAO HAM KRUSKAL THONG THUONG
+// 5. KHAI BÁO HÀM KRUSKAL THÔNG THƯỜNG
 // ==================================================
 
 MSTResult kruskal(int n, vector<Edge> edges); // Khai báo hàm tính MST thông thường.
 
 
 // ==================================================
-// 6. KHAI BAO HAM KRUSKAL CO MO PHONG
+// 6. KHAI BÁO HÀM KRUSKAL CÓ MÔ PHỎNG
 // ==================================================
 
 KruskalTraceResult kruskalWithSteps(int n, vector<Edge> edges); // Khai báo hàm tính MST có ghi lại từng bước.
